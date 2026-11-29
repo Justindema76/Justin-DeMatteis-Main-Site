@@ -46,7 +46,7 @@ export const DEFAULT_HEADER = {
 
 export const DEFAULT_FOOTER = {
   brand: 'JUST INNOVATE.',
-  tagline: 'Justin DeMatteis • Developer • Product Builder • AI-Assisted Problem Solver',
+  tagline: 'Justin DeMatteis • Web development, e-commerce & custom software • Hamilton, Ontario',
   copyright: 'Justin DeMatteis. All rights reserved.',
   socialIconColor: '#ffffff',
   socialIconBackground: 'rgba(255,255,255,.04)',
@@ -99,6 +99,8 @@ export function styleVars(value = {}) {
 
 export async function loadSetting(key, fallback) {
   try {
+    const preview = key === 'global_header' ? await previewFile('header') : key === 'global_footer' ? await previewFile('footer') : null;
+    if (preview) return { ...fallback, ...(preview?.content?.[0]?.props || preview) };
     const rows = await readPublic(
       'site_settings',
       `select=value&site_key=eq.${encodeURIComponent(SITE_KEY)}&key=eq.${encodeURIComponent(key)}&limit=1`
@@ -116,7 +118,24 @@ export async function loadGlobalStyles() {
   return normalizeStyles(value);
 }
 
+// Local preview only (npm run dev): open any page with ?preview=v1 to see public/previews/<page>-v1.json
+// instead of the published version. Never active on the live website.
+function previewVersion() {
+  if (!import.meta.env.DEV || typeof window === 'undefined') return '';
+  const asked = new URLSearchParams(window.location.search).get('preview');
+  if (asked) window.sessionStorage.setItem('site-preview', asked);
+  return window.sessionStorage.getItem('site-preview') || '';
+}
+async function previewFile(name) {
+  const version = previewVersion();
+  if (!version) return null;
+  const response = await fetch(`/previews/${name}-${version}.json`).catch(() => null);
+  return response?.ok ? response.json() : null;
+}
+
 export async function loadPublishedPage(pageId) {
+  const preview = await previewFile(pageId);
+  if (preview) return { page_id: pageId, content: preview };
   const rows = await readPublic(
     'site_pages',
     `select=page_id,path,title,content,published_at&site_key=eq.${encodeURIComponent(SITE_KEY)}&page_id=eq.${encodeURIComponent(pageId)}&limit=1`

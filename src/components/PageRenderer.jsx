@@ -123,12 +123,19 @@ function CardGrid(p) {
         {p.text && <p className="shared-lead">{p.text}</p>}
       </div>}
       <div className="shared-work-grid">
-        {[1,2,3,4].filter(i => p[`item${i}Title`] || p[`item${i}Text`]).map(i => <article className={`shared-work-card ${p[`item${i}Style`] || 'white'}`} key={i}>
-          <div className="shared-card-icon">{p[`item${i}Icon`]}</div>
-          <div className="shared-eyebrow">{p[`item${i}Eyebrow`]}</div>
-          <BlockHeading level={p.itemHeadingLevel || 'h3'} className="shared-work-card-heading">{p[`item${i}Title`]}</BlockHeading>
-          <p>{p[`item${i}Text`]}</p>
-        </article>)}
+        {[1,2,3,4].filter(i => p[`item${i}Title`] || p[`item${i}Text`]).map(i => {
+          const body = <>
+            <div className="shared-card-icon">{p[`item${i}Icon`]}</div>
+            <div className="shared-eyebrow">{p[`item${i}Eyebrow`]}</div>
+            <BlockHeading level={p.itemHeadingLevel || 'h3'} className="shared-work-card-heading">{p[`item${i}Title`]}</BlockHeading>
+            <p>{p[`item${i}Text`]}</p>
+            {p[`item${i}Url`] && <span className="shared-card-more">{p[`item${i}LinkText`] || 'Learn more →'}</span>}
+          </>;
+          // A card with a link is clickable as a whole.
+          return p[`item${i}Url`]
+            ? <SmartLink className={`shared-work-card is-link ${p[`item${i}Style`] || 'white'}`} to={p[`item${i}Url`]} key={i}>{body}</SmartLink>
+            : <article className={`shared-work-card ${p[`item${i}Style`] || 'white'}`} key={i}>{body}</article>;
+        })}
       </div>
       {p.buttonText && <div className="shared-section-cta"><SmartLink className="shared-btn shared-btn-primary" to={p.buttonUrl || '/work'}>{p.buttonText}</SmartLink></div>}
     </div>
@@ -192,7 +199,7 @@ function SkillsGrid(p) {
       <div className="shared-eyebrow">{p.eyebrow}</div>
       <BlockHeading level={p.headingLevel || 'h2'} className="shared-section-title">{p.heading}</BlockHeading>
       <p className="shared-lead">{p.text}</p>
-      <div className="shared-skill-grid">
+      <div className={`shared-skill-grid count-${[1,2,3,4,5,6].filter(i => p[`item${i}Title`] || p[`item${i}Text`]).length}`}>
         {[1,2,3,4,5,6].filter(i => p[`item${i}Title`] || p[`item${i}Text`]).map(i => {
           const tags = String(p[`item${i}Tags`] || '').split(',').map(v => v.trim()).filter(Boolean);
           return <div className="shared-skill-card" key={i}>

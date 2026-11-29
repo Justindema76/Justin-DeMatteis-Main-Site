@@ -11,10 +11,24 @@ import {
   styleVars,
 } from '../lib/content';
 
+// "My Work" holds client work and the software I built (the old AI + Development pages live here now).
 const WORK_SUBMENU = [
   { label: 'Jill & The Beanstalk', url: '/work/jill-and-the-beanstalk' },
   { label: 'Wheels Automotive', url: '/work/wheels-automotive' },
   { label: 'WordPress Websites', url: '/work/wordpress-websites' },
+  { label: 'JustConsignIn', url: '/ai-development/justconsignin' },
+  { label: 'Website Admin & Site Builder', url: '/ai-development/website-admin-visual-builder' },
+  { label: 'Wheels Design Studio', url: '/ai-development/wheels-design-studio' },
+  { label: 'Social Automation & Media Studio', url: '/ai-development/social-automation-media-studio' },
+];
+
+const RESOURCES_SUBMENU = [
+  { label: 'Shopify Tips & Guides', url: '/shopify-studio/tips' },
+];
+
+const ABOUT_SUBMENU = [
+  { label: 'Skills', url: '/skills' },
+  { label: 'Contact', url: '/contact' },
 ];
 
 const AI_SUBMENU = [
@@ -48,6 +62,21 @@ function navItems(config) {
     if (item.url === '/ai-development') {
       item.children = AI_SUBMENU;
       item.allLabel = 'All AI + Development';
+    }
+
+    if (item.url === '/shopify-studio') {
+      item.children = STUDIO_NAV.children;
+      item.allLabel = STUDIO_NAV.allLabel;
+    }
+
+    if (item.url === '/blog') {
+      item.children = RESOURCES_SUBMENU;
+      item.allLabel = 'Blog';
+    }
+
+    if (item.url === '/about') {
+      item.children = ABOUT_SUBMENU;
+      item.allLabel = 'About me';
     }
 
     return item;
@@ -197,7 +226,9 @@ export default function Layout() {
               </div>
             </div>
           ) : (
-            <NavLink key={item.url} to={item.url} end={item.url === '/'}>{item.label}</NavLink>
+            item.url.includes('#')
+              ? <Link key={item.url} to={item.url} onClick={() => setMenuOpen(false)}>{item.label}</Link>
+              : <NavLink key={item.url} to={item.url} end={item.url === '/'}>{item.label}</NavLink>
           ))}
           {activeSocial.length > 0 && <div className="nav-social-links" aria-label="Social links" style={headerSocialStyle}>
             {activeSocial.map(network => <a
@@ -209,6 +240,7 @@ export default function Layout() {
               title={network.label}
             ><SocialIcon network={network.key}/></a>)}
           </div>}
+          {header.buttonText && header.buttonUrl && <Link className="nav-cta" to={header.buttonUrl} onClick={() => setMenuOpen(false)}>{header.buttonText}</Link>}
         </nav>
       </div>
     </header>

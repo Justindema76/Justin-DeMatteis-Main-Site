@@ -19,8 +19,8 @@ const META = {
     description: 'How a Toronto kids\' shop went from a free theme to a custom Shopify store, reached the first page of Google and grew online revenue 90% with no ad spend.',
   },
   '/': {
-    title: 'Justin DeMatteis — Developer, Product Builder & AI-Assisted Problem Solver',
-    description: 'Justin DeMatteis builds web applications, Shopify tools, ecommerce systems and AI-assisted digital products that solve real business problems.',
+    title: 'Justin DeMatteis | Web Development, E-commerce & Custom Software in Ontario',
+    description: 'Custom websites, e-commerce stores, software applications and business automation for Canadian businesses. Hamilton, Ontario developer. Start a project.',
   },
   '/work': {
     title: 'Web, Shopify & Ecommerce Work | Justin DeMatteis',

@@ -115,6 +115,7 @@ button,input,textarea,select{font:inherit}
   background:var(--site-light-surface,var(--blue-soft));
   color:var(--site-primary,var(--blue));
 }
+.nav-cta{display:inline-flex;align-items:center;white-space:nowrap;margin-left:6px;padding:10px 18px;border-radius:8px;background:var(--site-primary,var(--blue));color:#fff!important;font-weight:700;text-decoration:none;transition:.18s ease}.nav-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .nav-social-links{display:flex;align-items:center;gap:7px;margin-left:2px;padding-left:14px;border-left:1px solid var(--site-border,var(--line))}
 .nav-social-links a{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--header-social-icon-border,var(--site-border,var(--line)));border-radius:50%;color:var(--header-social-icon-color,#415162);background:var(--header-social-icon-background,var(--site-surface,#fff));transition:.18s ease}
 .nav-social-links a:hover{color:var(--header-social-icon-hover-color,#fff)!important;background:var(--header-social-icon-hover-background,var(--site-primary,var(--blue)));border-color:var(--header-social-icon-hover-background,var(--site-primary,var(--blue)));transform:translateY(-1px)}
@@ -187,6 +188,8 @@ button,input,textarea,select{font:inherit}
 
 .shared-skills{background:#fff}
 .shared-skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:32px}
+@media(min-width:901px){.shared-skill-grid.count-6,.shared-skill-grid.count-3{grid-template-columns:repeat(3,1fr)}.shared-skill-grid.count-4{grid-template-columns:repeat(2,1fr)}}
+a.shared-work-card.is-link{text-decoration:none;color:inherit;display:block;transition:transform .18s ease,box-shadow .18s ease}a.shared-work-card.is-link:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(11,31,51,.12)}.shared-card-more{display:inline-block;margin-top:10px;font-weight:700;color:var(--site-primary,var(--blue))}a.shared-work-card.dark .shared-card-more,a.shared-work-card.blue .shared-card-more{color:#fff}
 .shared-skill-card{min-width:0;border:1px solid var(--site-border,var(--line));border-radius:20px;padding:22px;background:#FBFCFE}
 .shared-skill-card-heading{margin:0 0 10px;color:var(--navy)}
 .shared-skill-card p{margin:0;color:var(--site-muted,var(--muted));font-size:.92rem;line-height:1.55}
@@ -1091,3 +1094,6 @@ button,input,textarea,select{font:inherit}
 /* Homepage banner: Shopify Studio button (solid Shopify green) */
 .shared-btn.shared-btn-shopify{background:#5e8e3e;color:#fff;border:2px solid #5e8e3e}
 .shared-btn.shared-btn-shopify:hover{background:#4a7330;border-color:#4a7330;color:#fff}
+
+/* Two-column story: the shorter card stays in view while the points scroll past (no empty gap). */
+@media(min-width:901px){.shared-story-grid{align-items:start}.shared-story-grid>.shared-story-card{position:sticky;top:96px}}
