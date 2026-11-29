@@ -50,6 +50,11 @@ const routeMeta = {
     description: 'Justin DeMatteis combines an engineering and manufacturing background with web development, ecommerce, Shopify, Adobe Commerce and AI-assisted product development.',
     type: 'ProfilePage',
   },
+  '/skills': {
+    title: 'Skills | Justin DeMatteis — Web Development, E-commerce & Software',
+    description: 'Front-end, back-end, Shopify, Adobe Commerce, WordPress, SEO and business software skills used on real client projects in Ontario.',
+    type: 'ProfilePage',
+  },
   '/ai-development': {
     title: 'AI-Assisted Software Development | Justin DeMatteis',
     description: 'How Justin DeMatteis uses AI for research, architecture, prototyping, coding, debugging and iteration while keeping product decisions human-led.',
@@ -236,6 +241,11 @@ const blogs = await supabase(
   `select=slug,title,excerpt,seo_title,seo_description,featured_image,published_at,updated_at&site_key=eq.${encodeURIComponent(SITE_KEY)}&status=eq.published&order=published_at.desc`
 );
 
+const aiPosts = await supabase(
+  'ai_posts',
+  `select=slug,title,excerpt,featured_image,seo_title,seo_description,published_at,updated_at&site_key=eq.${encodeURIComponent(SITE_KEY)}&status=eq.published&order=published_at.desc`
+);
+
 const sitemapEntries = [];
 
 for (const [route, meta] of Object.entries(routeMeta)) {
@@ -325,6 +335,18 @@ sitemapEntries.push({ loc: `${BASE}/shopify-studio/store`, lastmod: new Date().t
   const block = sourceHtml.replace(marker, seoBlock(route, meta, studioGraph(route, meta, { projectName: 'Jill & The Beanstalk' }), undefined, meta.image || DEFAULT_OG_IMAGE));
   await writeRoute('/shopify-studio/jill-and-the-beanstalk', block);
   for (const era of STUDIO_ERAS) await writeRoute(`/shopify-studio/jill-and-the-beanstalk/${era}`, block);
+}
+
+// Software project pages (/ai-development/:slug, shown under My Work). Without a page file Vercel answers 404.
+for (const post of aiPosts) {
+  const route = `/ai-development/${post.slug}`;
+  const meta = {
+    title: post.seo_title || `${post.title} | Justin DeMatteis`,
+    description: post.seo_description || post.excerpt || 'Software project by Justin DeMatteis.',
+    ogType: 'article',
+  };
+  await writeRoute(route, sourceHtml.replace(marker, seoBlock(route, meta, baseGraph(route, meta), undefined, post.featured_image || DEFAULT_OG_IMAGE)));
+  sitemapEntries.push({ loc: `${BASE}${route}`, lastmod: post.updated_at || post.published_at || new Date().toISOString(), priority: '0.6' });
 }
 
 for (const post of workPosts) {

@@ -49,6 +49,16 @@
       "source": "/shopify-studio/blog/:slug",
       "destination": "/shopify-studio/tips/:slug",
       "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/shopify-studio/privacy",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/shopify-studio/terms",
+      "permanent": false
     }
   ]
 }

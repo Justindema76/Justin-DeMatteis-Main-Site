@@ -40,6 +40,8 @@ export default function App() {
         <Route path="/ai-development" element={<ManagedPage pageId="ai-development" />} />
         <Route path="/ai-development/:slug" element={<AiPost />} />
         <Route path="/experience" element={<Navigate to="/work" replace />} />
+        <Route path="/privacy" element={<Navigate to="/shopify-studio/privacy" replace />} />
+        <Route path="/terms" element={<Navigate to="/shopify-studio/terms" replace />} />
         <Route path="/contact" element={<ManagedPage pageId="contact" />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
