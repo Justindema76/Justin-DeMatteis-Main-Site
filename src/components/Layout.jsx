@@ -11,6 +11,16 @@ import {
   styleVars,
 } from '../lib/content';
 
+// Services dropdown: jumps to each service card on the homepage.
+const SERVICES_SUBMENU = [
+  { label: 'Website Development', url: '/#web' },
+  { label: 'E-commerce', url: '/#commerce' },
+  { label: 'Custom Applications', url: '/#apps' },
+  { label: 'Business Automation', url: '/#automation' },
+  { label: 'SEO & Marketing', url: '/#growth' },
+  { label: 'Website Management', url: '/#care' },
+];
+
 // "My Work" holds client work and the software I built (the old AI + Development pages live here now).
 const WORK_SUBMENU = [
   { label: 'Jill & The Beanstalk', url: '/work/jill-and-the-beanstalk' },
@@ -62,6 +72,11 @@ function navItems(config) {
     if (item.url === '/ai-development') {
       item.children = AI_SUBMENU;
       item.allLabel = 'All AI + Development';
+    }
+
+    if (item.url === '/#services') {
+      item.children = SERVICES_SUBMENU;
+      item.allLabel = 'All services';
     }
 
     if (item.url === '/shopify-studio') {
@@ -212,16 +227,16 @@ export default function Layout() {
               <NavLink
                 to={item.url}
                 end={item.url === '/'}
-                className={({ isActive }) => `nav-dropdown-parent${isActive || (item.url !== '/' && location.pathname.startsWith(`${item.url}/`)) ? ' active' : ''}`}
+                className={({ isActive }) => `nav-dropdown-parent${!item.url.includes('#') && (isActive || (item.url !== '/' && location.pathname.startsWith(`${item.url}/`))) ? ' active' : ''}`}
                 onClick={() => closeDropdown(item.url)}
               >
                 {item.label}
                 <span className="nav-dropdown-caret" aria-hidden="true">▾</span>
               </NavLink>
               <div className="nav-dropdown-menu" aria-label={`${item.label} pages`}>
-                <NavLink to={item.url} end onClick={() => closeDropdown(item.url)}>{item.allLabel || item.label}</NavLink>
+                <NavLink to={item.url} end className={item.url.includes('#') ? () => '' : undefined} onClick={() => closeDropdown(item.url)}>{item.allLabel || item.label}</NavLink>
                 {item.children.map(child => (
-                  <NavLink key={child.url} to={child.url} onClick={() => closeDropdown(item.url)}>{child.label}</NavLink>
+                  <NavLink key={child.url} to={child.url} className={child.url.includes('#') ? () => '' : undefined} onClick={() => closeDropdown(item.url)}>{child.label}</NavLink>
                 ))}
               </div>
             </div>

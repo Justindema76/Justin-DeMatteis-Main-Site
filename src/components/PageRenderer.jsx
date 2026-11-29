@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import { BIZ_BLOCKS, BizBlock } from './BizBlocks';
 import ServiceRequestForm from './ServiceRequestForm';
 import HiringContactForm from './HiringContactForm';
 
@@ -386,7 +387,8 @@ export default function PageRenderer({ data }) {
       const background = defaultBlockBackground(type, p);
       let rendered = null;
 
-      if (type === 'ShowcaseHeroBlock') rendered = <ShowcaseHero {...p}/>;
+      if (BIZ_BLOCKS.includes(type)) rendered = <BizBlock type={type} p={p}/>;
+      else if (type === 'ShowcaseHeroBlock') rendered = <ShowcaseHero {...p}/>;
       else if (type === 'ProofStripBlock') rendered = <ProofStrip {...p}/>;
       else if (type === 'CaseStudyBlock') rendered = <CaseStudy {...p}/>;
       else if (type === 'WorkExperiencePreviewBlock') rendered = <WorkExperiencePreview {...p}/>;
