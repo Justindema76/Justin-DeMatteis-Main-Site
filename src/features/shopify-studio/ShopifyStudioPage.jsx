@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate, useParams } from 'react-router-dom';
 import { loadSetting } from '../../lib/content';
-import { fillTokens, track, wireForm, wireTracking } from './studioShared';
+import { applyPageText, fillTokens, track, wireForm, wireTracking } from './studioShared';
 import { wireFooter } from './studioSite';
 import { loadStudioPosts, loadStudioSocial } from './home/studioBlog';
 import { HERO_DEFAULTS, STUDIO_DEFAULTS, STUDIO_ERAS, STUDIO_SETTING_KEY } from './studioConfig';
@@ -46,6 +46,9 @@ function heroCss(kind, era, settings) {
   const scope = `.ssp-${kind}-${era} .hero`;
   let css = '';
   if (desktop) css += `@media(min-width:601px){${scope} .bg{background-image:url("${safe(desktop)}")!important}}`;
+  // Photo position chosen in the admin (Pages → decade page → Desktop photo position).
+  const position = String(settings.pages?.[`/shopify-studio/${era}`]?.bannerPosition || '').replace(/[^a-z ]/g, '').trim();
+  if (position) css += `@media(min-width:601px){${scope} .bg{background-position:${position}!important}}`;
   return css;
 }
 
@@ -221,7 +224,8 @@ export default function ShopifyStudioPage({ kind = 'studio' }) {
     return () => link.remove();
   }, [pageKey]);
 
-  const html = useMemo(() => fillTokens(page.html, settings), [page.html, settings]);
+  const pagePath = kind === 'case' ? '/shopify-studio/case-study' : `/shopify-studio/${era}`;
+  const html = useMemo(() => applyPageText(fillTokens(page.html, settings), pagePath, settings), [page.html, settings, pagePath]);
 
   // Wire up the page once its markup is in.
   useEffect(() => {

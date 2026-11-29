@@ -8,6 +8,19 @@ function price(value) {
   return clean ? `from <b>$${clean}</b>` : '<b>Free quote</b>';
 }
 
+// Banner heading and text saved per page in the admin (Shopify Studio → Pages): settings.pages[path].
+// Replaces the page's first <h1> and first "lead" paragraph; blank fields keep the built-in text.
+const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export function applyPageText(html, path, settings = {}) {
+  const own = settings.pages?.[path] || {};
+  let out = html || '';
+  const heading = String(own.heading || '').trim();
+  const lead = String(own.lead || '').trim();
+  if (heading) out = out.replace(/(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/, (_, open, close) => open + escapeHtml(heading).replace(/\r?\n/g, '<br>') + close);
+  if (lead) out = out.replace(/(<p\b[^>]*class="lead"[^>]*>)[\s\S]*?(<\/p>)/, (_, open, close) => open + escapeHtml(lead) + close);
+  return out;
+}
+
 export function fillTokens(html, settings) {
   const spots = String(settings.spotsLeft || '').trim();
   return html

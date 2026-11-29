@@ -271,11 +271,11 @@ for (const route of Object.keys(PAGE_SEO)) {
   const meta = pageSeo(route, studioSettings);
   // Empty blog: the page still exists (no 404), but stays out of Google until the first article.
   if (route === '/shopify-studio/tips' && !studioPosts.length) {
-    await writeRoute(route, sourceHtml.replace(marker, seoBlock(route, meta, studioGraph(route, meta), 'noindex,follow')));
+    await writeRoute(route, sourceHtml.replace(marker, seoBlock(route, meta, studioGraph(route, meta), 'noindex,follow', meta.image || DEFAULT_OG_IMAGE)));
     continue;
   }
   const extra = route === '/shopify-studio/case-study' ? { projectName: 'Jill & The Beanstalk' } : {};
-  await writeRoute(route, sourceHtml.replace(marker, seoBlock(route, meta, studioGraph(route, meta, extra))));
+  await writeRoute(route, sourceHtml.replace(marker, seoBlock(route, meta, studioGraph(route, meta, extra), undefined, meta.image || DEFAULT_OG_IMAGE)));
   sitemapEntries.push({ loc: `${BASE}${route}`, lastmod: new Date().toISOString(), priority: route === '/shopify-studio' ? '0.9' : /privacy|terms/.test(route) ? '0.3' : '0.7' });
 }
 
@@ -302,7 +302,7 @@ const STUDIO_ERAS = DESIGNS.map(d => d.key);
 for (const design of DESIGNS) {
   const route = `/shopify-studio/${design.key}`;
   const meta = designSeo(design, studioSettings);
-  await writeRoute(route, sourceHtml.replace(marker, seoBlock(route, meta, studioGraph(route, meta))));
+  await writeRoute(route, sourceHtml.replace(marker, seoBlock(route, meta, studioGraph(route, meta), undefined, meta.image || DEFAULT_OG_IMAGE)));
   sitemapEntries.push({ loc: `${BASE}${route}`, lastmod: new Date().toISOString(), priority: '0.6' });
 }
 // Built-in Shopify Studio data for the ChatGPT / content API (Supabase function "studio-api"),
@@ -322,7 +322,7 @@ sitemapEntries.push({ loc: `${BASE}/shopify-studio/store`, lastmod: new Date().t
 {
   const route = '/shopify-studio/case-study';
   const meta = pageSeo(route, studioSettings);
-  const block = sourceHtml.replace(marker, seoBlock(route, meta, studioGraph(route, meta, { projectName: 'Jill & The Beanstalk' })));
+  const block = sourceHtml.replace(marker, seoBlock(route, meta, studioGraph(route, meta, { projectName: 'Jill & The Beanstalk' }), undefined, meta.image || DEFAULT_OG_IMAGE));
   await writeRoute('/shopify-studio/jill-and-the-beanstalk', block);
   for (const era of STUDIO_ERAS) await writeRoute(`/shopify-studio/jill-and-the-beanstalk/${era}`, block);
 }

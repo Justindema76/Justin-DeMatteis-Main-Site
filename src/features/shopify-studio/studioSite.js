@@ -62,7 +62,7 @@ export function pageSeo(path, settings = {}) {
   const base = PAGE_SEO[path];
   if (!base) return null;
   const o = (settings.seo?.pages || {})[path] || {};
-  return { title: o.title || base.title, description: o.description || base.description };
+  return { title: o.title || base.title, description: o.description || base.description, image: o.image || '' };
 }
 
 // Permanent marketing rules (agreed with ChatGPT, 2026-11-26). Served to content tools through the API.
@@ -138,6 +138,7 @@ export function designSeo(design, settings = {}) {
     title: o.title || `${design.name} Shopify Store Design | Custom Shopify Developer in Ontario`,
     // Kept under ~160 characters so Google shows it in full.
     description: o.description || `${design.look} Shopify design for ${design.fit}. Fully custom stores, built in ${biz.city}, ${biz.region} for Canadian retailers.`,
+    image: o.image || '',
   };
 }
 
