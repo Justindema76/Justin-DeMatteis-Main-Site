@@ -9,8 +9,15 @@ import BlogPost from './pages/BlogPost';
 import WorkPost from './pages/WorkPost';
 import AiPost from './pages/AiPost';
 
-const ShopifyStudioPage = lazy(() => import('./features/shopify-studio/ShopifyStudioPage'));
-const StudioHome = lazy(() => import('./features/shopify-studio/home/StudioHome'));
+// After a new deploy, a tab that was already open asks for code files that no longer exist.
+// Instead of a dead page, load the new version of the site once (the same link the person clicked).
+const lazyPage = load => lazy(() => load().catch(error => {
+  const key = 'reloadedFor:' + window.location.pathname;
+  if (!sessionStorage.getItem(key)) { sessionStorage.setItem(key, '1'); window.location.reload(); return new Promise(() => {}); }
+  throw error;
+}));
+const ShopifyStudioPage = lazyPage(() => import('./features/shopify-studio/ShopifyStudioPage'));
+const StudioHome = lazyPage(() => import('./features/shopify-studio/home/StudioHome'));
 const studio = kind => <Suspense fallback={<div className="ssp-loading" />}><ShopifyStudioPage kind={kind} /></Suspense>;
 
 export default function App() {

@@ -119,6 +119,17 @@ export default function StudioHome({ page: pageKey = 'home' }) {
     const href = a?.getAttribute('href');
     if (!href || href.startsWith('#') || /^https?:/.test(href) || a.target || a.hasAttribute('data-hard')) return;
     event.preventDefault();
+    const [path, hash] = href.split('#');
+    // Link to a section of the page you're already on (e.g. Services > Store Redesign on Pricing):
+    // set the #section the normal way so the page's own tabs switch, then bring it into view.
+    if (hash && (path || window.location.pathname) === window.location.pathname) {
+      if (window.location.hash !== '#' + hash) window.location.hash = hash;
+      else window.dispatchEvent(new HashChangeEvent('hashchange'));
+      const target = document.getElementById(hash);
+      const panel = target?.closest('.ppanel') ? document.querySelector('.pgrid') : target;
+      if (panel) window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+      return;
+    }
     navigate(href);
   };
 
