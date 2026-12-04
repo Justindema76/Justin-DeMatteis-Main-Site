@@ -10,6 +10,7 @@ import { pageSeo, wireFooter } from '../studioSite';
 import { INFO_PAGE_KEYS, infoPageHtml, swapMiddle } from './infoPages';
 import { BLOG_STYLE, blogListHtml, blogPostHtml, loadStudioPost, loadStudioPosts, loadStudioSocial, wireTipFilters } from './studioBlog';
 import { catalogue } from './pricingRender';
+import { galleryData, galleryHtml, wireGallery } from './studioGallery';
 import { renderPricing } from './pricingRender';
 import homeRaw from './home.html?raw';
 import caseRaw from './case-study.html?raw';
@@ -31,6 +32,15 @@ export default function StudioHome({ page: pageKey = 'home' }) {
   // About / Privacy / Terms use the main page's header, menu and footer with their own middle.
   const info = INFO_PAGE_KEYS.includes(pageKey);
   const isBlog = pageKey === 'blog' || pageKey === 'blog-post';
+  const isGallery = pageKey === 'gallery';
+  // Gallery pictures and titles from the admin (null = still loading, shows the built-in art).
+  const [gallery, setGallery] = useState(null);
+  useEffect(() => {
+    if (!isGallery) return undefined;
+    let live = true;
+    loadSetting('global_gallery', null).then(value => { if (live) setGallery(value || {}); });
+    return () => { live = false; };
+  }, [isGallery]);
   const { slug } = useParams();
   // Blog data: the list, or one article (undefined = still loading).
   const [blog, setBlog] = useState(undefined);
@@ -42,10 +52,11 @@ export default function StudioHome({ page: pageKey = 'home' }) {
     return () => { live = false; };
   }, [isBlog, pageKey, slug]);
   const page = useMemo(() => {
-    const parts = split((info || isBlog) ? homeRaw : (PAGES[pageKey] || homeRaw));
+    const parts = split((info || isBlog || isGallery) ? homeRaw : (PAGES[pageKey] || homeRaw));
+    if (isGallery) return { ...parts, title: pageSeo('/shopify-studio/gallery')?.title || parts.title };
     if (pageKey === 'blog') return { ...parts, title: pageSeo('/shopify-studio/tips')?.title || parts.title };
     return info ? { ...parts, title: pageSeo(`/shopify-studio/${pageKey}`)?.title || parts.title } : parts;
-  }, [pageKey, info, isBlog]);
+  }, [pageKey, info, isBlog, isGallery]);
   const navigate = useNavigate();
   const rootRef = useRef(null);
   // Package prices and "spots left" come from the Shopify Studio admin settings.
@@ -58,11 +69,14 @@ export default function StudioHome({ page: pageKey = 'home' }) {
   const html = useMemo(() => {
     const blogMiddle = () => BLOG_STYLE + (blog === undefined ? '<div class="tp"><section class="tp-sec"><div class="tp-wrap"><p>Loading…</p></div></section></div>'
       : pageKey === 'blog' ? blogListHtml(blog || []) : blogPostHtml(blog, catalogue(settings.pricing).services, blog?.__others || []));
-    const body = pageKey === 'pricing' ? renderPricing(page.body, settings.pricing || {}) : info ? infoPageHtml(page.body, pageKey, settings) : isBlog ? swapMiddle(page.body, blogMiddle()) : page.body;
+    const body = pageKey === 'pricing' ? renderPricing(page.body, settings.pricing || {}) : info ? infoPageHtml(page.body, pageKey, settings) : isBlog ? swapMiddle(page.body, blogMiddle()) : isGallery ? swapMiddle(page.body, galleryHtml(galleryData(gallery))) : page.body;
     // Banner heading and text saved for this page in the admin (Shopify Studio → Pages).
     const path = pageKey === 'home' ? '/shopify-studio' : pageKey === 'blog' ? '/shopify-studio/tips' : pageKey === 'blog-post' ? '' : `/shopify-studio/${pageKey}`;
     return path ? applyPageText(fillTokens(body, settings), path, settings) : fillTokens(body, settings);
-  }, [page.body, settings, pageKey, info, isBlog, blog]);
+  }, [page.body, settings, pageKey, info, isBlog, blog, isGallery, gallery]);
+
+  // Gallery: click a tile for the full-size viewer.
+  useEffect(() => (isGallery && rootRef.current ? wireGallery(rootRef.current, galleryData(gallery).items) : undefined), [isGallery, gallery, html]);
 
   useEffect(() => {
     const style = document.createElement('style');

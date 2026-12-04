@@ -48,6 +48,10 @@ export const PAGE_SEO = {
     title: 'Shopify Tips: How-To Guides for Canadian Retailers | Shopify Studio',
     description: 'Step-by-step Shopify how-to guides from a Hamilton, Ontario developer: setup, shipping, taxes, speed, SEO and store design for Canadian shops.',
   },
+  '/shopify-studio/gallery': {
+    title: 'Gallery: Pop Art by Justin | Shopify Studio',
+    description: 'Pop art by Justin DeMatteis of Shopify Studio. Want a Shopify store that sells your art? See what Shopify Studio builds.',
+  },
   '/shopify-studio/privacy': {
     title: 'Privacy Policy | Shopify Studio',
     description: 'How Shopify Studio collects, uses and protects information sent through justindematteis.com.',

@@ -31,6 +31,7 @@ export default function App() {
       <Route path="/shopify-studio/about" element={<Suspense fallback={<div className="ssp-loading" />}><StudioHome page="about" /></Suspense>} />
       <Route path="/shopify-studio/privacy" element={<Suspense fallback={<div className="ssp-loading" />}><StudioHome page="privacy" /></Suspense>} />
       <Route path="/shopify-studio/terms" element={<Suspense fallback={<div className="ssp-loading" />}><StudioHome page="terms" /></Suspense>} />
+      <Route path="/shopify-studio/gallery" element={<Suspense fallback={<div className="ssp-loading" />}><StudioHome page="gallery" /></Suspense>} />
       <Route path="/shopify-studio/tips" element={<Suspense fallback={<div className="ssp-loading" />}><StudioHome page="blog" /></Suspense>} />
       <Route path="/shopify-studio/tips/:slug" element={<Suspense fallback={<div className="ssp-loading" />}><StudioHome page="blog-post" /></Suspense>} />
       <Route path="/shopify-studio/jill-and-the-beanstalk" element={studio('case')} />
