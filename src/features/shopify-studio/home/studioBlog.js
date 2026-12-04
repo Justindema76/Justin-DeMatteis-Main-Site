@@ -21,19 +21,29 @@ export function loadStudioSocial() {
   return socialCache;
 }
 
+// Local preview only (npm run dev): tips in public/previews/studio-tips.json show as if published,
+// so new tips can be checked before they go into the database. Never active on the live website.
+const previewTips = () => (import.meta.env.DEV
+  ? fetch('/previews/studio-tips.json').then(r => (r.ok ? r.json() : [])).catch(() => [])
+  : Promise.resolve([]));
+
 let listCache = null;
 export function loadStudioPosts() {
   if (!listCache) {
-    listCache = readPublic('blog_posts', `select=id,slug,title,excerpt,category,tags,featured_image,published_at,status,seo_title,seo_description&site_key=eq.${STUDIO_BLOG_SITE}&status=eq.published&order=published_at.desc&limit=100`)
-      .then(rows => (rows || []).filter(live))
-      .catch(() => []);
+    listCache = Promise.all([
+      readPublic('blog_posts', `select=id,slug,title,excerpt,category,tags,featured_image,published_at,status,seo_title,seo_description&site_key=eq.${STUDIO_BLOG_SITE}&status=eq.published&order=published_at.desc&limit=100`)
+        .then(rows => (rows || []).filter(live))
+        .catch(() => []),
+      previewTips(),
+    ]).then(([rows, extra]) => [...extra.filter(p => !rows.some(r => r.slug === p.slug)).reverse(), ...rows]);
   }
   return listCache;
 }
 
 export async function loadStudioPost(slug) {
   const rows = await readPublic('blog_posts', `select=*&site_key=eq.${STUDIO_BLOG_SITE}&status=eq.published&slug=eq.${encodeURIComponent(slug)}&limit=1`).catch(() => []);
-  return live(rows?.[0]) ? rows[0] : null;
+  if (live(rows?.[0])) return rows[0];
+  return (await previewTips()).find(p => p.slug === slug) || null;
 }
 
 // Markdown (what ChatGPT writes) or simple HTML (older admin posts) → safe HTML.
@@ -79,6 +89,10 @@ const TIP_SCREENS = new Set([
   'how-to-set-up-shipping-rates-in-canada-on-shopify', 'how-to-charge-gst-hst-pst-in-shopify',
   'how-to-add-a-size-chart-to-shopify-products', 'how-to-speed-up-a-slow-shopify-store',
   'how-to-get-shopify-products-found-on-google', 'how-to-add-a-free-shipping-announcement-bar-in-shopify',
+  // Week of Dec 9–15
+  'how-to-set-up-local-pickup-in-shopify', 'how-to-create-a-discount-code-in-shopify',
+  'how-to-set-up-abandoned-checkout-emails-in-shopify', 'how-to-add-product-variants-in-shopify',
+  'how-to-sell-gift-cards-on-shopify', 'how-to-add-a-return-policy-to-shopify', 'how-to-connect-a-domain-to-shopify',
 ]);
 // "After" pictures: what the finished result looks like on a real Shopify store.
 const RESULTS = {
