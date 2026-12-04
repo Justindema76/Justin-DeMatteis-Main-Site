@@ -59,6 +59,11 @@
       "source": "/terms",
       "destination": "/shopify-studio/terms",
       "permanent": false
+    },
+    {
+      "source": "/shopify-studio/gallery",
+      "destination": "/shopify-studio/art-store",
+      "permanent": false
     }
   ]
 }

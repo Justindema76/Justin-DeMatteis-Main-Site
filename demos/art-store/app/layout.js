@@ -42,7 +42,7 @@ export default function RootLayout({ children }) {
               <p>Pop art by Justin DeMatteis.</p>
             </div>
             <div><h2>Shop</h2><Link href="/collections">All collections</Link><Link href="/#sizes">Sizes &amp; prices</Link><Link href="/cart">Cart</Link></div>
-            <div><h2>Built by</h2><a href="/shopify-studio">Justin DeMatteis Shopify Studio</a><a href="/shopify-studio/gallery">The full gallery</a><a href="/shopify-studio#audit">Free store review</a></div>
+            <div><h2>Built by</h2><a href="/shopify-studio">Justin DeMatteis Shopify Studio</a><a href="/shopify-studio#audit">Free store review</a></div>
           </div>
           <div className="wrap fine">A Shopify Studio demo store. Nothing is charged.</div>
           </footer>
