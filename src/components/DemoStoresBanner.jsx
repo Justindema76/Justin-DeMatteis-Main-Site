@@ -43,9 +43,6 @@ const SLIDES = [
   },
 ];
 
-// First slide's title is the page's main heading (the banner is the top of the homepage).
-const H = ({ n, children }) => (n === 0 ? <h1>{children}</h1> : <h2>{children}</h2>);
-
 export default function DemoStoresBanner() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -57,11 +54,13 @@ export default function DemoStoresBanner() {
   const go = n => setI((n + SLIDES.length) % SLIDES.length);
 
   return <div className="biz"><section className="show" aria-label="My work">
+    {/* The homepage's main heading (the banner is the top of the page). */}
+    <h1 className="show-h1">Justin DeMatteis: web development, e-commerce and custom software in Hamilton, Ontario</h1>
     {SLIDES.map((s, n) => <div key={s.key} className={`show-slide show-${s.key}${n === i ? ' on' : ''}`} aria-hidden={n !== i}>
       <div className="biz-wrap show-grid">
         <div className="show-text">
           <span className="show-tag">{s.tag}</span>
-          <H n={n}>{s.title[0]}<br /><em>{s.title[1]}</em></H>
+          <h2>{s.title[0]}<br /><em>{s.title[1]}</em></h2>
           <p>{s.text}</p>
           <div className="show-actions">
             <a className="show-btn" href={s.url} tabIndex={n === i ? 0 : -1}>{s.button} →</a>

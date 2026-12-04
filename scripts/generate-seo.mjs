@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { SERVICES } from '../src/lib/services.js';
 import { BRAND_RULES, BUSINESS_DEFAULTS, DESIGNS, PAGE_SEO, designSeo, pageSeo, studioSchema } from '../src/features/shopify-studio/studioSite.js';
 
 const ROOT = process.cwd();
@@ -260,6 +261,41 @@ for (const [route, meta] of Object.entries(routeMeta)) {
   });
 }
 
+// Service pages (/services, /services/:slug). Wording lives in src/lib/services.js.
+{
+  const servicesMeta = {
+    title: 'Services: Websites, E-commerce, Custom Software & Automation | Justin DeMatteis',
+    description: 'Website development, e-commerce, custom applications, business automation, SEO and website management for Canadian businesses. Hamilton, Ontario.',
+  };
+  const idx = baseGraph('/services', { ...servicesMeta, type: 'CollectionPage' });
+  idx['@graph'].push({
+    '@type': 'ItemList', '@id': `${BASE}/services#list`,
+    itemListElement: SERVICES.map((sv, n) => ({ '@type': 'ListItem', position: n + 1, url: `${BASE}/services/${sv.slug}`, name: sv.title })),
+  });
+  await writeRoute('/services', sourceHtml.replace(marker, seoBlock('/services', servicesMeta, idx)));
+  sitemapEntries.push({ loc: `${BASE}/services`, lastmod: new Date().toISOString(), priority: '0.9' });
+  for (const sv of SERVICES) {
+    const route = `/services/${sv.slug}`;
+    const meta = { title: `${sv.title} | Justin DeMatteis`, description: sv.seo, type: 'WebPage' };
+    const g = baseGraph(route, meta);
+    // Breadcrumb: Home › Services › service
+    g['@graph'] = g['@graph'].filter(n => n['@type'] !== 'BreadcrumbList');
+    g['@graph'].push({ '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${BASE}/services` },
+      { '@type': 'ListItem', position: 3, name: sv.title, item: `${BASE}${route}` },
+    ] });
+    g['@graph'].push({
+      '@type': 'Service', '@id': `${BASE}${route}#service`, name: sv.title, serviceType: sv.title,
+      description: sv.intro, url: `${BASE}${route}`, provider: { '@id': `${BASE}/#person` },
+      areaServed: { '@type': 'Country', name: 'Canada' },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: `${sv.title} services`, itemListElement: sv.includes.map(([name, text]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description: text } })) },
+    });
+    await writeRoute(route, sourceHtml.replace(marker, seoBlock(route, meta, g)));
+    sitemapEntries.push({ loc: `${BASE}${route}`, lastmod: new Date().toISOString(), priority: '0.8' });
+  }
+}
+
 // Shopify Studio: settings saved in the admin (SEO overrides, business details, pricing).
 const studioRows = await supabase('site_settings', `select=value&site_key=eq.${encodeURIComponent(SITE_KEY)}&key=eq.global_shopify-studio&limit=1`);
 const studioSettings = studioRows[0]?.value || {};
@@ -273,11 +309,17 @@ const studioGraph = (route, meta, extra = {}) => {
 };
 
 // Shopify Tips (Studio how-to guides; its own site_key in the admin). Scheduled posts appear once their time passes.
-const studioPosts = (await supabase('blog_posts', 'select=slug,title,excerpt,seo_title,seo_description,featured_image,author_name,published_at,updated_at,content_blocks,status&site_key=eq.shopifystudio&status=eq.published&order=published_at.desc'))
-  .filter(p => !p.published_at || new Date(p.published_at) <= new Date());
+// Every published tip gets its page file now (scheduled ones too, so they open with the right title on
+// their day); only tips already live go in the sitemap here. api/sitemap.js adds the rest on their day.
+const allStudioPosts = await supabase('blog_posts', 'select=slug,title,excerpt,seo_title,seo_description,featured_image,author_name,published_at,updated_at,content_blocks,status&site_key=eq.shopifystudio&status=eq.published&order=published_at.desc');
+const isLive = p => !p.published_at || new Date(p.published_at) <= new Date();
+const studioPosts = allStudioPosts.filter(isLive);
 
 // Fixed Studio pages (main, pricing, case study, about, privacy, terms, blog list once it has posts).
+// Addresses that now redirect elsewhere (vercel.json) get no page file and stay out of the sitemap.
+const REDIRECTED = new Set(['/shopify-studio/gallery']);
 for (const route of Object.keys(PAGE_SEO)) {
+  if (REDIRECTED.has(route)) continue;
   const meta = pageSeo(route, studioSettings);
   // Empty blog: the page still exists (no 404), but stays out of Google until the first article.
   if (route === '/shopify-studio/tips' && !studioPosts.length) {
@@ -289,7 +331,7 @@ for (const route of Object.keys(PAGE_SEO)) {
   sitemapEntries.push({ loc: `${BASE}${route}`, lastmod: new Date().toISOString(), priority: route === '/shopify-studio' ? '0.9' : /privacy|terms/.test(route) ? '0.3' : '0.7' });
 }
 
-for (const post of studioPosts) {
+for (const post of allStudioPosts) {
   const route = `/shopify-studio/tips/${post.slug}`;
   const extras = post.content_blocks && !Array.isArray(post.content_blocks) ? post.content_blocks : {};
   const meta = { title: `${post.seo_title || post.title} | Shopify Studio`, description: post.seo_description || post.excerpt || '', ogType: 'article' };
@@ -304,7 +346,7 @@ for (const post of studioPosts) {
   if (faq.length) schema['@graph'].push({ '@type': 'FAQPage', '@id': `${BASE}${route}#faq`, mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   const html = sourceHtml.replace(marker, seoBlock(route, meta, schema, undefined, extras.ogImage || post.featured_image || DEFAULT_OG_IMAGE));
   await writeRoute(route, extras.canonical ? html.replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${esc(extras.canonical)}" />`) : html);
-  sitemapEntries.push({ loc: `${BASE}${route}`, lastmod: post.updated_at || post.published_at || new Date().toISOString(), priority: '0.6' });
+  if (isLive(post)) sitemapEntries.push({ loc: `${BASE}${route}`, lastmod: post.updated_at || post.published_at || new Date().toISOString(), priority: '0.6' });
 }
 
 // Design showcase pages: each describes its own style; new designs are picked up from DESIGNS.
@@ -450,7 +492,8 @@ ${sitemapEntries.map(entry => `  <url>
   </url>`).join('\n')}
 </urlset>
 `;
-await fs.writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
+// Served at /sitemap.xml by api/sitemap.js, which adds scheduled Shopify Tips once they go live.
+await fs.writeFile(path.join(DIST, 'sitemap-pages.xml'), sitemap);
 
 const rssItems = blogs.map(post => {
   const url = `${BASE}/blog/${post.slug}`;

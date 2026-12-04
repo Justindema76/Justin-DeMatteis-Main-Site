@@ -87,6 +87,11 @@ function setCanonical(href) {
   el.href = href;
 }
 
+META['/skills'] = {
+  title: 'Skills | Justin DeMatteis — Web Development, E-commerce & Software',
+  description: 'Front-end, back-end, Shopify, Adobe Commerce, WordPress, SEO and business software skills used on real client projects in Ontario.',
+};
+
 // Service pages (/services, /services/:slug).
 META['/services'] = {
   title: 'Services: Websites, E-commerce, Custom Software & Automation | Justin DeMatteis',

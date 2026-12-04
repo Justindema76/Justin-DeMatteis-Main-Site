@@ -3,6 +3,9 @@
 <title>Sunny Days Kids · Shopify Studio demo store</title>
 <meta name="description" content="One demo Shopify store shown in 8 decade styles. Click through the home page, collections, product pages and cart, built by Justin DeMatteis Shopify Studio.">
 <link rel="canonical" href="https://www.justindematteis.com/shopify-studio/store">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Justin DeMatteis Shopify Studio"><meta property="og:title" content="Sunny Days Kids · Shopify Studio demo store"><meta property="og:description" content="One demo Shopify store shown in 8 decade styles, built by Justin DeMatteis Shopify Studio."><meta property="og:url" content="https://www.justindematteis.com/shopify-studio/store"><meta property="og:image" content="https://www.justindematteis.com/img/showcase/studio-home-v1.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sunny Days Kids · Shopify Studio demo store"><meta name="twitter:description" content="One demo Shopify store shown in 8 decade styles, built by Justin DeMatteis Shopify Studio."><meta name="twitter:image" content="https://www.justindematteis.com/img/showcase/studio-home-v1.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.justindematteis.com/shopify-studio/store#webpage","url":"https://www.justindematteis.com/shopify-studio/store","name":"Sunny Days Kids · Shopify Studio demo store","description":"One demo Shopify store shown in 8 decade styles, built by Justin DeMatteis Shopify Studio.","inLanguage":"en-CA","creator":{"@type":"Person","name":"Justin DeMatteis","url":"https://www.justindematteis.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.justindematteis.com/"},{"@type":"ListItem","position":2,"name":"Shopify Studio","item":"https://www.justindematteis.com/shopify-studio"},{"@type":"ListItem","position":3,"name":"Demo store","item":"https://www.justindematteis.com/shopify-studio/store"}]}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-66VTKST2J0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-66VTKST2J0');</script>
 <script src="/consent.js" defer></script>
@@ -83,8 +86,8 @@ section.blk{padding:56px 0 8px}
 .slide .art{position:absolute;right:7%;bottom:48px;width:360px}
 .slide .in{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:70px 20px 0}
 .card{background:var(--card);border:3px solid var(--pu);border-radius:var(--r);padding:30px 34px;max-width:520px}
-.card h1{font-size:54px;line-height:1;color:var(--pu3)}
-.card h1 em{font-style:normal;color:var(--or)}
+.card h1,.card .slh{font-size:54px;line-height:1;color:var(--pu3)}
+.card h1 em,.card .slh em{font-style:normal;color:var(--or)}
 .card p{color:var(--mu);font-size:18px;margin:14px 0 20px}
 .card .row{display:flex;gap:10px;flex-wrap:wrap}
 .hnav{position:absolute;right:24px;bottom:22px;z-index:3;display:flex;gap:8px}
@@ -324,7 +327,7 @@ details p{margin-top:8px;color:var(--mu);font-size:14.5px}
 @media (max-width:640px){
   header .wrap{height:68px}.logo b{font-size:19px}
   .slides{height:520px}.slide .in{padding-top:40px}
-  .card{padding:22px}.card h1{font-size:38px}
+  .card{padding:22px}.card h1,.card .slh{font-size:38px}
   .sh h2{font-size:30px}
   .ages{grid-template-columns:repeat(3,1fr)}
   .shelves,.why,.gaz,.steps{grid-template-columns:1fr}
@@ -777,7 +780,7 @@ const SLIDES=[
  {h:'Outgrown it? <em>Earn 50%</em>',p:'Drop off clean, seasonal kids\' things any day. We sell them, you get half.',a:['Consign with us','#consign'],b:['See what\'s in','#shop/preloved'],icon:'bear',c:[C.pk,C.or,C.go],rot:40}
 ];
 const waves=`<svg class="waves" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 120 C150 40 300 200 450 110 S700 60 800 140 L800 200 L0 200Z" fill="${C.pu}"/><path d="M0 150 C150 80 300 220 450 140 S700 100 800 170 L800 200 L0 200Z" fill="${C.pk}"/><path d="M0 175 C150 120 300 230 450 170 S700 140 800 190 L800 200 L0 200Z" fill="${C.go}"/></svg>`;
-$('#slides').innerHTML=SLIDES.map((s,i)=>`<div class="slide${i?'':' on'}" style="--c1:${s.c[0]};--c2:${s.c[1]};--c3:${s.c[2]};--rot:${s.rot}deg">${ERA==='60s'?`<span class="rays"></span><span class="sun"></span>${waves}${flower(C.pk,C.go,90,'left:2%;top:62%')}${flower(C.or,C.cr,56,'left:46%;top:8%')}`:`<div class="deco">${ET.deco}</div>`}<div class="art"><div style="aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid #fff;box-shadow:0 0 0 4px ${C.pu}">${art(s.icon,i+2)}</div></div><div class="in"><div class="card"><h1>${s.h}</h1><p>${s.p}</p><div class="row"><a class="btn" href="${s.a[1]}">${s.a[0]}</a><a class="btn or" href="${s.b[1]}">${s.b[0]}</a></div></div></div></div>`).join('');
+$('#slides').innerHTML=SLIDES.map((s,i)=>`<div class="slide${i?'':' on'}" style="--c1:${s.c[0]};--c2:${s.c[1]};--c3:${s.c[2]};--rot:${s.rot}deg">${ERA==='60s'?`<span class="rays"></span><span class="sun"></span>${waves}${flower(C.pk,C.go,90,'left:2%;top:62%')}${flower(C.or,C.cr,56,'left:46%;top:8%')}`:`<div class="deco">${ET.deco}</div>`}<div class="art"><div style="aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid #fff;box-shadow:0 0 0 4px ${C.pu}">${art(s.icon,i+2)}</div></div><div class="in"><div class="card"><${i?'h2':'h1'} class="slh">${s.h}</${i?'h2':'h1'}><p>${s.p}</p><div class="row"><a class="btn" href="${s.a[1]}">${s.a[0]}</a><a class="btn or" href="${s.b[1]}">${s.b[0]}</a></div></div></div></div>`).join('');
 $('#dots').innerHTML=SLIDES.map((_,i)=>`<button aria-label="Slide ${i+1}" data-dot="${i}" class="${i?'':'on'}"></button>`).join('');
 let si=0,st;function goSlide(n){si=(n+SLIDES.length)%SLIDES.length;$$('.slide').forEach((s,i)=>s.classList.toggle('on',i===si));$$('[data-dot]').forEach((d,i)=>d.classList.toggle('on',i===si));clearInterval(st);st=setInterval(()=>goSlide(si+1),7000)}
 $$('[data-sl]').forEach(b=>b.onclick=()=>goSlide(si+ +b.dataset.sl));$$('[data-dot]').forEach(b=>b.onclick=()=>goSlide(+b.dataset.dot));goSlide(0);

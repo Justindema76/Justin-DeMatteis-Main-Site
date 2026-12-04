@@ -35,6 +35,10 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
       "source": "/shopify-studio/tips/:slug",
       "destination": "/shopify-studio/tips"
     }
