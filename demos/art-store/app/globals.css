@@ -404,3 +404,6 @@ h1,h2,h3,.sec-title{font-family:var(--head);font-weight:700;line-height:1.15}
 .hero-bg{inset:-20px;filter:blur(8px) saturate(1.15);opacity:1}
 .hero:before{background:linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.2) 100%)}
 @media(max-width:860px){.hero:before{background:rgba(0,0,0,.5)}}
+/* banner v5: on phones the picture goes on top, text below */
+@media(max-width:860px){.hero-art{order:-1}.hero .wrap{gap:22px}}
+@media(max-width:860px){.hero-pic{aspect-ratio:auto}.hero-art .hero-badge{display:none}.hero .wrap{padding:24px 0 36px}}
