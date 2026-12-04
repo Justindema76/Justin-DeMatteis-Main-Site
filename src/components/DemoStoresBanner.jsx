@@ -43,6 +43,9 @@ const SLIDES = [
   },
 ];
 
+// First slide's title is the page's main heading (the banner is the top of the homepage).
+const H = ({ n, children }) => (n === 0 ? <h1>{children}</h1> : <h2>{children}</h2>);
+
 export default function DemoStoresBanner() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -58,7 +61,7 @@ export default function DemoStoresBanner() {
       <div className="biz-wrap show-grid">
         <div className="show-text">
           <span className="show-tag">{s.tag}</span>
-          <h2>{s.title[0]}<br /><em>{s.title[1]}</em></h2>
+          <H n={n}>{s.title[0]}<br /><em>{s.title[1]}</em></H>
           <p>{s.text}</p>
           <div className="show-actions">
             <a className="show-btn" href={s.url} tabIndex={n === i ? 0 : -1}>{s.button} →</a>

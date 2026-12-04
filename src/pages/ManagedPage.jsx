@@ -26,14 +26,12 @@ export default function ManagedPage({ pageId }) {
   </>;
 }
 
-// Homepage: the demo stores banner goes right after the proof line (under the hero).
+// Homepage: the showcase banner is the top of the page (the old hero block is not shown),
+// then the proof line and the rest of the page.
 function HomeWithDemos({ data }) {
-  const blocks = data?.content || [];
-  const at = blocks.findIndex(b => b.type === 'BizProofBlock');
-  const cut = at >= 0 ? at + 1 : Math.min(1, blocks.length);
+  const blocks = (data?.content || []).filter(b => b.type !== 'BizHeroBlock');
   return <>
-    <PageRenderer data={{ ...data, content: blocks.slice(0, cut) }}/>
     <DemoStoresBanner/>
-    <PageRenderer data={{ ...data, content: blocks.slice(cut) }}/>
+    <PageRenderer data={{ ...data, content: blocks }}/>
   </>;
 }
