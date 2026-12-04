@@ -1,0 +1,3949 @@
+{
+ "takenAt": "2026-12-04T01:45:01.391Z",
+ "categories": [
+  {
+   "id": "da022726-6d6a-4e74-aa9a-9bfc9d403e6e",
+   "site_key": "rentrally",
+   "slug": "tents",
+   "name": "Tents & Canopies",
+   "blurb": "Pop-up shade for markets, parties and lot events.",
+   "image": "/shopify-studio/rent-and-rally/img/tent10-2.jpg",
+   "status": "published",
+   "sort_order": 10,
+   "created_at": "2026-11-07T05:00:45.710395+00:00",
+   "updated_at": "2026-11-07T05:00:45.710395+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "e0d316fb-97fb-4da8-a742-f4f4f0fe922b",
+   "site_key": "rentrally",
+   "slug": "air-dancers",
+   "name": "Air Dancers & Blowers",
+   "blurb": "Waving tube men that stop traffic.",
+   "image": "/shopify-studio/rent-and-rally/img/tubeman-1.jpg",
+   "status": "published",
+   "sort_order": 20,
+   "created_at": "2026-11-07T05:00:45.710395+00:00",
+   "updated_at": "2026-11-07T05:00:45.710395+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "deb6efc9-20df-411f-8c8e-93290c19f71f",
+   "site_key": "rentrally",
+   "slug": "inflatables",
+   "name": "Giant Inflatables",
+   "blurb": "Gorillas, arrows, tires and more, up to 22 ft tall.",
+   "image": "/shopify-studio/rent-and-rally/img/gorilla-1.jpg",
+   "status": "published",
+   "sort_order": 30,
+   "created_at": "2026-11-07T05:00:45.710395+00:00",
+   "updated_at": "2026-11-07T05:00:45.710395+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "548d7266-265c-4c34-82db-ab1d20e361f2",
+   "site_key": "rentrally",
+   "slug": "displays",
+   "name": "Banner Stands & Displays",
+   "blurb": "Indoor and outdoor banner stands for showrooms and shows.",
+   "image": "/shopify-studio/rent-and-rally/img/aframe-1.jpg",
+   "status": "published",
+   "sort_order": 50,
+   "created_at": "2026-11-07T05:00:45.710395+00:00",
+   "updated_at": "2026-11-08T01:39:46.11712+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  }
+ ],
+ "products": [
+  {
+   "id": "4f0a3c9a-5e7b-4855-9b8d-19f09c837a39",
+   "site_key": "rentrally",
+   "slug": "tent10",
+   "category_slug": "tents",
+   "sku": "12011-12015",
+   "name": "10' x 10' Pop-Up Tent",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/tent10-5.jpg",
+    "/shopify-studio/rent-and-rally/img/tent10-1.jpg",
+    "/shopify-studio/rent-and-rally/img/tent10-2.jpg",
+    "/shopify-studio/rent-and-rally/img/tent10-3.jpg",
+    "/shopify-studio/rent-and-rally/img/tent10-4.jpg",
+    "/shopify-studio/rent-and-rally/img/tent10-6.jpg"
+   ],
+   "day_rate": 99.99,
+   "buy_price": 289,
+   "buy_note": "",
+   "buy_url": "https://wheelsauto.com/ca-en/12011-12015-10-x-10-pop-up-tent.html",
+   "badge": "",
+   "description": [
+    "A commercial-grade 10' x 10' pop-up canopy that sets up in minutes. The go-to tent for vendor markets, lot sales, sidewalk events and backyard gatherings.",
+    "We deliver it, set it up and anchor it with base weights, then take it down when your event is over."
+   ],
+   "features": [
+    "Instant pop-up steel frame",
+    "Water-resistant canopy top",
+    "Adjustable leg heights",
+    "Carry bag for easy transport",
+    "Pair with base weights or a tether kit for windy days"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "10' x 10'"
+    },
+    {
+     "label": "Frame",
+     "value": "Steel, pop-up"
+    },
+    {
+     "label": "Setup",
+     "value": "About 5 minutes"
+    },
+    {
+     "label": "Use",
+     "value": "Indoor & outdoor"
+    },
+    {
+     "label": "Anchoring",
+     "value": "Base weights recommended (4 per tent)"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colour",
+     "values": [
+      {
+       "v": "White"
+      },
+      {
+       "v": "Red"
+      },
+      {
+       "v": "Blue"
+      },
+      {
+       "v": "Black"
+      }
+     ]
+    },
+    {
+     "label": "AdditionalTent Base Weights",
+     "values": [
+      {
+       "v": "$25 (Set of 4)"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "weights",
+    "tent20"
+   ],
+   "featured": true,
+   "status": "published",
+   "sort_order": 10,
+   "published_at": "2026-11-07T23:03:19.539+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T05:57:36.018194+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "b3a39fa9-043c-48fa-b533-2ab9c55698fd",
+   "site_key": "rentrally",
+   "slug": "tent20",
+   "category_slug": "tents",
+   "sku": "12021-12025",
+   "name": "10' x 20' Pop-Up Tent",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/tent20-3.jpg",
+    "/shopify-studio/rent-and-rally/img/tent20-1.jpg",
+    "/shopify-studio/rent-and-rally/img/tent20-2.jpg",
+    "/shopify-studio/rent-and-rally/img/tent20-4.jpg",
+    "/shopify-studio/rent-and-rally/img/tent20-5.jpg",
+    "/shopify-studio/rent-and-rally/img/tent20-6.jpg"
+   ],
+   "day_rate": 129.99,
+   "buy_price": 399,
+   "buy_note": "",
+   "buy_url": "https://wheelsauto.com/ca-en/12021-12025-10-x-20-pop-up-tent.html",
+   "badge": "",
+   "description": [
+    "Double the space of our 10' x 10'. Covers food service, seating or a full sales display, and it still pops up in minutes.",
+    "Great for parties, outdoor sales events and corporate gatherings."
+   ],
+   "features": [
+    "Instant pop-up steel frame",
+    "Water-resistant canopy top",
+    "Covers 200 sq. ft.",
+    "Adjustable leg heights",
+    "Delivered, set up and anchored"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "10' x 20'"
+    },
+    {
+     "label": "Frame",
+     "value": "Steel, pop-up"
+    },
+    {
+     "label": "Coverage",
+     "value": "200 sq. ft."
+    },
+    {
+     "label": "Use",
+     "value": "Indoor & outdoor"
+    },
+    {
+     "label": "Anchoring",
+     "value": "Base weights recommended (6 per tent)"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colour",
+     "values": [
+      {
+       "v": "White"
+      },
+      {
+       "v": "Red"
+      },
+      {
+       "v": "Blue"
+      },
+      {
+       "v": "Black"
+      }
+     ]
+    },
+    {
+     "label": "AdditionalTent Base Weights",
+     "values": [
+      {
+       "v": "$50 (set of 6)"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "tent10",
+    "weights",
+    "swooper",
+    "tubeman-airdancers"
+   ],
+   "featured": true,
+   "status": "published",
+   "sort_order": 20,
+   "published_at": "2026-11-07T05:00:45.792+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T05:07:07.690215+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "1d686b27-043a-4c65-b587-f55c3360a7fb",
+   "site_key": "rentrally",
+   "slug": "weights",
+   "category_slug": "tents",
+   "sku": "12099",
+   "name": "Tent Base Weights (Set of 4)",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/weights-1.jpg"
+   ],
+   "day_rate": 34.99,
+   "buy_price": 49.95,
+   "buy_note": "each",
+   "buy_url": "https://wheelsauto.com/ca-en/10-kg-tent-leg-weight-12099.html",
+   "badge": "",
+   "description": [
+    "Cast metal 10 kg weights that hold your tent down in breezy conditions. Four are needed per 10' x 10' tent."
+   ],
+   "features": [
+    "9\" x 9\" cast metal plates",
+    "10 kg each",
+    "Slide over tent legs",
+    "Priced per set of 4"
+   ],
+   "specs": [
+    {
+     "label": "Weight",
+     "value": "10 kg each (40 kg per set)"
+    },
+    {
+     "label": "Size",
+     "value": "9\" x 9\""
+    },
+    {
+     "label": "Material",
+     "value": "Cast metal"
+    },
+    {
+     "label": "Fits",
+     "value": "Standard pop-up tent legs"
+    }
+   ],
+   "options": [],
+   "related": [
+    "tent10",
+    "tent20"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 30,
+   "published_at": "2026-11-07T05:00:45.792+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T03:20:26.568313+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "8570e826-c148-40ec-93a1-7268c4bc8719",
+   "site_key": "rentrally",
+   "slug": "tubeman-airdancers",
+   "category_slug": "air-dancers",
+   "sku": "9201-9205",
+   "name": "21' Gigantic Tube Man Air Dancer With Blower",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794092985803-Cheerful-Green-Air-Dancer-at-the-Dealership.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794100347619-Colorful-Inflatable-Tube-Man-Quartet.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095147086-Green-Inflatable-Tube-Dancer.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095211425-Red-Wacky-Waving-Air-Dancer.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095243239-Bright-Yellow-Inflatable-Tube-Man.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095282250-Blue-Inflatable-Tube-Man-with-Yellow-Fringe.png",
+    "/shopify-studio/rent-and-rally/img/powerblower-1.jpg"
+   ],
+   "day_rate": 69.99,
+   "buy_price": 199,
+   "buy_note": "",
+   "buy_url": "https://wheelsauto.com/ca-en/9201-9205-gigantic-tube-man-air-dancer.html",
+   "badge": "",
+   "description": [
+    "The classic waving tube man, built to be seen from the road. Pick your colour, plug in the blower and watch the traffic slow down.",
+    "Rent one, or line up a few in different colours for a grand opening."
+   ],
+   "features": [
+    "Approx. 20 ft tall",
+    "Bright, high-visibility colours",
+    "Constant waving motion",
+    "Needs one power blower (rent separately or in a package)"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "Approx. 20 ft"
+    },
+    {
+     "label": "Colours",
+     "value": "Green, Red, Yellow, Orange, Blue"
+    },
+    {
+     "label": "Power",
+     "value": "Air dancer blower, standard outlet"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colour",
+     "values": [
+      {
+       "v": "Green",
+       "img": 3
+      },
+      {
+       "v": "Red",
+       "img": 4
+      },
+      {
+       "v": "Yellow",
+       "img": 5
+      },
+      {
+       "v": "Blue",
+       "img": 6
+      }
+     ]
+    }
+   ],
+   "related": [
+    "powerblower",
+    "crazy-salesman-air-dancers",
+    "clowndancer",
+    "inflblower",
+    "arrow"
+   ],
+   "featured": true,
+   "status": "published",
+   "sort_order": 40,
+   "published_at": "2026-11-07T05:00:45.792+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T08:27:01.417415+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "c425585a-75db-4202-935b-9dfa88c54fc6",
+   "site_key": "rentrally",
+   "slug": "crazy-salesman-air-dancers",
+   "category_slug": "air-dancers",
+   "sku": "9101-9105",
+   "name": "16' Crazy Car Salesman Air Dancers with Blower",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794093549450-Used-Cars-Sale-Air-Dancer.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794093831280-Dealership-Air-Dancers-Sale-Collage.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794093520158-Used-Cars-Sale-Inflatable-Tube-Man.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794094206208-Red-Inflatable-Auto-Sale-Dancer.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794094272316-Red-Trucks-Sale-Inflatable-Air-Dancer.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794094561863-NEW-CARS-SALE-Inflatable-Mascot.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794094422283-Red-Inflatable-Sale-Tube-Man.png",
+    "/shopify-studio/rent-and-rally/img/powerblower-1.jpg"
+   ],
+   "day_rate": 69.99,
+   "buy_price": 199,
+   "buy_note": "blower not included",
+   "buy_url": "https://wheelsauto.com/ca-en/9101l-9105r-crazy-car-salesman-air-dancers.html",
+   "badge": "",
+   "description": [
+    "They dance, they swing, they never get tired. The Crazy Car Salesman stands over 16 feet tall, waving his arms with a big yellow SALE arrow across his body.",
+    "A powerful fan blows him up while special vents let the air escape, which makes him dance. Pick one of the 5 dancers and which way the SALE arrow points. Printed on one side. Needs one power blower (9199), rented separately."
+   ],
+   "features": [
+    "Over 16' tall",
+    "5 dancers: Used Cars, Auto Sale, Trucks, New Cars or No Print",
+    "SALE arrow points left or right",
+    "Printed on one side",
+    "Needs one power blower (9199), rented separately"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "Over 16' tall"
+    },
+    {
+     "label": "Models",
+     "value": "9101 Used Cars · 9102 Auto Sale · 9103 Trucks · 9104 New Cars · 9105 No Print"
+    },
+    {
+     "label": "Arrow",
+     "value": "Left (L) or right (R) facing"
+    },
+    {
+     "label": "Print",
+     "value": "One side"
+    },
+    {
+     "label": "Colour",
+     "value": "Red with yellow SALE arrow"
+    },
+    {
+     "label": "Power",
+     "value": "Power blower 9199 (rented separately), standard outlet"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor. Check local bylaws"
+    }
+   ],
+   "options": [
+    {
+     "label": "Choose your dancer",
+     "style": "tiles",
+     "values": [
+      {
+       "v": "Used Cars (9101)",
+       "img": 3
+      },
+      {
+       "v": "Auto Sale (9102)",
+       "img": 4
+      },
+      {
+       "v": "Trucks (9103)",
+       "img": 5
+      },
+      {
+       "v": "New Cars (9104)",
+       "img": 6
+      },
+      {
+       "v": "No Print (9105)",
+       "img": 7
+      }
+     ]
+    },
+    {
+     "label": "Arrow points",
+     "style": "cards",
+     "values": [
+      {
+       "v": "Left (L)",
+       "note": "SALE arrow points to the left, as shown."
+      },
+      {
+       "v": "Right (R)",
+       "note": "SALE arrow points to the right."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "powerblower",
+    "tubeman-airdancers",
+    "clowndancer",
+    "gorilla"
+   ],
+   "featured": true,
+   "status": "published",
+   "sort_order": 50,
+   "published_at": "2026-11-07T05:00:45.792+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T08:27:24.328654+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "deffd22c-d478-44f5-8551-e1ff7317f16c",
+   "site_key": "rentrally",
+   "slug": "clowndancer",
+   "category_slug": "air-dancers",
+   "sku": "9105",
+   "name": "Sale Clown Air Dancer with Blower",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095809338-Colorful-Furniture-Store-Sale-Clown.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095810173-Colorful-Inflatable-Sale-Clown.png",
+    "/shopify-studio/rent-and-rally/img/powerblower-1.jpg"
+   ],
+   "day_rate": 174.99,
+   "buy_price": 289,
+   "buy_note": "",
+   "buy_url": "https://wheelsauto.com/ca-en/sale-clown-air-dancer-9105.html",
+   "badge": "",
+   "description": [
+    "A colourful clown air dancer that waves and dances to draw attention to your sale event in a big way."
+   ],
+   "features": [
+    "Approx. 12 ft tall",
+    "Printed SALE message",
+    "Printed on one side",
+    "Needs one power blower"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "Approx. 12'"
+    },
+    {
+     "label": "Print",
+     "value": "One side"
+    },
+    {
+     "label": "Power",
+     "value": "Air dancer blower, standard outlet"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor"
+    }
+   ],
+   "options": [],
+   "related": [
+    "powerblower",
+    "inflclown",
+    "tubeman-airdancers"
+   ],
+   "featured": true,
+   "status": "published",
+   "sort_order": 60,
+   "published_at": "2026-11-07T05:00:45.792+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T05:26:23.661618+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "983a4d9f-ddf0-4e72-9cd2-1900af6e3061",
+   "site_key": "rentrally",
+   "slug": "powerblower",
+   "category_slug": "air-dancers",
+   "sku": "9199",
+   "name": "Power Blower for Air Dancers",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/powerblower-1.jpg"
+   ],
+   "day_rate": 59.99,
+   "buy_price": 479.95,
+   "buy_note": "",
+   "buy_url": "https://wheelsauto.com/ca-en/power-blower-for-air-dancers-9199.html",
+   "badge": "",
+   "description": [
+    "A powerful 3/4 HP fan that keeps air dancers standing tall and moving. Two speeds, with wheels for easy moving."
+   ],
+   "features": [
+    "3/4 HP motor",
+    "Two speed settings",
+    "Wheels for easy moving",
+    "Runs one air dancer"
+   ],
+   "specs": [
+    {
+     "label": "Motor",
+     "value": "3/4 HP"
+    },
+    {
+     "label": "Speeds",
+     "value": "2"
+    },
+    {
+     "label": "Power",
+     "value": "Standard outdoor outlet"
+    },
+    {
+     "label": "Fits",
+     "value": "All air dancers"
+    }
+   ],
+   "options": [],
+   "related": [
+    "tubeman-airdancers",
+    "crazy-salesman-air-dancers",
+    "clowndancer"
+   ],
+   "featured": true,
+   "status": "published",
+   "sort_order": 70,
+   "published_at": "2026-11-07T05:00:45.792+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T05:29:49.973183+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "4a4edc1d-7566-449f-ac84-d086e53c62fb",
+   "site_key": "rentrally",
+   "slug": "inflblower",
+   "category_slug": "inflatables",
+   "sku": "BR15-BR35",
+   "name": "Blower for Inflatables",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 49.99,
+   "buy_price": 199,
+   "buy_note": "",
+   "buy_url": "https://wheelsauto.com/ca-en/br15-br35-blower-for-inflatables.html",
+   "badge": "",
+   "description": [
+    "A constant-air blower for giant inflatables. Included free with every giant inflatable rental, and available on its own for your own inflatables."
+   ],
+   "features": [
+    "Constant airflow",
+    "Two models: BR15 (250 CFM) or BR35 (600 CFM)",
+    "Weather-resistant housing",
+    "Standard outlet"
+   ],
+   "specs": [
+    {
+     "label": "BR15",
+     "value": "3.2 amps, 250 CFM, 3200 RPM"
+    },
+    {
+     "label": "BR35",
+     "value": "5.5 amps, 600 CFM, 3200 RPM"
+    },
+    {
+     "label": "Power",
+     "value": "115V standard outdoor outlet, 6' cord"
+    },
+    {
+     "label": "Fits",
+     "value": "Giant inflatables"
+    }
+   ],
+   "options": [
+    {
+     "label": "Model",
+     "style": "cards",
+     "values": [
+      {
+       "v": "BR15 blower",
+       "note": "3.2 amps, 250 CFM. Single speed 3200 RPM, 6' power cord, 115V. UL listed."
+      },
+      {
+       "v": "BR35 blower (+$20/day)",
+       "note": "5.5 amps, 600 CFM. Single speed 3200 RPM, 6' power cord, 115V. More air for bigger inflatables."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "arrow",
+    "tire",
+    "gorilla",
+    "inflsalesman"
+   ],
+   "featured": true,
+   "status": "published",
+   "sort_order": 80,
+   "published_at": "2026-11-07T05:00:45.792+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T06:03:44.338582+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "7522220d-12fa-4540-9acc-633736aa4ee0",
+   "site_key": "rentrally",
+   "slug": "gorilla",
+   "category_slug": "inflatables",
+   "sku": "9160",
+   "name": "Gigantic 22' Inflatable Gorilla",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794097062076-Giant-Sale-Gorilla-at-Chrysler-Dealership.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794096776136-Giant-Inflatable-Gorilla-at-Car-Dealership.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794097081321-Inflatable-Gorilla-SALE-Display.png",
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 249.99,
+   "buy_price": 1595,
+   "buy_note": "",
+   "buy_url": "https://wheelsauto.com/ca-en/gigantic-22-inflatable-gorilla-9160.html",
+   "badge": "",
+   "description": [
+    "Nothing draws as much attention as this gigantic inflatable gorilla. At 22 feet tall it can be seen from blocks away.",
+    "Add a sign shirt with your message: SALE, GRAND OPENING, TRUCK EVENT and more."
+   ],
+   "features": [
+    "22 ft tall",
+    "Steel stakes and tethers included",
+    "Blower included with rental",
+    "Add a message shirt for $25/day"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "22'"
+    },
+    {
+     "label": "Anchoring",
+     "value": "Steel stakes & tethers"
+    },
+    {
+     "label": "Power",
+     "value": "Blower included, standard outlet"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor"
+    },
+    {
+     "label": "Setup",
+     "value": "Delivered & set up by our crew"
+    }
+   ],
+   "options": [
+    {
+     "label": "Blower",
+     "style": "cards",
+     "values": [
+      {
+       "v": "BR15 blower",
+       "tag": "Included",
+       "note": "3.2 amps, 250 CFM. Standard blower, included with the rental."
+      },
+      {
+       "v": "BR35 blower (+$20/day)",
+       "note": "5.5 amps, 600 CFM. More air: stands up faster and stays firmer in wind."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "shirt",
+    "arrow",
+    "tire",
+    "tubeman-airdancers",
+    "crazy-salesman-air-dancers",
+    "clowndancer",
+    "powerblower",
+    "inflblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 90,
+   "published_at": "2026-11-08T00:07:43.021+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T06:12:35.034042+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "3233c0fb-bd83-46f9-9756-29933cff0f20",
+   "site_key": "rentrally",
+   "slug": "arrow",
+   "category_slug": "inflatables",
+   "sku": "9140",
+   "name": "Dual-Sided 12' Inflatable Sale Arrow",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/arrow-1.jpg",
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 249.99,
+   "buy_price": 1295,
+   "buy_note": "",
+   "buy_url": "https://wheelsauto.com/ca-en/dual-sided-12-inflatable-sale-arrow-9140.html",
+   "badge": "",
+   "description": [
+    "Point customers right to your door. This dual-sided inflatable arrow gets noticed from miles away.",
+    "It can be staked into the ground or fastened in the bed of a pickup truck. Check local bylaws before use."
+   ],
+   "features": [
+    "Printed on both sides",
+    "Tethers included",
+    "Ground or truck-bed mounting",
+    "Blower included with rental"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "12' tall x 12' wide x 4' deep"
+    },
+    {
+     "label": "Print",
+     "value": "Dual-sided"
+    },
+    {
+     "label": "Mounting",
+     "value": "Ground stakes or truck bed"
+    },
+    {
+     "label": "Power",
+     "value": "Blower included, standard outlet"
+    }
+   ],
+   "options": [
+    {
+     "label": "Blower",
+     "style": "cards",
+     "values": [
+      {
+       "v": "BR15 blower",
+       "tag": "Included",
+       "note": "3.2 amps, 250 CFM. Standard blower, included with the rental."
+      },
+      {
+       "v": "BR35 blower (+$20/day)",
+       "note": "5.5 amps, 600 CFM. More air: stands up faster and stays firmer in wind."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "gorilla",
+    "tire",
+    "inflsalesman",
+    "tubeman-airdancers",
+    "crazy-salesman-air-dancers",
+    "clowndancer",
+    "powerblower",
+    "inflblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 110,
+   "published_at": "2026-11-08T04:29:33.056+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T06:12:35.366336+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "2195fbe0-fb6a-4aa8-beda-73c571775d97",
+   "site_key": "rentrally",
+   "slug": "balloon-inflatable",
+   "category_slug": "inflatables",
+   "sku": "9150-9159",
+   "name": "Gigantic Balloon Shape Inflatable",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794117503557-Colorful-SALE-Balloons-at-a-Car-Dealership.png",
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 249.99,
+   "buy_price": 749,
+   "buy_note": "",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "Park one of these on your lot and watch heads turn. A giant hot-air-balloon shape in bright rainbow colours with a big SALE band that brings a carnival feel to any sale event.",
+    "Comes with tie-down ropes and ground stakes to hold it securely. Available 16 ft or 18 ft tall. Check local bylaws before use."
+   ],
+   "features": [
+    "16' or 18' tall",
+    "Bright rainbow colours with SALE band",
+    "Tie-down ropes and ground stakes included",
+    "Blower included with rental"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "16' (9150) or 18' (9159)"
+    },
+    {
+     "label": "Anchoring",
+     "value": "Tie-down ropes & ground stakes"
+    },
+    {
+     "label": "Power",
+     "value": "Blower included (BR15), standard outlet"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor. Check local bylaws"
+    },
+    {
+     "label": "Setup",
+     "value": "Delivered & set up by our crew"
+    }
+   ],
+   "options": [
+    {
+     "label": "Size",
+     "style": "cards",
+     "values": [
+      {
+       "v": "16' tall"
+      },
+      {
+       "v": "18' tall (+$50/day)"
+      }
+     ]
+    },
+    {
+     "label": "Blower",
+     "style": "cards",
+     "values": [
+      {
+       "v": "BR15 blower",
+       "tag": "Included",
+       "note": "3.2 amps, 250 CFM. Standard blower, included with the rental."
+      },
+      {
+       "v": "BR35 blower (+$20/day)",
+       "note": "5.5 amps, 600 CFM. More air: stands up faster and stays firmer in wind."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "gorilla",
+    "arrow",
+    "tire",
+    "inflsalesman",
+    "inflblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 120,
+   "published_at": "2026-11-08T05:58:30.344+00:00",
+   "created_at": "2026-11-08T05:57:42.408841+00:00",
+   "updated_at": "2026-11-08T06:12:35.519617+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "15b95b2b-b6d4-49b2-b9f6-535ac5e80164",
+   "site_key": "rentrally",
+   "slug": "inflsalesman",
+   "category_slug": "inflatables",
+   "sku": "9115-9120",
+   "name": "Inflatable Manager Salesman",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794097365299-Inflatable-Car-Sale-Mascot-at-Dealership.png",
+    "/shopify-studio/rent-and-rally/img/inflsalesman-2.jpg",
+    "/shopify-studio/rent-and-rally/img/inflsalesman-3.jpg",
+    "/shopify-studio/rent-and-rally/img/inflsalesman-4.jpg",
+    "/shopify-studio/rent-and-rally/img/inflsalesman-5.jpg",
+    "/shopify-studio/rent-and-rally/img/inflsalesman-6.jpg",
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 299.99,
+   "buy_price": 795,
+   "buy_note": "banner not included",
+   "buy_url": "https://wheelsauto.com/ca-en/9115-9120-inflatable-manager-salesman.html",
+   "badge": "",
+   "description": [
+    "Replace your manager or salesman in a hurry with this guy. He approves every deal and never complains. A giant heavyweight vinyl salesman, 12 ft or 18 ft tall, giving two thumbs up.",
+    "The banner he holds is not part of the rental. Pick no banner, buy one of the 6 stock banners, or order a custom one with your own message. Banners are yours to keep."
+   ],
+   "features": [
+    "12' or 18' tall",
+    "Heavyweight vinyl",
+    "Ropes and stakes included",
+    "Blower included with rental",
+    "Banner optional: stock or custom, yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "12' (9115) or 18' (9120)"
+    },
+    {
+     "label": "Material",
+     "value": "Heavyweight vinyl"
+    },
+    {
+     "label": "Banner",
+     "value": "Not included. Stock $35, custom $99 (12') / $129 (18') + set-up"
+    },
+    {
+     "label": "Power",
+     "value": "Blower included (BR15 for 12', BR35 for 18')"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor. Check local bylaws"
+    }
+   ],
+   "options": [
+    {
+     "label": "Size",
+     "style": "cards",
+     "values": [
+      {
+       "v": "12' tall",
+       "img": 2
+      },
+      {
+       "v": "18' tall (+$265/day)",
+       "img": 5
+      }
+     ]
+    },
+    {
+     "when": {
+      "has": "12'",
+      "option": "Size"
+     },
+     "label": "Banner",
+     "style": "cards",
+     "values": [
+      {
+       "v": "No banner",
+       "note": "The salesman on his own, thumbs up."
+      },
+      {
+       "v": "Sale banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "Used Car Blowout banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "Managers Sale Event banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "I'll Sign Any Deal banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "Biggest Deals In Town banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "Managers Away Sale banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "Custom banner (+$149 one-time)",
+       "note": "$99 banner + $50 artwork set-up. Your message, yours to keep."
+      }
+     ]
+    },
+    {
+     "when": {
+      "has": "18'",
+      "option": "Size"
+     },
+     "label": "Banner",
+     "style": "cards",
+     "values": [
+      {
+       "v": "No banner",
+       "note": "The salesman on his own, thumbs up."
+      },
+      {
+       "v": "Sale banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "Used Car Blowout banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "Managers Sale Event banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "I'll Sign Any Deal banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "Biggest Deals In Town banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "Managers Away Sale banner (+$35 one-time)",
+       "note": "Stock red-and-white banner. Yours to keep."
+      },
+      {
+       "v": "Custom banner (+$179 one-time)",
+       "note": "$129 banner + $50 artwork set-up. Your message, yours to keep."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "arrow",
+    "gorilla",
+    "inflclown"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 120,
+   "published_at": "2026-11-08T00:19:41.932+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T05:16:59.981787+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "8572a1c2-2325-497a-9574-8beed1295e1a",
+   "site_key": "rentrally",
+   "slug": "tire",
+   "category_slug": "inflatables",
+   "sku": "9165",
+   "name": "Giant Inflatable Tire",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794097656179-Inflatable-Tire-Sale-Display.png",
+    "/shopify-studio/rent-and-rally/img/tire-2.jpg",
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 349.99,
+   "buy_price": 1595,
+   "buy_note": "",
+   "buy_url": "https://wheelsauto.com/ca-en/giant-inflatable-tire-9165.html",
+   "badge": "",
+   "description": [
+    "Get noticed by everyone driving past. This gigantic inflatable tire is printed on both sides with \"Tire Sale on Now\".",
+    "A perfect fit for tire season, service departments and auto shops."
+   ],
+   "features": [
+    "Printed both sides: \"Tire Sale on Now\"",
+    "Ground stakes and tethers included",
+    "Easy setup and takedown",
+    "Blower included with rental"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "17' tall x 17' wide x 10' deep"
+    },
+    {
+     "label": "Print",
+     "value": "Dual-sided"
+    },
+    {
+     "label": "Power",
+     "value": "Blower included, standard outlet"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor"
+    }
+   ],
+   "options": [
+    {
+     "label": "Blower",
+     "style": "cards",
+     "values": [
+      {
+       "v": "BR15 blower",
+       "tag": "Included",
+       "note": "3.2 amps, 250 CFM. Standard blower, included with the rental."
+      },
+      {
+       "v": "BR35 blower (+$20/day)",
+       "note": "5.5 amps, 600 CFM. More air: stands up faster and stays firmer in wind."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "gorilla",
+    "arrow",
+    "tubeman-airdancers",
+    "crazy-salesman-air-dancers",
+    "clowndancer",
+    "powerblower",
+    "inflblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 140,
+   "published_at": "2026-11-08T00:27:22.474+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T06:12:35.189363+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "cb2bdfd4-8cc4-49d8-8050-79ec2f9014d8",
+   "site_key": "rentrally",
+   "slug": "windmaster-sidewalk-sign",
+   "category_slug": "displays",
+   "sku": "107302",
+   "name": "Windmaster Sidewalk Sign",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/sidewalk-3.jpg",
+    "/shopify-studio/rent-and-rally/img/sidewalk-1.jpg",
+    "/shopify-studio/rent-and-rally/img/sidewalk-2.jpg"
+   ],
+   "day_rate": 49.99,
+   "buy_price": 229,
+   "buy_note": "",
+   "buy_url": "https://wheelsauto.com/ca-en/107302-107302-ss-windmaster-sign-frame.html",
+   "badge": "",
+   "description": [
+    "A double-sided sidewalk sign with a spring-mounted frame that flexes in the wind instead of blowing over.",
+    "The snap-open frame takes 24\" x 36\" posters. Bring your own, or order a custom printed sign that is yours to keep."
+   ],
+   "features": [
+    "Double-sided display",
+    "Snap-open aluminum frame",
+    "Spring-mounted for windy days",
+    "Base fills with water or sand",
+    "Indoor & outdoor use"
+   ],
+   "specs": [
+    {
+     "label": "Graphic size",
+     "value": "36\" H x 24\" W"
+    },
+    {
+     "label": "Display",
+     "value": "Double-sided"
+    },
+    {
+     "label": "Frame",
+     "value": "Snap-open aluminum"
+    },
+    {
+     "label": "Base",
+     "value": "Fillable with water or sand"
+    },
+    {
+     "label": "Custom sign",
+     "value": "$39.95 + $50 one-time artwork set-up"
+    }
+   ],
+   "options": [
+    {
+     "label": "Sign",
+     "values": [
+      {
+       "v": "I have my own 24\" x 36\" posters"
+      },
+      {
+       "v": "Custom printed sign, 1 side (+$89.95 one-time)"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "aframe",
+    "lot-signs",
+    "blade"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 170,
+   "published_at": "2026-11-08T03:03:09.113+00:00",
+   "created_at": "2026-11-07T05:00:45.833894+00:00",
+   "updated_at": "2026-11-08T05:46:27.305261+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "ef8f71bc-9ea7-491b-8dae-086c03d96e1a",
+   "site_key": "rentrally",
+   "slug": "aframe",
+   "category_slug": "displays",
+   "sku": "1082436-1083248",
+   "name": "A-Frame Sign (32\" x 48\")",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/aframe-1.jpg",
+    "/shopify-studio/rent-and-rally/img/aframe-2.jpg",
+    "/shopify-studio/rent-and-rally/img/aframe-3.jpg"
+   ],
+   "day_rate": 44.99,
+   "buy_price": 109.95,
+   "buy_note": "frame only",
+   "buy_url": "https://wheelsauto.com/ca-en/1082436-1083248-a-frame-style-steel-sign-holder.html",
+   "badge": "",
+   "description": [
+    "A sturdy powder-coated steel A-frame that holds two 32\" x 48\" coroplast signs back to back. Folds flat with a top handle for easy moving.",
+    "Hardware rental only: signs are not included. Bring your own 32\" x 48\" coroplast signs and we set them in the frames."
+   ],
+   "features": [
+    "Hardware rental: signs not included",
+    "Holds two 32\" x 48\" signs back to back",
+    "Stands on its own: pavement, concrete or indoors"
+   ],
+   "specs": [
+    {
+     "label": "Sign size",
+     "value": "32\" x 48\""
+    },
+    {
+     "label": "Frame",
+     "value": "Powder-coated steel"
+    },
+    {
+     "label": "Signs",
+     "value": "Not included (bring your own 32\" x 48\" signs)"
+    },
+    {
+     "label": "Use",
+     "value": "Indoor & outdoor"
+    }
+   ],
+   "options": [
+    {
+     "label": "Quantity pricing",
+     "style": "pricing",
+     "values": [
+      {
+       "v": "3 or more: 10% off"
+      },
+      {
+       "v": "5 or more: 15% off"
+      },
+      {
+       "v": "10 or more: 20% off"
+      },
+      {
+       "v": "Maximum 10"
+      }
+     ]
+    },
+    {
+     "off": true,
+     "hint": "You rent the frame. Signs are optional.",
+     "label": "Signs",
+     "style": "cards",
+     "values": [
+      {
+       "v": "No signs, I'll supply my own",
+       "note": "Bring your own 32\" x 48\" signs and we put them in the frames."
+      },
+      {
+       "v": "Buy stock signs",
+       "note": "Pick a design for each side below. $64.95 per sign, yours to keep."
+      },
+      {
+       "v": "Buy custom signs, both sides (+$189.90 one-time)",
+       "note": "2 signs at $69.95 + $50 artwork set-up. Yours to keep."
+      }
+     ]
+    },
+    {
+     "off": true,
+     "when": {
+      "has": "stock",
+      "option": "Signs"
+     },
+     "label": "Side 1 sign",
+     "values": [
+      {
+       "v": "We Pay Cash For Your Car! (+$64.95 one-time)"
+      },
+      {
+       "v": "Sale On Now! (+$64.95 one-time)"
+      },
+      {
+       "v": "Used Car Sale On Now! (+$64.95 one-time)"
+      },
+      {
+       "v": "Tight On Cash? Vehicles For Every Budget (+$64.95 one-time)"
+      },
+      {
+       "v": "Certified Pre-Owned Center (+$64.95 one-time)"
+      },
+      {
+       "v": "Many Finance Options Available (+$64.95 one-time)"
+      },
+      {
+       "v": "Top Dollar Paid For Your Trade-In (+$64.95 one-time)"
+      },
+      {
+       "v": "We Buy & Sell Quality Pre-Owned Vehicles (+$64.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Vehicle Centre (+$64.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Centre (+$64.95 one-time)"
+      },
+      {
+       "v": "Open During Construction (green) (+$64.95 one-time)"
+      },
+      {
+       "v": "Open During Construction (yellow) (+$64.95 one-time)"
+      },
+      {
+       "v": "Extended Warranty Available (+$64.95 one-time)"
+      },
+      {
+       "v": "Truck Centre (+$64.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Truck Sale! (+$64.95 one-time)"
+      },
+      {
+       "v": "Truck Event! (+$64.95 one-time)"
+      },
+      {
+       "v": "Truck Sale Extravaganza (+$64.95 one-time)"
+      },
+      {
+       "v": "Store-Wide Vehicle Sale! (+$64.95 one-time)"
+      },
+      {
+       "v": "Store-Wide Sale (blue) (+$64.95 one-time)"
+      },
+      {
+       "v": "Store-Wide Sale! (burst) (+$64.95 one-time)"
+      },
+      {
+       "v": "Red Hot Clear The Lot! (your dates) (+$64.95 one-time)"
+      },
+      {
+       "v": "Red Hot Clear The Lot (car) (+$64.95 one-time)"
+      },
+      {
+       "v": "Sale On Now (yellow) (+$64.95 one-time)"
+      },
+      {
+       "v": "Sale On Now (red) (+$64.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Vehicles Sale On Now (+$64.95 one-time)"
+      },
+      {
+       "v": "Tires: Tire Sale (+$64.95 one-time)"
+      },
+      {
+       "v": "Tire Sale! (+$64.95 one-time)"
+      },
+      {
+       "v": "Tire Sale! (service bay) (+$64.95 one-time)"
+      }
+     ]
+    },
+    {
+     "off": true,
+     "when": {
+      "has": "stock",
+      "option": "Signs"
+     },
+     "label": "Side 2 sign",
+     "values": [
+      {
+       "v": "Same design as side 1 (+$64.95 one-time)"
+      },
+      {
+       "v": "Leave side 2 blank"
+      },
+      {
+       "v": "We Pay Cash For Your Car! (+$64.95 one-time)"
+      },
+      {
+       "v": "Sale On Now! (+$64.95 one-time)"
+      },
+      {
+       "v": "Used Car Sale On Now! (+$64.95 one-time)"
+      },
+      {
+       "v": "Tight On Cash? Vehicles For Every Budget (+$64.95 one-time)"
+      },
+      {
+       "v": "Certified Pre-Owned Center (+$64.95 one-time)"
+      },
+      {
+       "v": "Many Finance Options Available (+$64.95 one-time)"
+      },
+      {
+       "v": "Top Dollar Paid For Your Trade-In (+$64.95 one-time)"
+      },
+      {
+       "v": "We Buy & Sell Quality Pre-Owned Vehicles (+$64.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Vehicle Centre (+$64.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Centre (+$64.95 one-time)"
+      },
+      {
+       "v": "Open During Construction (green) (+$64.95 one-time)"
+      },
+      {
+       "v": "Open During Construction (yellow) (+$64.95 one-time)"
+      },
+      {
+       "v": "Extended Warranty Available (+$64.95 one-time)"
+      },
+      {
+       "v": "Truck Centre (+$64.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Truck Sale! (+$64.95 one-time)"
+      },
+      {
+       "v": "Truck Event! (+$64.95 one-time)"
+      },
+      {
+       "v": "Truck Sale Extravaganza (+$64.95 one-time)"
+      },
+      {
+       "v": "Store-Wide Vehicle Sale! (+$64.95 one-time)"
+      },
+      {
+       "v": "Store-Wide Sale (blue) (+$64.95 one-time)"
+      },
+      {
+       "v": "Store-Wide Sale! (burst) (+$64.95 one-time)"
+      },
+      {
+       "v": "Red Hot Clear The Lot! (your dates) (+$64.95 one-time)"
+      },
+      {
+       "v": "Red Hot Clear The Lot (car) (+$64.95 one-time)"
+      },
+      {
+       "v": "Sale On Now (yellow) (+$64.95 one-time)"
+      },
+      {
+       "v": "Sale On Now (red) (+$64.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Vehicles Sale On Now (+$64.95 one-time)"
+      },
+      {
+       "v": "Tires: Tire Sale (+$64.95 one-time)"
+      },
+      {
+       "v": "Tire Sale! (+$64.95 one-time)"
+      },
+      {
+       "v": "Tire Sale! (service bay) (+$64.95 one-time)"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "lot-signs",
+    "windmaster-sidewalk-sign",
+    "dbs"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 190,
+   "published_at": "2026-11-08T01:38:29.086+00:00",
+   "created_at": "2026-11-07T06:58:26.021799+00:00",
+   "updated_at": "2026-11-08T05:46:11.167761+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "b3cb0296-543d-4ebe-8618-c0a2c3b92fcc",
+   "site_key": "rentrally",
+   "slug": "lot-signs",
+   "category_slug": "displays",
+   "sku": "1083224",
+   "name": "Quickie Lot Sign A-Frame (24\" x 32\")",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/quickie-1.jpg",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794107232550-Certified-Pre-Owned-Dealership-Sign.png"
+   ],
+   "day_rate": 29.99,
+   "buy_price": 79.95,
+   "buy_note": "frame only",
+   "buy_url": "https://wheelsauto.com/ca-en/quickie-auto-sign-a-frame-holder-1083224.html",
+   "badge": "",
+   "description": [
+    "A compact steel A-frame with a carry handle that holds two 24\" x 32\" Quickie lot signs. It stands on its own, so it is made for pavement: in front of feature vehicles, along the curb or at the lot entrance.",
+    "Hardware rental only: signs are not included. Bring your own 24\" x 32\" coroplast signs and we set them in the frames."
+   ],
+   "features": [
+    "Hardware rental: signs not included",
+    "Holds two 24\" x 32\" signs",
+    "Stands on its own on pavement",
+    "Carry handle"
+   ],
+   "specs": [
+    {
+     "label": "Sign size",
+     "value": "24\" tall x 32\" wide"
+    },
+    {
+     "label": "Frame",
+     "value": "Steel A-frame with carry handle"
+    },
+    {
+     "label": "Signs",
+     "value": "Not included (bring your own 24\" x 32\" signs)"
+    },
+    {
+     "label": "Use",
+     "value": "Pavement"
+    }
+   ],
+   "options": [
+    {
+     "label": "Quantity pricing",
+     "style": "pricing",
+     "values": [
+      {
+       "v": "Minimum 3"
+      },
+      {
+       "v": "Minimum period: weekend"
+      },
+      {
+       "v": "5 or more: 10% off"
+      },
+      {
+       "v": "10 or more: 15% off"
+      },
+      {
+       "v": "Maximum 10"
+      }
+     ]
+    },
+    {
+     "off": true,
+     "hint": "You rent the frame. Signs are optional.",
+     "label": "Signs",
+     "style": "cards",
+     "values": [
+      {
+       "v": "No signs, I'll supply my own",
+       "note": "Bring your own 24\" x 32\" signs and we put them in the frames."
+      },
+      {
+       "v": "Buy stock signs",
+       "note": "Pick a design for each side below. $34.95 per sign, yours to keep."
+      },
+      {
+       "v": "Buy custom signs, both sides (+$123.90 one-time)",
+       "note": "2 signs at $36.95 + $50 artwork set-up. Yours to keep."
+      }
+     ]
+    },
+    {
+     "off": true,
+     "when": {
+      "has": "stock",
+      "option": "Signs"
+     },
+     "label": "Side 1 sign",
+     "values": [
+      {
+       "v": "Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "Tight On Cash? Vehicles For Every Budget (+$34.95 one-time)"
+      },
+      {
+       "v": "Certified Pre-Owned (+$34.95 one-time)"
+      },
+      {
+       "v": "No Credit No Problem (+$34.95 one-time)"
+      },
+      {
+       "v": "0% Financing (+$34.95 one-time)"
+      },
+      {
+       "v": "$0 Down (+$34.95 one-time)"
+      },
+      {
+       "v": "Truck Sale On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "Stop & Save! (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Blow-Out (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Sale On Now (+$34.95 one-time)"
+      },
+      {
+       "v": "Sale On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Clear Out: All Prices Drastically Reduced (+$34.95 one-time)"
+      },
+      {
+       "v": "Extended Warranty Available (+$34.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Center (+$34.95 one-time)"
+      },
+      {
+       "v": "We Finance (+$34.95 one-time)"
+      },
+      {
+       "v": "Many Finance Options Available (+$34.95 one-time)"
+      },
+      {
+       "v": "Auto Clearance On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Demo Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "All In Pricing (+$34.95 one-time)"
+      }
+     ]
+    },
+    {
+     "off": true,
+     "when": {
+      "has": "stock",
+      "option": "Signs"
+     },
+     "label": "Side 2 sign",
+     "values": [
+      {
+       "v": "Same design as side 1 (+$34.95 one-time)"
+      },
+      {
+       "v": "Leave side 2 blank"
+      },
+      {
+       "v": "Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "Tight On Cash? Vehicles For Every Budget (+$34.95 one-time)"
+      },
+      {
+       "v": "Certified Pre-Owned (+$34.95 one-time)"
+      },
+      {
+       "v": "No Credit No Problem (+$34.95 one-time)"
+      },
+      {
+       "v": "0% Financing (+$34.95 one-time)"
+      },
+      {
+       "v": "$0 Down (+$34.95 one-time)"
+      },
+      {
+       "v": "Truck Sale On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "Stop & Save! (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Blow-Out (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Sale On Now (+$34.95 one-time)"
+      },
+      {
+       "v": "Sale On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Clear Out: All Prices Drastically Reduced (+$34.95 one-time)"
+      },
+      {
+       "v": "Extended Warranty Available (+$34.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Center (+$34.95 one-time)"
+      },
+      {
+       "v": "We Finance (+$34.95 one-time)"
+      },
+      {
+       "v": "Many Finance Options Available (+$34.95 one-time)"
+      },
+      {
+       "v": "Auto Clearance On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Demo Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "All In Pricing (+$34.95 one-time)"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "aframe",
+    "windmaster-sidewalk-sign",
+    "ramps"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 200,
+   "published_at": "2026-11-08T01:38:27.574+00:00",
+   "created_at": "2026-11-07T06:58:26.021799+00:00",
+   "updated_at": "2026-11-08T05:40:31.389138+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "3b61a120-5281-476b-bab9-5570569bd714",
+   "site_key": "rentrally",
+   "slug": "lawn-sign",
+   "category_slug": "displays",
+   "sku": "232245",
+   "name": "Quickie Lot Sign Lawn Stake (24\" x 32\")",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794107196648-Bold-Sale-Sign-at-Car-Dealership.png"
+   ],
+   "day_rate": 29.99,
+   "buy_price": 79.95,
+   "buy_note": "frame only",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A steel lawn stake frame for 24\" x 32\" Quickie lot signs. It pounds into the grass, so it is made for lawns and boulevards, and holds two signs back to back or one single sign.",
+    "Hardware rental only: signs are not included. Bring your own 24\" x 32\" coroplast signs and we set them in the frames."
+   ],
+   "features": [
+    "Hardware rental: signs not included",
+    "Pounds into grass",
+    "Holds two signs back to back, or one"
+   ],
+   "specs": [
+    {
+     "label": "Sign size",
+     "value": "24\" tall x 32\" wide"
+    },
+    {
+     "label": "Frame",
+     "value": "Steel lawn stake"
+    },
+    {
+     "label": "Signs",
+     "value": "Not included (bring your own 24\" x 32\" signs)"
+    },
+    {
+     "label": "Use",
+     "value": "Grass and lawns"
+    }
+   ],
+   "options": [
+    {
+     "label": "Quantity pricing",
+     "style": "pricing",
+     "values": [
+      {
+       "v": "Minimum 3"
+      },
+      {
+       "v": "Minimum period: weekend"
+      },
+      {
+       "v": "5 or more: 10% off"
+      },
+      {
+       "v": "10 or more: 15% off"
+      },
+      {
+       "v": "Maximum 10"
+      }
+     ]
+    },
+    {
+     "off": true,
+     "hint": "You rent the frame. Signs are optional.",
+     "label": "Signs",
+     "style": "cards",
+     "values": [
+      {
+       "v": "No signs, I'll supply my own",
+       "note": "Bring your own 24\" x 32\" signs and we put them in the frames."
+      },
+      {
+       "v": "Buy stock signs",
+       "note": "Pick a design for each side below. $34.95 per sign, yours to keep."
+      },
+      {
+       "v": "Buy custom signs, both sides (+$123.90 one-time)",
+       "note": "2 signs at $36.95 + $50 artwork set-up. Yours to keep."
+      }
+     ]
+    },
+    {
+     "off": true,
+     "when": {
+      "has": "stock",
+      "option": "Signs"
+     },
+     "label": "Side 1 sign",
+     "values": [
+      {
+       "v": "Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "Tight On Cash? Vehicles For Every Budget (+$34.95 one-time)"
+      },
+      {
+       "v": "Certified Pre-Owned (+$34.95 one-time)"
+      },
+      {
+       "v": "No Credit No Problem (+$34.95 one-time)"
+      },
+      {
+       "v": "0% Financing (+$34.95 one-time)"
+      },
+      {
+       "v": "$0 Down (+$34.95 one-time)"
+      },
+      {
+       "v": "Truck Sale On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "Stop & Save! (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Blow-Out (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Sale On Now (+$34.95 one-time)"
+      },
+      {
+       "v": "Sale On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Clear Out: All Prices Drastically Reduced (+$34.95 one-time)"
+      },
+      {
+       "v": "Extended Warranty Available (+$34.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Center (+$34.95 one-time)"
+      },
+      {
+       "v": "We Finance (+$34.95 one-time)"
+      },
+      {
+       "v": "Many Finance Options Available (+$34.95 one-time)"
+      },
+      {
+       "v": "Auto Clearance On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Demo Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "All In Pricing (+$34.95 one-time)"
+      }
+     ]
+    },
+    {
+     "off": true,
+     "when": {
+      "has": "stock",
+      "option": "Signs"
+     },
+     "label": "Side 2 sign",
+     "values": [
+      {
+       "v": "Same design as side 1 (+$34.95 one-time)"
+      },
+      {
+       "v": "One sign only (no side 2)"
+      },
+      {
+       "v": "Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "Tight On Cash? Vehicles For Every Budget (+$34.95 one-time)"
+      },
+      {
+       "v": "Certified Pre-Owned (+$34.95 one-time)"
+      },
+      {
+       "v": "No Credit No Problem (+$34.95 one-time)"
+      },
+      {
+       "v": "0% Financing (+$34.95 one-time)"
+      },
+      {
+       "v": "$0 Down (+$34.95 one-time)"
+      },
+      {
+       "v": "Truck Sale On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "Stop & Save! (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Blow-Out (+$34.95 one-time)"
+      },
+      {
+       "v": "Used Car Sale On Now (+$34.95 one-time)"
+      },
+      {
+       "v": "Sale On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Clear Out: All Prices Drastically Reduced (+$34.95 one-time)"
+      },
+      {
+       "v": "Extended Warranty Available (+$34.95 one-time)"
+      },
+      {
+       "v": "Pre-Owned Center (+$34.95 one-time)"
+      },
+      {
+       "v": "We Finance (+$34.95 one-time)"
+      },
+      {
+       "v": "Many Finance Options Available (+$34.95 one-time)"
+      },
+      {
+       "v": "Auto Clearance On Now! (+$34.95 one-time)"
+      },
+      {
+       "v": "Demo Sale (+$34.95 one-time)"
+      },
+      {
+       "v": "All In Pricing (+$34.95 one-time)"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "lot-signs",
+    "aframe",
+    "swooper"
+   ],
+   "featured": true,
+   "status": "published",
+   "sort_order": 210,
+   "published_at": "2026-11-08T02:48:10.671+00:00",
+   "created_at": "2026-11-08T02:48:10.754424+00:00",
+   "updated_at": "2026-11-08T05:40:47.225717+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "13e35839-f981-440d-9ac7-13472edd820e",
+   "site_key": "rentrally",
+   "slug": "pennants",
+   "category_slug": "decorations",
+   "sku": "P12305-P12309",
+   "name": "Pennant Streamer String (60 ft)",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/pennants-1.jpg",
+    "/shopify-studio/rent-and-rally/img/pennants-2.jpg",
+    "/shopify-studio/rent-and-rally/img/pennants-3.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 24.95,
+   "buy_note": "per 60 ft string, yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "The classic car-lot pennant string. 50 bright 9\" x 12\" poly pennants sewn on a 60 ft nylon string. Run them between light poles, along fences or over the lot to make it look like something is happening.",
+    "These are bought, not rented: they are yours to keep. Add as many strings as you need to your order and we bring them with your rentals."
+   ],
+   "features": [
+    "60 ft string",
+    "50 pennants, 9\" x 12\"",
+    "4 mil poly plastic",
+    "6 colour mixes",
+    "Yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "60 ft per string"
+    },
+    {
+     "label": "Pennants",
+     "value": "50 per string, 9\" x 12\""
+    },
+    {
+     "label": "Material",
+     "value": "4 mil poly plastic on nylon string"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor, short-term sales events"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colours",
+     "values": [
+      {
+       "v": "Red & White"
+      },
+      {
+       "v": "Blue & White"
+      },
+      {
+       "v": "Red, Blue & White"
+      },
+      {
+       "v": "Blue & Yellow"
+      },
+      {
+       "v": "Yellow & Red"
+      },
+      {
+       "v": "Multi-Coloured"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "metalpennant",
+    "giantbow",
+    "swooper"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 410,
+   "published_at": "2026-11-08T03:41:29.755+00:00",
+   "created_at": "2026-11-08T03:41:29.829307+00:00",
+   "updated_at": "2026-11-08T03:41:29.829307+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "c26c25cb-0877-40c8-89ab-c07eaefef37f",
+   "site_key": "rentrally",
+   "slug": "metalpennant",
+   "category_slug": "decorations",
+   "sku": "TM5D-TM5G",
+   "name": "Metallic Antenna Pennants",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/metalpennant-1.jpg",
+    "/shopify-studio/rent-and-rally/img/metalpennant-2.jpg",
+    "/shopify-studio/rent-and-rally/img/metalpennant-3.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 47.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "Five shiny 4\" x 12\" pennants sewn on a 32\" metallic mylar sleeve that slides over a car antenna. Catches the light and moves in the wind on every car on the lot."
+   ],
+   "features": [
+    "Slides over a car antenna",
+    "Five 4\" x 12\" pennants",
+    "Metallic mylar",
+    "3 colour mixes",
+    "Yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Pennants",
+     "value": "Five 4\" x 12\""
+    },
+    {
+     "label": "Sleeve",
+     "value": "32\" metallic mylar"
+    },
+    {
+     "label": "Fits",
+     "value": "Car antennas"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colours",
+     "values": [
+      {
+       "v": "Red & Silver"
+      },
+      {
+       "v": "Blue & Silver"
+      },
+      {
+       "v": "Red, Blue & Silver"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "fluorpennant",
+    "pennants",
+    "pullbow"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 420,
+   "published_at": "2026-11-08T03:41:29.957+00:00",
+   "created_at": "2026-11-08T03:41:29.987621+00:00",
+   "updated_at": "2026-11-08T03:41:29.987621+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "30f0f2e0-36b1-4934-bcc6-06208939c1c0",
+   "site_key": "rentrally",
+   "slug": "fluorpennant",
+   "category_slug": "decorations",
+   "sku": "TT2A-TT2D",
+   "name": "Fluorescent Antenna Pennants",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/fluorpennant-1.jpg",
+    "/shopify-studio/rent-and-rally/img/fluorpennant-2.jpg",
+    "/shopify-studio/rent-and-rally/img/fluorpennant-3.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 47.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "Five bright fluorescent 4\" x 12\" pennants sewn on a 32\" vinyl sleeve that slides over a car antenna. Easy to see from the road, day or night under lot lights."
+   ],
+   "features": [
+    "Slides over a car antenna",
+    "Five 4\" x 12\" pennants",
+    "Fluorescent colours",
+    "Yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Pennants",
+     "value": "Five 4\" x 12\""
+    },
+    {
+     "label": "Sleeve",
+     "value": "32\" vinyl"
+    },
+    {
+     "label": "Fits",
+     "value": "Car antennas"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colours",
+     "values": [
+      {
+       "v": "Multi-Coloured"
+      },
+      {
+       "v": "Red & White"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "metalpennant",
+    "gatorpennant",
+    "pennants"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 430,
+   "published_at": "2026-11-08T03:41:30.06+00:00",
+   "created_at": "2026-11-08T03:41:30.131484+00:00",
+   "updated_at": "2026-11-08T03:41:30.131484+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "68994daa-9990-4f14-91be-8bfb12cb2ce2",
+   "site_key": "rentrally",
+   "slug": "gatorpennant",
+   "category_slug": "decorations",
+   "sku": "PC50",
+   "name": "Antenna Flag (12\" x 18\")",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/gatorpennant-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 38.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A large 12\" x 18\" fluorescent polyester flag sewn on a 32\" sleeve that slides easily over a car antenna. Bigger than a pennant, so feature vehicles stand out."
+   ],
+   "features": [
+    "Slides over a car antenna",
+    "12\" x 18\" flag",
+    "Fluorescent polyester",
+    "Yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Flag",
+     "value": "12\" x 18\" polyester"
+    },
+    {
+     "label": "Sleeve",
+     "value": "32\""
+    },
+    {
+     "label": "Fits",
+     "value": "Car antennas"
+    }
+   ],
+   "options": [],
+   "related": [
+    "metalpennant",
+    "fluorpennant",
+    "giantbow"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 440,
+   "published_at": "2026-11-08T03:41:30.206+00:00",
+   "created_at": "2026-11-08T03:41:30.236728+00:00",
+   "updated_at": "2026-11-08T03:41:30.236728+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "542881cd-f15e-4f96-a22e-9d909c52db36",
+   "site_key": "rentrally",
+   "slug": "pullbow",
+   "category_slug": "decorations",
+   "sku": "53601-53607",
+   "name": "Pull-String Windshield Bow (12\")",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/pullbow-1.jpg",
+    "/shopify-studio/rent-and-rally/img/pullbow-2.jpg",
+    "/shopify-studio/rent-and-rally/img/pullbow-3.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 16.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A 12\" shiny bow with 8\" tails. It ships flat: pull the string and it pops into a bow. Ties to a suction cup for the windshield, perfect for highlighting a price, year or feature."
+   ],
+   "features": [
+    "12\" bow, 8\" tails",
+    "Pull the string to make the bow",
+    "Suction cup for windshields",
+    "7 colours",
+    "Indoor & outdoor",
+    "Yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "12\" diameter, 8\" tails"
+    },
+    {
+     "label": "Material",
+     "value": "4\" wide weather-resistant ribbon"
+    },
+    {
+     "label": "Mount",
+     "value": "Suction cup"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colour",
+     "values": [
+      {
+       "v": "Red"
+      },
+      {
+       "v": "Blue"
+      },
+      {
+       "v": "Gold"
+      },
+      {
+       "v": "Green"
+      },
+      {
+       "v": "Pink"
+      },
+      {
+       "v": "Silver"
+      },
+      {
+       "v": "White"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "giantbow",
+    "holidaybow",
+    "metalpennant"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 450,
+   "published_at": "2026-11-08T03:41:30.348+00:00",
+   "created_at": "2026-11-08T03:41:30.378981+00:00",
+   "updated_at": "2026-11-08T03:41:30.378981+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "5739ae76-da7d-4997-9bff-7d254f36ad69",
+   "site_key": "rentrally",
+   "slug": "giantbow",
+   "category_slug": "decorations",
+   "sku": "53501-53507",
+   "name": "Giant Vehicle Bow (30\")",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/giantbow-1.jpg",
+    "/shopify-studio/rent-and-rally/img/giantbow-2.jpg",
+    "/shopify-studio/rent-and-rally/img/giantbow-3.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 84.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "The big bow for a vehicle delivery, showroom feature or sales event. 30\" wide, waterproof vinyl, fully assembled and ready to put on a hood, roof or windshield."
+   ],
+   "features": [
+    "30\" wide",
+    "Waterproof vinyl",
+    "Fully assembled",
+    "Magnetic or suction cup base",
+    "7 colours",
+    "Yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "30\" wide"
+    },
+    {
+     "label": "Material",
+     "value": "Weather-resistant waterproof vinyl"
+    },
+    {
+     "label": "Mount",
+     "value": "Magnetic or suction cup base"
+    },
+    {
+     "label": "Use",
+     "value": "Indoor & outdoor"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colour",
+     "values": [
+      {
+       "v": "Red"
+      },
+      {
+       "v": "Blue"
+      },
+      {
+       "v": "Gold"
+      },
+      {
+       "v": "Green"
+      },
+      {
+       "v": "Pink"
+      },
+      {
+       "v": "Silver"
+      },
+      {
+       "v": "White"
+      }
+     ]
+    },
+    {
+     "label": "Base",
+     "style": "cards",
+     "values": [
+      {
+       "v": "Magnetic base",
+       "note": "For steel hoods and roofs."
+      },
+      {
+       "v": "Suction cup base",
+       "note": "For glass and non-magnetic surfaces."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "holidaybow",
+    "pullbow",
+    "pennants"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 460,
+   "published_at": "2026-11-08T03:41:30.453+00:00",
+   "created_at": "2026-11-08T03:41:30.471147+00:00",
+   "updated_at": "2026-11-08T03:41:30.471147+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "a8619179-b767-46d4-98a7-f2081a2c954d",
+   "site_key": "rentrally",
+   "slug": "holidaybow",
+   "category_slug": "decorations",
+   "sku": "53508-53509",
+   "name": "Giant \"Happy Holidays\" Bow (30\")",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/holidaybow-1.jpg",
+    "/shopify-studio/rent-and-rally/img/holidaybow-2.jpg",
+    "/shopify-studio/rent-and-rally/img/holidaybow-3.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 84.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A 30\" waterproof vinyl bow with two 30\" tails printed \"Happy Holidays\". Arrives full and ready to display on a hood, roof or windshield. Great for December sales and gift deliveries."
+   ],
+   "features": [
+    "30\" wide, 30\" tails",
+    "\"Happy Holidays\" print",
+    "Waterproof vinyl",
+    "Magnetic or suction cup base",
+    "Yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "30\" wide, two 30\" x 4½\" tails"
+    },
+    {
+     "label": "Material",
+     "value": "Waterproof vinyl"
+    },
+    {
+     "label": "Mount",
+     "value": "Magnetic or suction cup base"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colour",
+     "values": [
+      {
+       "v": "Red"
+      },
+      {
+       "v": "White"
+      }
+     ]
+    },
+    {
+     "label": "Base",
+     "style": "cards",
+     "values": [
+      {
+       "v": "Magnetic base",
+       "note": "For steel hoods and roofs."
+      },
+      {
+       "v": "Suction cup base",
+       "note": "For glass and non-magnetic surfaces."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "giantbow",
+    "pullbow",
+    "pennants"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 470,
+   "published_at": "2026-11-08T03:41:30.539+00:00",
+   "created_at": "2026-11-08T03:41:30.62053+00:00",
+   "updated_at": "2026-11-08T03:41:30.62053+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "2f69ad1c-4616-4040-a000-dc5d7c6b530b",
+   "site_key": "rentrally",
+   "slug": "buy-tent10",
+   "category_slug": "decorations",
+   "sku": "12011-12015",
+   "name": "10' x 10' Pop-Up Tent",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/tent10-5.jpg",
+    "/shopify-studio/rent-and-rally/img/tent10-1.jpg",
+    "/shopify-studio/rent-and-rally/img/tent10-2.jpg",
+    "/shopify-studio/rent-and-rally/img/tent10-3.jpg",
+    "/shopify-studio/rent-and-rally/img/tent10-4.jpg",
+    "/shopify-studio/rent-and-rally/img/tent10-6.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 289,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A commercial-grade 10' x 10' pop-up canopy that sets up in minutes. The go-to tent for vendor markets, lot sales, sidewalk events and backyard gatherings.",
+    "Buy it new and keep it. Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Instant pop-up steel frame",
+    "Water-resistant canopy top",
+    "Adjustable leg heights",
+    "Carry bag for easy transport",
+    "Pair with base weights or a tether kit for windy days",
+    "Brand new, yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "10' x 10'"
+    },
+    {
+     "label": "Frame",
+     "value": "Steel, pop-up"
+    },
+    {
+     "label": "Setup",
+     "value": "About 5 minutes"
+    },
+    {
+     "label": "Use",
+     "value": "Indoor & outdoor"
+    },
+    {
+     "label": "Anchoring",
+     "value": "Base weights recommended (4 per tent)"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colour",
+     "values": [
+      {
+       "v": "White"
+      },
+      {
+       "v": "Red"
+      },
+      {
+       "v": "Blue"
+      },
+      {
+       "v": "Black"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "tent10"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1010,
+   "published_at": "2026-11-08T05:04:19.77+00:00",
+   "created_at": "2026-11-08T05:04:19.860163+00:00",
+   "updated_at": "2026-11-08T05:04:19.860163+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "9fccd9e8-471f-4ed1-bd61-b50b524e4802",
+   "site_key": "rentrally",
+   "slug": "buy-tent20",
+   "category_slug": "decorations",
+   "sku": "12021-12025",
+   "name": "10' x 20' Pop-Up Tent",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/tent20-3.jpg",
+    "/shopify-studio/rent-and-rally/img/tent20-1.jpg",
+    "/shopify-studio/rent-and-rally/img/tent20-2.jpg",
+    "/shopify-studio/rent-and-rally/img/tent20-4.jpg",
+    "/shopify-studio/rent-and-rally/img/tent20-5.jpg",
+    "/shopify-studio/rent-and-rally/img/tent20-6.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 399,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "Double the space of our 10' x 10'. Covers food service, seating or a full sales display, and it still pops up in minutes.",
+    "Buy it new and keep it. Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Instant pop-up steel frame",
+    "Water-resistant canopy top",
+    "Covers 200 sq. ft.",
+    "Adjustable leg heights",
+    "Delivered, set up and anchored",
+    "Brand new, yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "10' x 20'"
+    },
+    {
+     "label": "Frame",
+     "value": "Steel, pop-up"
+    },
+    {
+     "label": "Coverage",
+     "value": "200 sq. ft."
+    },
+    {
+     "label": "Use",
+     "value": "Indoor & outdoor"
+    },
+    {
+     "label": "Anchoring",
+     "value": "Base weights recommended (6 per tent)"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colour",
+     "values": [
+      {
+       "v": "White"
+      },
+      {
+       "v": "Red"
+      },
+      {
+       "v": "Blue"
+      },
+      {
+       "v": "Black"
+      }
+     ]
+    }
+   ],
+   "related": [
+    "tent20"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1020,
+   "published_at": "2026-11-08T05:04:19.902+00:00",
+   "created_at": "2026-11-08T05:04:19.986656+00:00",
+   "updated_at": "2026-11-08T05:04:19.986656+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "a1d9c7b5-718f-40ac-8911-495a165d5c1c",
+   "site_key": "rentrally",
+   "slug": "buy-weights",
+   "category_slug": "decorations",
+   "sku": "12099",
+   "name": "Tent Base Weights (Set of 4)",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/weights-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 49.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "Cast metal 10 kg weights that hold your tent down in breezy conditions. Four are needed per 10' x 10' tent.",
+    "Buy it new and keep it. Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "9\" x 9\" cast metal plates",
+    "10 kg each",
+    "Slide over tent legs",
+    "Priced per set of 4",
+    "Brand new, yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Weight",
+     "value": "10 kg each (40 kg per set)"
+    },
+    {
+     "label": "Size",
+     "value": "9\" x 9\""
+    },
+    {
+     "label": "Material",
+     "value": "Cast metal"
+    },
+    {
+     "label": "Fits",
+     "value": "Standard pop-up tent legs"
+    }
+   ],
+   "options": [],
+   "related": [
+    "weights"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1030,
+   "published_at": "2026-11-08T05:04:20.007+00:00",
+   "created_at": "2026-11-08T05:04:20.092595+00:00",
+   "updated_at": "2026-11-08T05:04:20.092595+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "9aee6d47-a055-4f8c-bb84-5c90d82d7577",
+   "site_key": "rentrally",
+   "slug": "buy-tubeman-airdancers",
+   "category_slug": "decorations",
+   "sku": "9201-9205",
+   "name": "Gigantic Tube Man Air Dancer",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794092985803-Cheerful-Green-Air-Dancer-at-the-Dealership.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794100347619-Colorful-Inflatable-Tube-Man-Quartet.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095147086-Green-Inflatable-Tube-Dancer.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095211425-Red-Wacky-Waving-Air-Dancer.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095243239-Bright-Yellow-Inflatable-Tube-Man.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095282250-Blue-Inflatable-Tube-Man-with-Yellow-Fringe.png",
+    "/shopify-studio/rent-and-rally/img/powerblower-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 199,
+   "buy_note": "blower sold separately",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "The classic waving tube man, built to be seen from the road. Pick your colour, plug in the blower and watch the traffic slow down.",
+    "Buy it new and keep it. Blower sold separately (Power Blower for Air Dancers). Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Approx. 20 ft tall",
+    "Bright, high-visibility colours",
+    "Constant waving motion",
+    "Brand new, yours to keep",
+    "Blower sold separately"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "Approx. 20 ft"
+    },
+    {
+     "label": "Colours",
+     "value": "Green, Red, Yellow, Orange, Blue"
+    },
+    {
+     "label": "Power",
+     "value": "Air dancer blower, standard outlet"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colour",
+     "values": [
+      {
+       "v": "Green",
+       "img": 3
+      },
+      {
+       "v": "Red",
+       "img": 4
+      },
+      {
+       "v": "Yellow",
+       "img": 5
+      },
+      {
+       "v": "Blue",
+       "img": 6
+      }
+     ]
+    }
+   ],
+   "related": [
+    "tubeman-airdancers",
+    "buy-powerblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1040,
+   "published_at": "2026-11-08T05:04:20.113+00:00",
+   "created_at": "2026-11-08T05:04:20.197114+00:00",
+   "updated_at": "2026-11-08T05:04:20.197114+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "c848afdd-32e4-4bc2-b319-37dda3ae8bb6",
+   "site_key": "rentrally",
+   "slug": "buy-crazy-salesman-air-dancers",
+   "category_slug": "decorations",
+   "sku": "9101-9105",
+   "name": "Crazy Car Salesman Air Dancers",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794093549450-Used-Cars-Sale-Air-Dancer.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794093831280-Dealership-Air-Dancers-Sale-Collage.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794093520158-Used-Cars-Sale-Inflatable-Tube-Man.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794094206208-Red-Inflatable-Auto-Sale-Dancer.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794094272316-Red-Trucks-Sale-Inflatable-Air-Dancer.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794094561863-NEW-CARS-SALE-Inflatable-Mascot.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794094422283-Red-Inflatable-Sale-Tube-Man.png",
+    "/shopify-studio/rent-and-rally/img/powerblower-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 199,
+   "buy_note": "blower sold separately",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "They dance, they swing, they never get tired. The Crazy Car Salesman stands over 16 feet tall, waving his arms with a big yellow SALE arrow across his body.",
+    "Buy it new and keep it. Blower sold separately (Power Blower for Air Dancers). Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Over 16' tall",
+    "5 dancers: Used Cars, Auto Sale, Trucks, New Cars or No Print",
+    "SALE arrow points left or right",
+    "Printed on one side",
+    "Brand new, yours to keep",
+    "Blower sold separately"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "Over 16' tall"
+    },
+    {
+     "label": "Models",
+     "value": "9101 Used Cars · 9102 Auto Sale · 9103 Trucks · 9104 New Cars · 9105 No Print"
+    },
+    {
+     "label": "Arrow",
+     "value": "Left (L) or right (R) facing"
+    },
+    {
+     "label": "Print",
+     "value": "One side"
+    },
+    {
+     "label": "Colour",
+     "value": "Red with yellow SALE arrow"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor. Check local bylaws"
+    }
+   ],
+   "options": [
+    {
+     "label": "Choose your dancer",
+     "style": "tiles",
+     "values": [
+      {
+       "v": "Used Cars (9101)",
+       "img": 3
+      },
+      {
+       "v": "Auto Sale (9102)",
+       "img": 4
+      },
+      {
+       "v": "Trucks (9103)",
+       "img": 5
+      },
+      {
+       "v": "New Cars (9104)",
+       "img": 6
+      },
+      {
+       "v": "No Print (9105)",
+       "img": 7
+      }
+     ]
+    },
+    {
+     "label": "Arrow points",
+     "style": "cards",
+     "values": [
+      {
+       "v": "Left (L)",
+       "note": "SALE arrow points to the left, as shown."
+      },
+      {
+       "v": "Right (R)",
+       "note": "SALE arrow points to the right."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "crazy-salesman-air-dancers",
+    "buy-powerblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1050,
+   "published_at": "2026-11-08T05:04:20.221+00:00",
+   "created_at": "2026-11-08T05:04:20.295891+00:00",
+   "updated_at": "2026-11-08T05:04:20.295891+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "5ac79f4c-11e0-4c2a-a9e0-fa91ff090cc7",
+   "site_key": "rentrally",
+   "slug": "buy-clowndancer",
+   "category_slug": "decorations",
+   "sku": "9105",
+   "name": "Sale Clown Air Dancer",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095809338-Colorful-Furniture-Store-Sale-Clown.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095810173-Colorful-Inflatable-Sale-Clown.png",
+    "/shopify-studio/rent-and-rally/img/powerblower-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 289,
+   "buy_note": "blower sold separately",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A colourful clown air dancer that waves and dances to draw attention to your sale event in a big way.",
+    "Buy it new and keep it. Blower sold separately (Power Blower for Air Dancers). Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Approx. 12 ft tall",
+    "Printed SALE message",
+    "Printed on one side",
+    "Needs one power blower",
+    "Brand new, yours to keep",
+    "Blower sold separately"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "Approx. 12'"
+    },
+    {
+     "label": "Print",
+     "value": "One side"
+    },
+    {
+     "label": "Power",
+     "value": "Air dancer blower, standard outlet"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor"
+    }
+   ],
+   "options": [],
+   "related": [
+    "clowndancer",
+    "buy-powerblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1060,
+   "published_at": "2026-11-08T05:04:20.32+00:00",
+   "created_at": "2026-11-08T05:04:20.417739+00:00",
+   "updated_at": "2026-11-08T05:04:20.417739+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "98b13bf6-bb83-408e-83fb-ad89f728d61f",
+   "site_key": "rentrally",
+   "slug": "buy-powerblower",
+   "category_slug": "decorations",
+   "sku": "9199",
+   "name": "Power Blower for Air Dancers",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/powerblower-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 479.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A powerful 3/4 HP fan that keeps air dancers standing tall and moving. Two speeds, with wheels for easy moving.",
+    "Buy it new and keep it. Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "3/4 HP motor",
+    "Two speed settings",
+    "Wheels for easy moving",
+    "Runs one air dancer",
+    "Brand new, yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Motor",
+     "value": "3/4 HP"
+    },
+    {
+     "label": "Speeds",
+     "value": "2"
+    },
+    {
+     "label": "Power",
+     "value": "Standard outdoor outlet"
+    },
+    {
+     "label": "Fits",
+     "value": "All air dancers"
+    }
+   ],
+   "options": [],
+   "related": [
+    "powerblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1070,
+   "published_at": "2026-11-08T05:04:20.447+00:00",
+   "created_at": "2026-11-08T05:04:20.527846+00:00",
+   "updated_at": "2026-11-08T05:04:20.527846+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "9ee13219-60b9-4b34-a0e6-a92b2ac4b20a",
+   "site_key": "rentrally",
+   "slug": "buy-inflblower",
+   "category_slug": "decorations",
+   "sku": "BR15-BR35",
+   "name": "Blower for Inflatables",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 199,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A constant-air blower for giant inflatables. Included free with every giant inflatable rental, and available on its own for your own inflatables.",
+    "Buy it new and keep it. Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Constant airflow",
+    "Two models: BR15 (250 CFM) or BR35 (600 CFM)",
+    "Weather-resistant housing",
+    "Standard outlet",
+    "Brand new, yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "BR15",
+     "value": "3.2 amps, 250 CFM, 3200 RPM"
+    },
+    {
+     "label": "BR35",
+     "value": "5.5 amps, 600 CFM, 3200 RPM"
+    },
+    {
+     "label": "Power",
+     "value": "115V standard outdoor outlet, 6' cord"
+    },
+    {
+     "label": "Fits",
+     "value": "Giant inflatables"
+    }
+   ],
+   "options": [
+    {
+     "label": "Model",
+     "style": "cards",
+     "values": [
+      {
+       "v": "BR15 blower",
+       "note": "3.2 amps, 250 CFM. Single speed 3200 RPM, 6' power cord, 115V. UL listed."
+      },
+      {
+       "v": "BR35 blower (+$100 one-time)",
+       "note": "5.5 amps, 600 CFM. Single speed 3200 RPM, 6' power cord, 115V. More air for bigger inflatables. $299 total."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "inflblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1080,
+   "published_at": "2026-11-08T05:04:20.549+00:00",
+   "created_at": "2026-11-08T05:04:20.615947+00:00",
+   "updated_at": "2026-11-08T06:03:44.44757+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "50453c8e-f29a-43e7-b11c-d5293edf05fe",
+   "site_key": "rentrally",
+   "slug": "buy-gorilla",
+   "category_slug": "decorations",
+   "sku": "9160",
+   "name": "Gigantic 22' Inflatable Gorilla",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794097062076-Giant-Sale-Gorilla-at-Chrysler-Dealership.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794096776136-Giant-Inflatable-Gorilla-at-Car-Dealership.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794097081321-Inflatable-Gorilla-SALE-Display.png",
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 1595,
+   "buy_note": "blower sold separately",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "Nothing draws as much attention as this gigantic inflatable gorilla. At 22 feet tall it can be seen from blocks away.",
+    "Buy it new and keep it. Blower sold separately (Blower for Inflatables). Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "22 ft tall",
+    "Steel stakes and tethers included",
+    "Add a message shirt for $25/day",
+    "Brand new, yours to keep",
+    "Blower sold separately"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "22'"
+    },
+    {
+     "label": "Anchoring",
+     "value": "Steel stakes & tethers"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor"
+    },
+    {
+     "label": "Setup",
+     "value": "Delivered & set up by our crew"
+    }
+   ],
+   "options": [],
+   "related": [
+    "gorilla",
+    "buy-inflblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1090,
+   "published_at": "2026-11-08T05:04:20.635+00:00",
+   "created_at": "2026-11-08T05:04:20.711574+00:00",
+   "updated_at": "2026-11-08T05:04:20.711574+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "b3652d5e-8dc7-4039-878c-7f9e47be2d7a",
+   "site_key": "rentrally",
+   "slug": "buy-arrow",
+   "category_slug": "decorations",
+   "sku": "9140",
+   "name": "Dual-Sided 12' Inflatable Sale Arrow",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/arrow-1.jpg",
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 1295,
+   "buy_note": "blower sold separately",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "Point customers right to your door. This dual-sided inflatable arrow gets noticed from miles away.",
+    "Buy it new and keep it. Blower sold separately (Blower for Inflatables). Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Printed on both sides",
+    "Tethers included",
+    "Ground or truck-bed mounting",
+    "Brand new, yours to keep",
+    "Blower sold separately"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "12' tall x 12' wide x 4' deep"
+    },
+    {
+     "label": "Print",
+     "value": "Dual-sided"
+    },
+    {
+     "label": "Mounting",
+     "value": "Ground stakes or truck bed"
+    }
+   ],
+   "options": [],
+   "related": [
+    "arrow",
+    "buy-inflblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1110,
+   "published_at": "2026-11-08T05:04:20.733+00:00",
+   "created_at": "2026-11-08T05:04:20.761888+00:00",
+   "updated_at": "2026-11-08T05:04:20.761888+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "d46d50fd-4c83-424d-9b70-cc0075f42529",
+   "site_key": "rentrally",
+   "slug": "buy-inflsalesman",
+   "category_slug": "decorations",
+   "sku": "9115-9120",
+   "name": "Inflatable Manager Salesman (12')",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794097365299-Inflatable-Car-Sale-Mascot-at-Dealership.png",
+    "/shopify-studio/rent-and-rally/img/inflsalesman-2.jpg",
+    "/shopify-studio/rent-and-rally/img/inflsalesman-3.jpg",
+    "/shopify-studio/rent-and-rally/img/inflsalesman-4.jpg",
+    "/shopify-studio/rent-and-rally/img/inflsalesman-5.jpg",
+    "/shopify-studio/rent-and-rally/img/inflsalesman-6.jpg",
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 795,
+   "buy_note": "blower sold separately",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "Replace your manager or salesman in a hurry with this guy. He approves every deal and never complains. A giant heavyweight vinyl salesman, 12 ft or 18 ft tall, giving two thumbs up.",
+    "Buy it new and keep it. This price is for the 12' size. The 18' is also available: ask us for a price. Blower sold separately (Blower for Inflatables). Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "12' or 18' tall",
+    "Heavyweight vinyl",
+    "Ropes and stakes included",
+    "Banner optional: stock or custom, yours to keep",
+    "Brand new, yours to keep",
+    "Blower sold separately"
+   ],
+   "specs": [
+    {
+     "label": "Height",
+     "value": "12' (9115) or 18' (9120)"
+    },
+    {
+     "label": "Material",
+     "value": "Heavyweight vinyl"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor. Check local bylaws"
+    }
+   ],
+   "options": [],
+   "related": [
+    "inflsalesman",
+    "buy-inflblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1120,
+   "published_at": "2026-11-08T05:04:20.782+00:00",
+   "created_at": "2026-11-08T05:04:20.855266+00:00",
+   "updated_at": "2026-11-08T05:04:20.855266+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "bcc6c988-052a-4b9e-a152-d008add3616d",
+   "site_key": "rentrally",
+   "slug": "buy-tire",
+   "category_slug": "decorations",
+   "sku": "9165",
+   "name": "Giant Inflatable Tire",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794097656179-Inflatable-Tire-Sale-Display.png",
+    "/shopify-studio/rent-and-rally/img/tire-2.jpg",
+    "/shopify-studio/rent-and-rally/img/inflblower-1.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 1595,
+   "buy_note": "blower sold separately",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "Get noticed by everyone driving past. This gigantic inflatable tire is printed on both sides with \"Tire Sale on Now\".",
+    "Buy it new and keep it. Blower sold separately (Blower for Inflatables). Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Printed both sides: \"Tire Sale on Now\"",
+    "Ground stakes and tethers included",
+    "Easy setup and takedown",
+    "Brand new, yours to keep",
+    "Blower sold separately"
+   ],
+   "specs": [
+    {
+     "label": "Size",
+     "value": "17' tall x 17' wide x 10' deep"
+    },
+    {
+     "label": "Print",
+     "value": "Dual-sided"
+    },
+    {
+     "label": "Use",
+     "value": "Outdoor"
+    }
+   ],
+   "options": [],
+   "related": [
+    "tire",
+    "buy-inflblower"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1140,
+   "published_at": "2026-11-08T05:04:20.875+00:00",
+   "created_at": "2026-11-08T05:04:20.959943+00:00",
+   "updated_at": "2026-11-08T05:04:20.959943+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "d2629265-2a02-4089-9ebf-8d5e25fdb109",
+   "site_key": "rentrally",
+   "slug": "buy-windmaster-sidewalk-sign",
+   "category_slug": "decorations",
+   "sku": "107302",
+   "name": "Windmaster Sidewalk Sign",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/sidewalk-3.jpg",
+    "/shopify-studio/rent-and-rally/img/sidewalk-1.jpg",
+    "/shopify-studio/rent-and-rally/img/sidewalk-2.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 229,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A double-sided sidewalk sign with a spring-mounted frame that flexes in the wind instead of blowing over.",
+    "Buy it new and keep it. Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Double-sided display",
+    "Snap-open aluminum frame",
+    "Spring-mounted for windy days",
+    "Base fills with water or sand",
+    "Indoor & outdoor use",
+    "Brand new, yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Graphic size",
+     "value": "36\" H x 24\" W"
+    },
+    {
+     "label": "Display",
+     "value": "Double-sided"
+    },
+    {
+     "label": "Frame",
+     "value": "Snap-open aluminum"
+    },
+    {
+     "label": "Base",
+     "value": "Fillable with water or sand"
+    },
+    {
+     "label": "Custom sign",
+     "value": "$39.95 + $50 one-time artwork set-up"
+    }
+   ],
+   "options": [],
+   "related": [
+    "windmaster-sidewalk-sign"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1170,
+   "published_at": "2026-11-08T05:04:20.979+00:00",
+   "created_at": "2026-11-08T05:04:21.008451+00:00",
+   "updated_at": "2026-11-08T05:04:21.008451+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "2e98a06c-f32d-4cad-a823-e637fa435ae3",
+   "site_key": "rentrally",
+   "slug": "buy-aframe",
+   "category_slug": "decorations",
+   "sku": "1082436-1083248",
+   "name": "A-Frame Sign (32\" x 48\")",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/aframe-1.jpg",
+    "/shopify-studio/rent-and-rally/img/aframe-2.jpg",
+    "/shopify-studio/rent-and-rally/img/aframe-3.jpg"
+   ],
+   "day_rate": 0,
+   "buy_price": 109.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A sturdy powder-coated steel A-frame that holds two 32\" x 48\" coroplast signs back to back. Folds flat with a top handle for easy moving.",
+    "Buy it new and keep it. Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Holds two 32\" x 48\" signs back to back",
+    "Stands on its own: pavement, concrete or indoors",
+    "Brand new, yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Sign size",
+     "value": "32\" x 48\""
+    },
+    {
+     "label": "Frame",
+     "value": "Powder-coated steel"
+    },
+    {
+     "label": "Use",
+     "value": "Indoor & outdoor"
+    }
+   ],
+   "options": [],
+   "related": [
+    "aframe"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1190,
+   "published_at": "2026-11-08T05:04:21.029+00:00",
+   "created_at": "2026-11-08T05:04:21.064474+00:00",
+   "updated_at": "2026-11-08T05:04:21.064474+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "3851434f-eee7-4176-a78a-1a1897e21648",
+   "site_key": "rentrally",
+   "slug": "buy-quickie",
+   "category_slug": "decorations",
+   "sku": "1083224",
+   "name": "Quickie Lot Sign A-Frame (24\" x 32\")",
+   "images": [
+    "/shopify-studio/rent-and-rally/img/quickie-1.jpg",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794107232550-Certified-Pre-Owned-Dealership-Sign.png",
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794107711492-c322451-c322470.png"
+   ],
+   "day_rate": 0,
+   "buy_price": 79.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A compact steel A-frame with a carry handle that holds two 24\" x 32\" Quickie lot signs. It stands on its own, so it is made for pavement: in front of feature vehicles, along the curb or at the lot entrance.",
+    "Buy it new and keep it. Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Holds two 24\" x 32\" signs",
+    "Stands on its own on pavement",
+    "Carry handle",
+    "Brand new, yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Sign size",
+     "value": "24\" tall x 32\" wide"
+    },
+    {
+     "label": "Frame",
+     "value": "Steel A-frame with carry handle"
+    },
+    {
+     "label": "Use",
+     "value": "Pavement"
+    }
+   ],
+   "options": [],
+   "related": [
+    "lot-signs"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1200,
+   "published_at": "2026-11-08T05:04:21.084+00:00",
+   "created_at": "2026-11-08T05:04:21.111812+00:00",
+   "updated_at": "2026-11-08T05:34:33.475615+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "3c24ad4c-2bb8-4fab-8f0c-4cf5bd36eda6",
+   "site_key": "rentrally",
+   "slug": "buy-lawn-sign",
+   "category_slug": "decorations",
+   "sku": "232245",
+   "name": "Quickie Lot Sign Lawn Stake (24\" x 32\")",
+   "images": [
+    "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794107196648-Bold-Sale-Sign-at-Car-Dealership.png"
+   ],
+   "day_rate": 0,
+   "buy_price": 79.95,
+   "buy_note": "yours to keep",
+   "buy_url": "",
+   "badge": "",
+   "description": [
+    "A steel lawn stake frame for 24\" x 32\" Quickie lot signs. It pounds into the grass, so it is made for lawns and boulevards, and holds two signs back to back or one single sign.",
+    "Buy it new and keep it. Want to try it first? It is also available to rent."
+   ],
+   "features": [
+    "Pounds into grass",
+    "Holds two signs back to back, or one",
+    "Brand new, yours to keep"
+   ],
+   "specs": [
+    {
+     "label": "Sign size",
+     "value": "24\" tall x 32\" wide"
+    },
+    {
+     "label": "Frame",
+     "value": "Steel lawn stake"
+    },
+    {
+     "label": "Use",
+     "value": "Grass and lawns"
+    }
+   ],
+   "options": [],
+   "related": [
+    "lawn-sign"
+   ],
+   "featured": false,
+   "status": "published",
+   "sort_order": 1210,
+   "published_at": "2026-11-08T05:04:21.13+00:00",
+   "created_at": "2026-11-08T05:04:21.166192+00:00",
+   "updated_at": "2026-11-08T05:04:21.166192+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  }
+ ],
+ "packages": [
+  {
+   "id": "5d952dc9-574a-454a-aa1c-ec018d3d65bd",
+   "site_key": "rentrally",
+   "slug": "grand-opening",
+   "tag": "Most popular",
+   "name": "Grand Opening Blowout",
+   "hero_image": "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794092985803-Cheerful-Green-Air-Dancer-at-the-Dealership.png",
+   "day_rate": 924,
+   "items": [
+    {
+     "qty": 1,
+     "product": "gorilla"
+    },
+    {
+     "qty": 2,
+     "product": "tubeman-airdancers"
+    },
+    {
+     "qty": 2,
+     "product": "swooper"
+    }
+   ],
+   "description": "Open with a bang. A 22' gorilla that's seen from blocks away, two 20' tube men waving traffic in and four swooper flags lining the front. Tell us your colours and flag slogans in the notes.",
+   "good_for": [
+    "Grand openings",
+    "New locations",
+    "Re-openings",
+    "Anniversaries"
+   ],
+   "status": "published",
+   "sort_order": 10,
+   "published_at": "2026-11-07T05:00:45.878+00:00",
+   "created_at": "2026-11-07T05:00:45.950638+00:00",
+   "updated_at": "2026-11-08T02:28:02.483529+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "8b910765-47b6-4c09-912c-be8881ce753a",
+   "site_key": "rentrally",
+   "slug": "dealership-weekend",
+   "tag": "Dealerships",
+   "name": "Dealership Sale Weekend",
+   "hero_image": "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794097062076-Giant-Sale-Gorilla-at-Chrysler-Dealership.png",
+   "day_rate": 634,
+   "items": [
+    {
+     "qty": 1,
+     "product": "gorilla"
+    },
+    {
+     "qty": 2,
+     "product": "crazy-salesman-air-dancers"
+    }
+   ],
+   "description": "The full showstopper for a big sales weekend. The 22' gorilla, the giant inflatable manager giving two thumbs up, two Crazy Car Salesman air dancers and six swooper flags lining the lot.",
+   "good_for": [
+    "Sales events",
+    "Truck month",
+    "Clear-out weekends",
+    "Year-end events"
+   ],
+   "status": "published",
+   "sort_order": 20,
+   "published_at": "2026-11-07T05:00:45.878+00:00",
+   "created_at": "2026-11-07T05:00:45.950638+00:00",
+   "updated_at": "2026-11-08T03:48:56.156876+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "8174e4a8-f3aa-4ecd-b81c-6697a62239f3",
+   "site_key": "rentrally",
+   "slug": "backyard-party",
+   "tag": "Parties & events",
+   "name": "Backyard Party & Event",
+   "hero_image": "/shopify-studio/rent-and-rally/img/tent20-2.jpg",
+   "day_rate": 484,
+   "items": [
+    {
+     "qty": 1,
+     "product": "tent20"
+    },
+    {
+     "qty": 2,
+     "product": "tent10"
+    },
+    {
+     "qty": 3,
+     "product": "weights"
+    }
+   ],
+   "description": "Cover the party, rain or shine. A 10' x 20' tent for seating and a 10' x 10' for food or the bar, delivered, set up and anchored with base weights.",
+   "good_for": [
+    "Birthdays",
+    "Graduations",
+    "Family reunions",
+    "Backyard weddings"
+   ],
+   "status": "published",
+   "sort_order": 30,
+   "published_at": "2026-11-07T05:00:45.878+00:00",
+   "created_at": "2026-11-07T05:00:45.950638+00:00",
+   "updated_at": "2026-11-08T03:56:25.362812+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "fa32a70f-d7a7-4f82-8ab4-a8319a57c30b",
+   "site_key": "rentrally",
+   "slug": "vendor-market",
+   "tag": "Markets & fairs",
+   "name": "Vendor Market Booth",
+   "hero_image": "/shopify-studio/rent-and-rally/img/tent10-1.jpg",
+   "day_rate": 419,
+   "items": [
+    {
+     "qty": 2,
+     "product": "tent10"
+    },
+    {
+     "qty": 2,
+     "product": "weights"
+    },
+    {
+     "qty": 3,
+     "product": "lot-signs"
+    }
+   ],
+   "description": "Everything for a standout booth. A 10' x 10' tent with base weights and a blade flag so people can find you from across the market.",
+   "good_for": [
+    "Farmers markets",
+    "Craft fairs",
+    "Festivals",
+    "Trade shows"
+   ],
+   "status": "published",
+   "sort_order": 40,
+   "published_at": "2026-11-07T05:00:45.878+00:00",
+   "created_at": "2026-11-07T05:00:45.950638+00:00",
+   "updated_at": "2026-11-08T05:34:33.116206+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "1bea198b-8397-4700-b667-0a6b3fed4a23",
+   "site_key": "rentrally",
+   "slug": "tire-promo",
+   "tag": "Tire season",
+   "name": "Tire & Service Promo",
+   "hero_image": "/shopify-studio/rent-and-rally/img/tire-1.jpg",
+   "day_rate": 789,
+   "items": [
+    {
+     "qty": 1,
+     "product": "tire"
+    },
+    {
+     "qty": 1,
+     "product": "tubeman-airdancers"
+    },
+    {
+     "qty": 2,
+     "product": "bowflag"
+    }
+   ],
+   "description": "Built for tire season. The 17' inflatable tire printed with \"Tire Sale on Now\", a tube man waving at the road and two bow flags at your service entrance.",
+   "good_for": [
+    "Tire changeover season",
+    "Service specials",
+    "Auto shops",
+    "Oil change promos"
+   ],
+   "status": "published",
+   "sort_order": 50,
+   "published_at": "2026-11-07T05:00:45.878+00:00",
+   "created_at": "2026-11-07T05:00:45.950638+00:00",
+   "updated_at": "2026-11-08T01:38:47.155009+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "05093430-0420-416b-93cd-79e1d3344f7d",
+   "site_key": "rentrally",
+   "slug": "attention-grabber",
+   "tag": "Retail",
+   "name": "Retail Attention Grabber",
+   "hero_image": "https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/rentrally/1794095809338-Colorful-Furniture-Store-Sale-Clown.png",
+   "day_rate": 699,
+   "items": [
+    {
+     "qty": 1,
+     "product": "clowndancer"
+    },
+    {
+     "qty": 2,
+     "product": "tubeman-airdancers"
+    },
+    {
+     "qty": 2,
+     "product": "blade"
+    }
+   ],
+   "description": "Turn heads at any storefront. The Sale Clown air dancer, two tube men in your colours and two blade flags that stay readable with or without wind.",
+   "good_for": [
+    "Store sales",
+    "Furniture & mattress sales",
+    "Liquidations",
+    "Weekend promos"
+   ],
+   "status": "published",
+   "sort_order": 60,
+   "published_at": "2026-11-07T05:00:45.878+00:00",
+   "created_at": "2026-11-07T05:00:45.950638+00:00",
+   "updated_at": "2026-11-08T01:33:51.772554+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": "950724ae-862e-43d0-97f2-3a8c255967ed",
+   "site_key": "rentrally",
+   "slug": "tent-salesmen",
+   "tag": "Dealerships",
+   "name": "Tent Sale + 2 Crazy Car Salesmen",
+   "hero_image": "",
+   "day_rate": 414,
+   "items": [
+    {
+     "qty": 1,
+     "product": "tent10"
+    },
+    {
+     "qty": 1,
+     "product": "weights"
+    },
+    {
+     "qty": 2,
+     "product": "crazy-salesman-air-dancers"
+    }
+   ],
+   "description": "A sales tent your customers can't miss. A 10' x 10' tent anchored with base weights, plus two Crazy Car Salesman air dancers, blowers included. Pick which two dancers you want (Used Cars, Auto Sale, Trucks, New Cars or No Print) and which way each SALE arrow points.",
+   "good_for": [
+    "Lot sales",
+    "Tent events",
+    "Weekend specials",
+    "Off-site sales"
+   ],
+   "status": "published",
+   "sort_order": 60,
+   "published_at": "2026-11-08T00:47:30.482+00:00",
+   "created_at": "2026-11-08T00:47:30.535336+00:00",
+   "updated_at": "2026-11-08T01:38:17.577572+00:00",
+   "seo_title": "",
+   "seo_description": ""
+  }
+ ],
+ "settings": [],
+ "pages": {},
+ "globalStyles": null
+}

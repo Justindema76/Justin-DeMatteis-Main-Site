@@ -3,6 +3,8 @@ import { loadSetting } from '../lib/content';
 import { DESIGNS, designSeo, pageSeo } from '../features/shopify-studio/studioSite';
 import { useLocation } from 'react-router-dom';
 
+import { SERVICES, serviceUrl } from '../lib/services';
+
 const BASE = 'https://www.justindematteis.com';
 
 const META = {
@@ -84,6 +86,13 @@ function setCanonical(href) {
   }
   el.href = href;
 }
+
+// Service pages (/services, /services/:slug).
+META['/services'] = {
+  title: 'Services: Websites, E-commerce, Custom Software & Automation | Justin DeMatteis',
+  description: 'Website development, e-commerce, custom applications, business automation, SEO and website management for Canadian businesses. Hamilton, Ontario.',
+};
+SERVICES.forEach(s => { META[serviceUrl(s)] = { title: `${s.title} | Justin DeMatteis`, description: s.seo }; });
 
 export default function SEO() {
   const location = useLocation();

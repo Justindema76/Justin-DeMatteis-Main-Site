@@ -46,11 +46,14 @@ export function MainNav() {
 }
 
 export function DemoBar() {
-  const shop = useShop();
+  // Always on: this is a sample store, not a real shop.
   return (
-    <div className="topbar"><div className="wrap">
-      <a href="/shopify-studio">← Shopify Studio</a>
-      <span>{shop.on ? '' : <><b>Demo store</b> by Justin DeMatteis Shopify Studio. Nothing is charged.</>}</span>
+    <div className="sample-bar" role="note"><div className="wrap">
+      <p><b>This is a sample store, not a real shop.</b> Built by Justin DeMatteis Shopify Studio to show what your store could look like. You can&apos;t buy anything here.</p>
+      <span className="sample-bar-btns">
+        <a className="sample-btn" href="/shopify-studio#audit">Get a free store review</a>
+        <a className="sample-btn sample-btn-2" href="/contact">Ask for a quote</a>
+      </span>
     </div></div>
   );
 }

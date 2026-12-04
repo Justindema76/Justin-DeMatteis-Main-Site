@@ -1,0 +1,133 @@
+// Service pages (/services and /services/:slug). Wording comes from the homepage service cards;
+// "Related work" links only point at real pages and projects.
+export const SERVICES = [
+  {
+    slug: 'website-development',
+    label: '01 / WEB',
+    title: 'Website Design & Development',
+    menu: 'Website Development',
+    intro: 'Responsive websites, redesigns and WordPress development built around your customers.',
+    seo: 'Custom website design and development in Hamilton, Ontario: new business websites, redesigns and WordPress development.',
+    includes: [
+      ['New business websites', 'A site planned around your customers and what you need them to do.'],
+      ['Website redesigns', 'A fresh design for an existing site, keeping what already works.'],
+      ['WordPress development', 'Themes, pages and features built on WordPress.'],
+      ['Mobile-first layouts', 'Pages that work on phones first, then tablets and computers.'],
+      ['Contact and quote forms', 'Forms that send enquiries straight to you.'],
+      ['Pages you can edit', 'An admin so you can change words and pictures yourself.'],
+    ],
+    work: [
+      ['WordPress Websites', '/work/wordpress-websites'],
+      ['Sunwings Transport', 'https://www.sunwingstransport.ca/'],
+      ['Website Admin & Site Builder', '/ai-development/website-admin-visual-builder'],
+    ],
+  },
+  {
+    slug: 'ecommerce',
+    label: '02 / COMMERCE',
+    title: 'E-commerce Development',
+    menu: 'E-commerce',
+    intro: 'Shopify and Magento solutions, storefronts, catalogues and custom retail features.',
+    seo: 'Shopify and Magento e-commerce development: store builds, redesigns, catalogues and custom retail features.',
+    includes: [
+      ['Shopify store builds', 'A new online store, set up and ready to sell.'],
+      ['Store redesigns', 'A new look for an existing store, keeping your products, customers and orders.'],
+      ['Magento / Adobe Commerce', 'Development for Magento and Adobe Commerce stores.'],
+      ['Catalogues and collections', 'Products, collections, tags and images organized.'],
+      ['Custom retail features', 'Features built for how your shop actually sells.'],
+      ['Apps and integrations', 'Shopify apps and connections to the tools you already use.'],
+    ],
+    work: [
+      ['Jill & The Beanstalk case study', '/shopify-studio/case-study'],
+      ['Wheels Automotive', '/work/wheels-automotive'],
+      ['Shopify Studio pricing', '/shopify-studio/pricing'],
+    ],
+    button: ['Explore Shopify Studio →', '/shopify-studio'],
+  },
+  {
+    slug: 'custom-applications',
+    label: '03 / SOFTWARE',
+    title: 'Custom Applications',
+    menu: 'Custom Applications',
+    intro: 'Purpose-built software, internal dashboards, plugins and integrations for your operations.',
+    seo: 'Custom software for your business: web applications, internal dashboards, plugins and integrations.',
+    includes: [
+      ['Web applications', 'Software built for the way your business runs.'],
+      ['Internal dashboards', 'One place to see and manage your operations.'],
+      ['Admin panels', 'Screens for your team to manage content, orders or records.'],
+      ['Plugins', 'Add-ons that extend the platforms you already use.'],
+      ['Integrations', 'Your tools sharing data instead of being retyped.'],
+      ['Shopify-connected software', 'Apps that work with your Shopify store.'],
+    ],
+    work: [
+      ['JustConsignIn', '/ai-development/justconsignin'],
+      ['Wheels Design Studio', '/ai-development/wheels-design-studio'],
+      ['Website Admin & Site Builder', '/ai-development/website-admin-visual-builder'],
+    ],
+  },
+  {
+    slug: 'business-automation',
+    label: '04 / SYSTEMS',
+    title: 'Business Automation & AI',
+    menu: 'Business Automation',
+    intro: 'Connect tools, reduce repetitive tasks and streamline how your business works.',
+    seo: 'Business automation and AI: connect your tools, cut repetitive tasks and streamline quotes, orders and content.',
+    includes: [
+      ['Connected tools', 'Your systems passing information to each other automatically.'],
+      ['Automated emails', 'Notifications and follow-ups sent without anyone typing them.'],
+      ['Quote and order workflows', 'Requests that flow from your website to your team.'],
+      ['Social media automation', 'Posts planned and published on a schedule.'],
+      ['AI-assisted tasks', 'AI used where it saves real time on everyday work.'],
+      ['Less repetitive work', 'The jobs you do over and over, handled for you.'],
+    ],
+    work: [
+      ['Social Automation & Media Studio', '/ai-development/social-automation-media-studio'],
+      ['Sunwings Transport', 'https://www.sunwingstransport.ca/'],
+      ['JustConsignIn', '/ai-development/justconsignin'],
+    ],
+  },
+  {
+    slug: 'seo-marketing',
+    label: '05 / GROWTH',
+    title: 'SEO & Digital Marketing',
+    menu: 'SEO & Marketing',
+    intro: 'Search-friendly websites, analytics, content strategies and measurable improvements.',
+    seo: 'SEO and digital marketing: search-friendly websites, analytics, content strategy and measurable improvements.',
+    includes: [
+      ['Search-friendly websites', 'Pages structured so search engines can understand them.'],
+      ['Titles and descriptions', 'Page titles and descriptions written for search.'],
+      ['Analytics', 'Tracking set up so you can see what is working.'],
+      ['Content strategy', 'Guides and articles your customers are searching for.'],
+      ['Local search', 'Help being found by customers near you.'],
+      ['Measurable improvements', 'Changes you can track over time.'],
+    ],
+    work: [
+      ['Jill & The Beanstalk case study', '/shopify-studio/case-study'],
+      ['Wheels Automotive', '/work/wheels-automotive'],
+      ['Shopify Tips & Guides', '/shopify-studio/tips'],
+    ],
+  },
+  {
+    slug: 'website-management',
+    label: '06 / SUPPORT',
+    title: 'Website Management',
+    menu: 'Website Management',
+    intro: 'Ongoing updates, maintenance, improvements and practical technical support.',
+    seo: 'Website management: ongoing updates, maintenance, improvements and practical technical support.',
+    includes: [
+      ['Ongoing updates', 'Changes to words, pictures and products when you need them.'],
+      ['Maintenance', 'Your site kept up to date and running.'],
+      ['Improvements', 'Small upgrades that keep your site getting better.'],
+      ['Technical support', 'Someone to call when something is not working.'],
+      ['Store management', 'Ongoing help for Shopify stores.'],
+      ['Direct contact', 'You work with the developer, not a ticket queue.'],
+    ],
+    work: [
+      ['Shopify Studio pricing', '/shopify-studio/pricing'],
+      ['Website Admin & Site Builder', '/ai-development/website-admin-visual-builder'],
+    ],
+  },
+];
+
+export const serviceUrl = s => `/services/${s.slug}`;
+export const findService = slug => SERVICES.find(s => s.slug === slug);

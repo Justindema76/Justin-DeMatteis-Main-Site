@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import ProjectRequestFeature from '../features/project-request/ProjectRequestFeature';
 import { projectRequestConfig } from '../features/project-request/projectRequest.config';
+import { SERVICES, serviceUrl } from '../lib/services';
 import {
   DEFAULT_FOOTER,
   DEFAULT_HEADER,
@@ -11,15 +12,11 @@ import {
   styleVars,
 } from '../lib/content';
 
-// Services dropdown: jumps to each service card on the homepage.
-const SERVICES_SUBMENU = [
-  { label: 'Website Development', url: '/#web' },
-  { label: 'E-commerce', url: '/#commerce' },
-  { label: 'Custom Applications', url: '/#apps' },
-  { label: 'Business Automation', url: '/#automation' },
-  { label: 'SEO & Marketing', url: '/#growth' },
-  { label: 'Website Management', url: '/#care' },
-];
+// Services dropdown: each item opens its own service page (src/lib/services.js).
+const SERVICES_SUBMENU = SERVICES.map(s => ({ label: s.menu, url: serviceUrl(s) }));
+// Old homepage anchors (still saved in the footer settings) open the matching service page.
+const OLD_SERVICE_ANCHORS = { '/#web': 'website-development', '/#commerce': 'ecommerce', '/#apps': 'custom-applications', '/#automation': 'business-automation', '/#growth': 'seo-marketing', '/#care': 'website-management', '/#services': '' };
+const fixServiceUrl = url => (url in OLD_SERVICE_ANCHORS ? `/services${OLD_SERVICE_ANCHORS[url] ? '/' + OLD_SERVICE_ANCHORS[url] : ''}` : url);
 
 // "My Work" holds client work and the software I built (the old AI + Development pages live here now).
 const WORK_SUBMENU = [
@@ -74,7 +71,8 @@ function navItems(config) {
       item.allLabel = 'All AI + Development';
     }
 
-    if (item.url === '/#services') {
+    if (item.url === '/#services' || item.url === '/services') {
+      item.url = '/services';
       item.children = SERVICES_SUBMENU;
       item.allLabel = 'All services';
     }
@@ -104,7 +102,11 @@ const STUDIO_NAV = {
   label: 'Shopify Studio',
   url: '/shopify-studio',
   allLabel: 'Shopify Studio',
-  children: [{ label: 'Jill & The Beanstalk case study', url: '/shopify-studio/jill-and-the-beanstalk' }],
+  children: [
+    { label: 'Jill & The Beanstalk case study', url: '/shopify-studio/jill-and-the-beanstalk' },
+    { label: 'Art store', url: '/shopify-studio/art-store', hard: true },
+    { label: 'Rent & Rally', url: '/shopify-studio/rent-and-rally', hard: true },
+  ],
 };
 
 function withStudio(items) {
@@ -194,10 +196,10 @@ export default function Layout() {
     '--footer-social-icon-hover-background': footer.socialIconHoverBackground || 'var(--site-primary,#2F6BFF)',
   };
   const footerColumn1 = [1,2,3,4]
-    .map(i => ({ label: footer[`link${i}Label`], url: footer[`link${i}Url`] }))
+    .map(i => ({ label: footer[`link${i}Label`], url: fixServiceUrl(footer[`link${i}Url`]) }))
     .filter(item => item.label && item.url);
   const footerColumn2 = [5,6,7,8]
-    .map(i => ({ label: footer[`link${i}Label`], url: footer[`link${i}Url`] }))
+    .map(i => ({ label: footer[`link${i}Label`], url: fixServiceUrl(footer[`link${i}Url`]) }))
     .filter(item => item.label && item.url);
 
   return <div className="site-shell" style={styleVars(styles)}>
@@ -236,7 +238,9 @@ export default function Layout() {
               <div className="nav-dropdown-menu" aria-label={`${item.label} pages`}>
                 <NavLink to={item.url} end className={item.url.includes('#') ? () => '' : undefined} onClick={() => closeDropdown(item.url)}>{item.allLabel || item.label}</NavLink>
                 {item.children.map(child => (
-                  <NavLink key={child.url} to={child.url} className={child.url.includes('#') ? () => '' : undefined} onClick={() => closeDropdown(item.url)}>{child.label}</NavLink>
+                  child.hard
+                    ? <a key={child.url} href={child.url}>{child.label}</a>
+                    : <NavLink key={child.url} to={child.url} className={child.url.includes('#') ? () => '' : undefined} onClick={() => closeDropdown(item.url)}>{child.label}</NavLink>
                 ))}
               </div>
             </div>

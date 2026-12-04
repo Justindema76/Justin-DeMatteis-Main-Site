@@ -8,6 +8,7 @@ import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import WorkPost from './pages/WorkPost';
 import AiPost from './pages/AiPost';
+import ServicePage, { ServicesIndex } from './pages/ServicePage';
 
 // After a new deploy, a tab that was already open asks for code files that no longer exist.
 // Instead of a dead page, load the new version of the site once (the same link the person clicked).
@@ -50,6 +51,8 @@ export default function App() {
         <Route path="/experience" element={<Navigate to="/work" replace />} />
         <Route path="/privacy" element={<Navigate to="/shopify-studio/privacy" replace />} />
         <Route path="/terms" element={<Navigate to="/shopify-studio/terms" replace />} />
+        <Route path="/services" element={<ServicesIndex />} />
+        <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="/contact" element={<ManagedPage pageId="contact" />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />

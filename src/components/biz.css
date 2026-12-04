@@ -109,3 +109,11 @@
   .biz.biz .biz-proof .biz-wrap{font-size:12px}
   .biz.biz .biz-era{height:110px}
 }
+
+/* Service pages (/services) */
+.biz.biz .biz-svc-head{padding:80px 0 70px}
+.biz.biz .biz-svc-head .biz-intro{max-width:760px;margin-bottom:26px}
+.biz.biz .biz-svc-more{display:flex;flex-wrap:wrap;gap:12px}
+.biz.biz .biz-svc-more a{border:1px solid var(--biz-line);border-radius:7px;padding:11px 16px;font-weight:650;font-size:15px;color:var(--biz-ink);background:#fff}
+.biz.biz .biz-svc-more a:hover{border-color:var(--biz-blue);color:var(--biz-blue)}
+@media(max-width:550px){.biz.biz .biz-svc-head{padding:55px 0 50px}}

@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fpackages\u002F[slug]","\u002Frental\u002F[slug]","\u002Frentals\u002F[category]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
