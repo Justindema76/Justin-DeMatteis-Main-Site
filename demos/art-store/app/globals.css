@@ -355,3 +355,26 @@ h1,h2,h3,.sec-title{font-family:var(--head);font-weight:700;line-height:1.15}
 .room:hover img{transform:scale(1.03)}
 .room span{position:absolute;left:12px;bottom:12px;background:#000;color:#fff;font-family:var(--head);font-weight:700;font-size:14px;padding:6px 10px}
 @media(max-width:760px){.rooms{grid-template-columns:1fr}}
+
+/* Art Print or Panel */
+.sec-note{font-size:13px;color:var(--grey)}
+.finish{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.finish-card{display:grid;grid-template-columns:200px 1fr;background:#fff;border:1px solid var(--line)}
+.finish-pic{display:grid;place-items:center;background:linear-gradient(180deg,#eceae6 0%,#e4e1db 88%,#cdc7bd 88%,#c3bcb1 100%);padding:24px 18px}
+.finish-frame{width:120px}
+.finish-frame img{width:100%;height:auto;display:block}
+.finish-card.paper .finish-frame{background:#111;padding:6px;box-shadow:0 10px 18px rgba(0,0,0,.25)}
+.finish-card.paper .finish-frame img{border:6px solid #fff}
+.finish-card.panel .finish-frame{width:140px;box-shadow:5px 5px 0 #2a2a2a,0 14px 22px rgba(0,0,0,.3)}
+.finish-body{padding:22px 24px;display:flex;flex-direction:column}
+.finish-body h3{font-size:24px}
+.finish-body p{color:var(--grey);margin:2px 0 14px}
+.finish-sizes{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-bottom:16px}
+.finish-sizes>div{padding:12px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.finish-sizes>div:last-child{border-right:0}
+.finish-sizes small{font-family:var(--head);font-weight:700;font-size:12px;color:var(--grey)}
+.finish-sizes span{font-size:14px}
+.finish-sizes b{font-family:var(--head);font-size:22px;margin-top:2px}
+.finish-body .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:980px){.finish{grid-template-columns:1fr}}
+@media(max-width:560px){.finish-card{grid-template-columns:1fr}}

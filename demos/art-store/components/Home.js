@@ -6,10 +6,9 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { BASE, COLLECTIONS, MATERIALS, PRODUCTS, SIZES, money0 } from '@/lib/store';
 import { fromPrice, useShop } from '@/lib/useShop';
-import { CollectionTiles, ProductCard, SizeTable } from './Shop';
+import { CollectionTiles, ProductCard } from './Shop';
 
 const bySlug = slug => PRODUCTS.find(p => p.slug === slug);
-const byFile = file => PRODUCTS.find(p => p.file === file);
 const col = name => COLLECTIONS.find(c => c.name === name);
 
 const SLIDES = [
@@ -71,11 +70,6 @@ function Featured() {
 export default function Home() {
   const shop = useShop();
   const live = COLLECTIONS.filter(c => shop.products.some(p => p.collection === c.name)).length;
-  const rooms = [
-    { image: `${BASE}/rooms/wall-front-pair-v2.jpg`, piece: byFile('pop-portrait-10.webp') },
-    { image: `${BASE}/rooms/living-room-v3.jpg`, piece: byFile('pop-portrait-21.webp') },
-    { image: `${BASE}/rooms/wall-hallway-angle-v3.jpg`, piece: byFile('pop-portrait-17.webp') },
-  ];
   return <>
     <Slider/>
 
@@ -107,22 +101,23 @@ export default function Home() {
     </div></section>
 
     <section className="section soft" id="sizes"><div className="wrap">
-      <h2 className="sec-title">Art Print or Panel</h2>
-      <div className="compare">
-        {MATERIALS.map(m => <div key={m.key}>
-          <h3>{m.label}</h3>
-          <p>{m.note}</p>
-          <ul>{SIZES.filter(s => s.material === m.key).map(s => <li key={s.key}>{s.size}: {money0((shop.sizes.find(x => x.key === s.key) || s).price)}</li>)}</ul>
-        </div>)}
+      <div className="sec-head"><h2 className="sec-title">Art Print or Panel</h2><span className="sec-note">Prices in CAD</span></div>
+      <div className="finish">
+        {MATERIALS.map(m => {
+          const rows = SIZES.filter(s => s.material === m.key).map(s => shop.sizes.find(x => x.key === s.key) || s);
+          const sample = bySlug(m.key === 'paper' ? 'wide-eyes' : 'pop-boom') || PRODUCTS[0];
+          return <div key={m.key} className={`finish-card ${m.key}`}>
+            <div className="finish-pic"><div className="finish-frame"><img src={sample.image} alt={`${m.label} example`} loading="lazy"/></div></div>
+            <div className="finish-body">
+              <h3>{m.label}</h3>
+              <p>{m.note}</p>
+              <div className="finish-sizes">{rows.map(r => <div key={r.key}><small>{r.key}</small><span>{r.size}</span><b>{money0(r.price)}</b></div>)}</div>
+              <Link className="btn" href="/collections">Shop {m.label === 'Panel' ? 'Panels' : 'Art Prints'}</Link>
+            </div>
+          </div>;
+        })}
       </div>
-      <div className="compare-table"><SizeTable/><p className="fine-left">Prices in CAD.</p></div>
     </div></section>
 
-    <section className="section"><div className="wrap">
-      <div className="sec-head"><h2 className="sec-title">On the Wall</h2></div>
-      <div className="rooms">{rooms.map(r => (
-        r.piece ? <Link key={r.image} href={`/products/${r.piece.slug}`} className="room"><img src={r.image} alt={`${r.piece.title} on a wall`} loading="lazy"/><span>{r.piece.title} →</span></Link> : null
-      ))}</div>
-    </div></section>
   </>;
 }
