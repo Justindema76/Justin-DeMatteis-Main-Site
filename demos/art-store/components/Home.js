@@ -37,7 +37,9 @@ function Slider() {
   const p = bySlug(s.piece);
   const c = col(s.collection);
   return (
-    <section className="hero" style={{ backgroundImage: `url(${s.image})` }}>
+    <section className="hero">
+      {/* blurred copy behind for colour only; the art itself is shown whole on the right, same box every slide */}
+      <div className="hero-bg" style={{ backgroundImage: `url(${s.image})` }}/>
       <div className="wrap">
         <div className="hero-copy">
           <span className="hero-kick">{s.kicker}</span>
@@ -54,7 +56,10 @@ function Slider() {
             <button type="button" aria-label={paused ? 'Play slides' : 'Pause slides'} onClick={() => setPaused(v => !v)}>{paused ? '▶' : '❚❚'}</button>
           </div>
         </div>
-        {p ? <Link className="hero-badge" href={`/products/${p.slug}`}><b>{p.title}</b><span>From {money0(fromPrice(shop))}</span></Link> : null}
+        <div className="hero-art">
+          <div className="hero-pic"><img src={s.image} alt={p ? p.title : s.kicker}/></div>
+          {p ? <Link className="hero-badge" href={`/products/${p.slug}`}><b>{p.title}</b><span>From {money0(fromPrice(shop))}</span></Link> : null}
+        </div>
       </div>
     </section>
   );
