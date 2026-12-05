@@ -137,6 +137,8 @@ function baseGraph(route, meta) {
       inLanguage: 'en-CA',
       isPartOf: { '@id': `${BASE}/#website` },
       about: { '@id': `${BASE}/#person` },
+      // Google requires mainEntity on a ProfilePage (Search Console: Missing field "mainEntity").
+      ...(meta.type === 'ProfilePage' ? { mainEntity: { '@id': `${BASE}/#person` } } : {}),
     },
   ];
 
