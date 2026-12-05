@@ -45,6 +45,11 @@
   ],
   "redirects": [
     {
+      "source": "/experience",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
       "source": "/shopify-studio/blog",
       "destination": "/shopify-studio/tips",
       "permanent": true

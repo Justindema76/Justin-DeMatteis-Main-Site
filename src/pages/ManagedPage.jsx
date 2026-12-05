@@ -18,6 +18,23 @@ export default function ManagedPage({ pageId }) {
     return () => { active = false; };
   }, [pageId]);
 
+  // SEO fields filled in the admin (page settings) win over the built-in title and description.
+  useEffect(() => {
+    const props = page?.content?.root?.props || {};
+    const setMeta = (sel, value) => { const el = document.head.querySelector(sel); if (el && value) el.setAttribute('content', value); };
+    if (props.seoTitle?.trim()) {
+      document.title = props.seoTitle.trim();
+      setMeta('meta[property="og:title"]', props.seoTitle.trim());
+      setMeta('meta[name="twitter:title"]', props.seoTitle.trim());
+    }
+    if (props.seoDescription?.trim()) {
+      setMeta('meta[name="description"]', props.seoDescription.trim());
+      setMeta('meta[property="og:description"]', props.seoDescription.trim());
+      setMeta('meta[name="twitter:description"]', props.seoDescription.trim());
+    }
+    if (props.ogImage?.trim()) setMeta('meta[property="og:image"]', props.ogImage.trim());
+  }, [page]);
+
   if (error) return <main className="status-page"><h1>Unable to load this page.</h1><p>{error}</p></main>;
   if (!page) return <main className="status-page"><p>Loading…</p></main>;
   return <>

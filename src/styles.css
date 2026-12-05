@@ -1097,3 +1097,8 @@ a.shared-work-card.is-link{text-decoration:none;color:inherit;display:block;tran
 
 /* Two-column story: the shorter card stays in view while the points scroll past (no empty gap). */
 @media(min-width:901px){.shared-story-grid{align-items:start}.shared-story-grid>.shared-story-card{position:sticky;top:96px}}
+
+/* Page words written into the page file for search engines; React replaces them when the app starts. */
+.prerender{max-width:960px;margin:0 auto;padding:110px 24px 64px;font-family:inherit;line-height:1.6;color:#0b1f33}
+.prerender nav ul{display:flex;flex-wrap:wrap;gap:16px;list-style:none;padding:0;margin:0 0 32px}
+.prerender h1{font-size:2.2rem;line-height:1.15;margin:0 0 16px}

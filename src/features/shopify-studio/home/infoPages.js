@@ -1,6 +1,6 @@
 // About, Privacy and Terms for Shopify Studio. They use the main Studio page's header, menu and footer;
 // only the middle of the page comes from here. Business details come from studioSite.js / the admin.
-import { businessInfo } from '../studioSite';
+import { businessInfo } from '../studioSite.js';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const UPDATED = 'November 26, 2026';
