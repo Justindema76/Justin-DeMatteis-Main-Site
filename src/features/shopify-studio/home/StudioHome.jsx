@@ -90,12 +90,11 @@ export default function StudioHome({ page: pageKey = 'home' }) {
       document.head.appendChild(link);
       return link;
     });
-    const oldTitle = document.title;
-    if (page.title) document.title = page.title;
+    // The page title comes from the SEO settings (components/SEO.jsx), not the HTML file's own <title>.
     const hash = window.location.hash.slice(1);
     if (hash) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
     else window.scrollTo(0, 0);
-    return () => { style.remove(); links.forEach(l => l.remove()); document.title = oldTitle; };
+    return () => { style.remove(); links.forEach(l => l.remove()); };
   }, [page]);
 
   // Article pages: title, description and canonical come from the post (set after it loads).
