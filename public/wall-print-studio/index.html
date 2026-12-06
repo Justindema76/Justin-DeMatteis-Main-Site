@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wall Print Studio</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f5f1e9;color:#27241f;font:16px/1.4 system-ui,-apple-system,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px;display:grid;gap:18px}
+h1{font:normal 34px/1.1 Georgia,serif;margin:0 0 4px}
+h2{font-size:15px;margin:0;font-weight:650}
+p{margin:0;color:#5a5145}
+small{color:#635747;font-size:13px}
+.preview{background:#26211d;padding:10px;border-radius:6px;min-width:0;display:grid;gap:10px;align-self:start}
+.stage{width:100%;max-width:540px;margin:auto;position:relative;aspect-ratio:3/4;overflow:hidden;background:#483c32;border-radius:4px;isolation:isolate;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.room{position:absolute;left:0;top:0;width:100%;height:100%;display:block;transform-origin:0 0;pointer-events:none}
+.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.overlay{position:absolute;inset:0;pointer-events:none}
+.print{position:absolute;left:0;top:0;transform-origin:0 0;background:#f6f1e8;box-shadow:2px 6px 14px #20150daa;pointer-events:auto;touch-action:none;cursor:ns-resize;overflow:hidden}
+.print img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.print .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 45% at 50% 0%,#fff6dc66,#fff6dc00 70%);mix-blend-mode:soft-light}
+.guide{position:absolute;left:0;top:0;width:1px;background:#fff9d5;box-shadow:0 0 2px #27241f;transform-origin:0 0}
+.hint{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:12px;color:#fff;background:#0008;border-radius:4px;padding:5px 8px;pointer-events:none;transition:opacity .4s}
+.viewbar{max-width:540px;width:100%;margin:auto;display:grid;gap:8px;color:#efe6d8}
+.viewbar input{width:100%;accent-color:#c9935f}
+.views{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.views button{background:#3a322b;color:#efe6d8;border-color:#5b4f43}
+.views button[aria-pressed=true]{background:#efe6d8;color:#26211d;border-color:#efe6d8}
+.controls{background:#fffcf7;border:1px solid #ded5c7;border-radius:6px;padding:16px;display:grid;gap:18px;align-content:start;min-width:0}
+.block{display:grid;gap:10px}
+.blockhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:5px;font-size:14px}
+button,select,input[type=number]{font:inherit;font-size:15px;border:1px solid #b8ab98;border-radius:4px;background:#fffdf8;color:inherit;padding:8px 12px;min-height:44px}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:#302820;color:#fff;border-color:#302820}
+.primary{background:#302820;color:#fff;border-color:#302820;font-weight:600}
+input[type=number],select{width:100%;min-width:0}
+input[type=range]{width:100%;min-width:0;accent-color:#6e4832;height:28px}
+.check{display:flex;align-items:center;gap:8px;min-height:32px}
+.check input{width:20px;height:20px}
+fieldset{border:0;padding:0;margin:0;min-inline-size:0;display:grid;gap:10px}
+legend{font-weight:650;font-size:15px;margin-bottom:8px;padding:0}
+[hidden]{display:none!important}
+/* comparison strip */
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.thumb{flex:0 0 auto;width:72px;height:72px;padding:0;border:2px solid #ded5c7;border-radius:4px;background:#efe8dc;position:relative;scroll-snap-align:start;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb[aria-pressed=true]{border-color:#302820;box-shadow:0 0 0 2px #302820;background:#efe8dc;color:inherit}
+.thumb.blank{display:grid;place-items:center;font-size:12px;line-height:1.2;color:#5a5145;background:repeating-linear-gradient(90deg,#d9b98c 0 3px,#d4b285 3px 6px)}
+.thumb.blank span{background:#fffcf7e6;padding:2px 4px;border-radius:3px}
+.empty{font-size:14px;color:#635747;background:#f3ede3;border-radius:4px;padding:10px}
+#artInfo{font-size:14px}
+.tag{display:inline-block;font-size:12px;border-radius:3px;padding:1px 6px;background:#eadfcd;color:#4a3f33;margin-left:4px}
+.tag.ok{background:#2f5d3a;color:#fff}
+/* picker */
+dialog{border:0;padding:0;border-radius:6px;width:min(920px,100vw - 24px);max-height:calc(100dvh - 24px);background:#fffcf7;color:inherit;box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#1a1511b3}
+.sheet{display:grid;grid-template-rows:auto 1fr auto;max-height:calc(100dvh - 24px)}
+.sheethead{padding:14px 16px 10px;border-bottom:1px solid #ded5c7;display:grid;gap:10px}
+.sheethead .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:36px;padding:4px 12px;font-size:14px}
+.grid{overflow-y:auto;min-height:0;align-content:start;grid-auto-rows:max-content;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;-webkit-overflow-scrolling:touch}
+.tile{display:grid;align-content:start;gap:4px;padding:0;border:0;background:none;text-align:left;min-height:0;color:inherit}
+.tile .frame{aspect-ratio:1;background:#efe8dc;border:2px solid transparent;border-radius:4px;position:relative;overflow:hidden}
+.tile .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.tile[aria-pressed=true]{background:none;color:inherit}
+.tile[aria-pressed=true] .frame{border-color:#302820}
+.tile .tick{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:#fffcf7;border:2px solid #302820;display:grid;place-items:center;font-size:15px;font-weight:700;color:transparent}
+.tile[aria-pressed=true] .tick{background:#302820;color:#fff}
+.tile .name{font-size:13px;line-height:1.25}
+.tile .ratio{font-size:12px;color:#635747}
+.tile .ratio.ok{color:#2f5d3a;font-weight:600}
+.sheetfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #ded5c7;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.sheetfoot .grow{flex:1}
+@media(min-width:800px){
+  main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+  header{grid-column:1/-1}
+  .preview{position:sticky;top:12px}
+}
+@media(max-width:520px){
+  main{padding:10px;gap:12px}
+  h1{font-size:28px}
+  .preview{padding:6px;margin:0 -4px}
+  .controls{padding:12px}
+  dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
+  .sheet{max-height:100dvh;height:100dvh}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Wall Print Studio</h1><p>Your oak panel · 62½″ wide · 9 ft ceiling · centered under the two spotlights</p></header>
+
+<section class="preview" aria-label="Wall preview">
+  <div class="stage" id="stage">
+    <img class="room" id="backdrop" alt="" aria-hidden="true">
+    <img class="room" id="room" alt="Your oak panel and kitchen">
+    <img class="room" id="nextRoom" alt="" aria-hidden="true">
+    <svg class="beams" id="beams" viewBox="0 0 1152 1536" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <filter id="soft" x="-30%" y="-10%" width="160%" height="130%"><feGaussianBlur stdDeviation="14"/></filter>
+        <linearGradient id="beamGrad0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></linearGradient>
+        <linearGradient id="beamGrad1" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></linearGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#fffbe9" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe9" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g filter="url(#soft)"><polygon id="beam0" fill="url(#beamGrad0)"/><polygon id="beam1" fill="url(#beamGrad1)"/></g>
+      <circle id="halo0" r="34" fill="url(#halo)"/><circle id="halo1" r="34" fill="url(#halo)"/>
+    </svg>
+    <div class="overlay"><div class="guide" id="guide"></div><div class="print" id="print"><img id="art" alt="" draggable="false"><div class="glow" id="glow"></div></div></div>
+    <div class="hint" id="hint">Drag sideways to walk around the room · drag the print up or down</div>
+  </div>
+  <div class="viewbar">
+    <input id="camera" type="range" min="0" max="2" step=".01" value="0" aria-label="Move between room views">
+    <div class="views" id="views"></div>
+  </div>
+</section>
+
+<section class="controls" aria-label="Preview controls">
+  <div class="block">
+    <div class="blockhead"><h2>Art to compare</h2><button class="primary" id="openPicker" type="button">Choose from print studio</button></div>
+    <div class="strip" id="strip" role="group" aria-label="Art in this comparison"></div>
+    <p class="empty" id="emptyNote">Tap <b>Choose from print studio</b> and pick the pieces you want to try on the wall.</p>
+    <p id="artInfo"></p>
+    <div class="fields">
+      <button id="removeBtn" type="button">Remove from comparison</button>
+      <select id="fit" aria-label="How the art sits in the print"><option value="contain" selected>Whole image (margins)</option><option value="cover">Fill print (crops edges)</option></select>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend>Print size (inches)</legend>
+    <div class="row" id="sizes"></div>
+    <div class="fields"><label>Width<input id="width" type="number" inputmode="decimal" min="1" max="62.5" step="any" value="48"></label><label>Height<input id="height" type="number" inputmode="decimal" min="1" max="120" step="any" value="64"></label></div>
+    <small id="sizeNote"></small>
+  </fieldset>
+
+  <label>Print center above floor: <b><output id="heightReadout"></output></b><input id="placement" type="range" min="18" max="78" step=".5" value="57"></label>
+  <small id="gapNote"></small>
+
+  <label>Panel height (inches)<input id="panelHeight" type="number" inputmode="decimal" min="30" max="120" step="any" value="104"></label>
+  <small>Estimated at 104″: 9 ft ceiling minus the top trim. Measure from the floor to the underside of the top trim and type it here.</small>
+
+  <div class="row">
+    <label class="check"><input id="showLights" type="checkbox" checked> Spotlights on</label>
+    <label class="check"><input id="showGuide" type="checkbox"> Light centerline</label>
+  </div>
+  <p id="status" role="status"></p>
+</section>
+</main>
+
+<dialog id="picker" aria-label="Choose art">
+  <div class="sheet">
+    <div class="sheethead">
+      <div class="top"><h2>Your print studio</h2><button id="closePicker" type="button">Close</button></div>
+      <div class="chips" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="sheetfoot">
+      <button id="uploadBtn" type="button">Add from this device</button><input id="upload" type="file" accept="image/*" multiple hidden>
+      <span class="grow"></span>
+      <button class="primary" id="donePicker" type="button">Done</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const ART = [{"t":"Bam!","c":"Americana Pop","u":"/shopify-studio/art-store/art/bam-v2.webp","w":1024,"h":1536},{"t":"Bam! (wide)","c":"Americana Pop","u":"/shopify-studio/art-store/art/diner-car-v1.webp","w":1448,"h":1086},{"t":"Pop! Boom!","c":"Americana Pop","u":"/shopify-studio/art-store/art/pop-boom-v2.webp","w":1086,"h":1448},{"t":"Pop! Boom! (wide)","c":"Americana Pop","u":"/shopify-studio/art-store/art/drive-in-movie-v1.webp","w":1448,"h":1086},{"t":"Kiss Me Diner","c":"Americana Pop","u":"/shopify-studio/art-store/art/kiss-me-diner-v3.webp","w":1024,"h":1535},{"t":"Kiss Me","c":"Americana Pop","u":"/shopify-studio/art-store/art/kiss-me-v3.webp","w":1024,"h":1536},{"t":"Pow Bam Wow","c":"Americana Pop","u":"/shopify-studio/art-store/art/pow-bam-wow-v3.webp","w":1024,"h":1536},{"t":"Pow! Bam!","c":"Americana Pop","u":"/shopify-studio/art-store/art/pow-bam-v3.webp","w":1024,"h":1536},{"t":"Wow Cruiser","c":"Americana Pop","u":"/shopify-studio/art-store/art/wow-cruiser-v3.webp","w":1024,"h":1536},{"t":"Wide Eyes","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-07.webp","w":912,"h":1296},{"t":"Oh No!","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-08.webp","w":912,"h":1296},{"t":"Surprise","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-09.webp","w":912,"h":1296},{"t":"Turtleneck","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-10.webp","w":912,"h":1296},{"t":"Big Smile","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-11.webp","w":912,"h":1296},{"t":"Giggle","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-12.webp","w":912,"h":1296},{"t":"Laugh Out Loud","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-13.webp","w":912,"h":1296},{"t":"Neon Green","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-14.webp","w":912,"h":1296},{"t":"Close Up","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-15.webp","w":912,"h":1296},{"t":"Bangs","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-16.webp","w":912,"h":1296},{"t":"Pink Braids","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-17.webp","w":912,"h":1296},{"t":"Side Eye","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-18.webp","w":912,"h":1296},{"t":"Attitude","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-19.webp","w":912,"h":1296},{"t":"Daydream","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-20.webp","w":912,"h":1296},{"t":"Quiet Moment","c":"Pop Portraits","u":"/shopify-studio/gallery/pop-portrait-21.webp","w":912,"h":1296},{"t":"Happy Hour Wink","c":"Pin-Up Pop","u":"https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/blog-images/shopifystudio/1796343633983-justindematteis_pop_art_illustration_of_a_blonde_woman_holding__0c318edd-0728-4fba-95e5-344bd005cab0.webp","w":896,"h":1344},{"t":"Happy Hour","c":"Pin-Up Pop","u":"https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/blog-images/shopifystudio/1796343632248-justindematteis_pop_art_illustration_of_a_blonde_woman_holding__3c3b9385-20e9-416c-ac73-bb05c57b63c8.webp","w":896,"h":1344},{"t":"Pink Glow","c":"Glam Portraits","u":"https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/blog-images/shopifystudio/1796343633194-IMG_2520.png","w":320,"h":480},{"t":"Neon Kiss - Close Up","c":"Neon Lips","u":"https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/blog-images/shopifystudio/1796343540362-29DE1E45-FCA9-45B8-B786-C9AF3F694920.webp","w":1086,"h":1448},{"t":"Gloss","c":"Neon Lips","u":"https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/blog-images/shopifystudio/1796343539764-F46353A7-0305-4B00-B4EA-04CFD1C72CCF.webp","w":1086,"h":1448},{"t":"Red Bite","c":"Neon Lips","u":"https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/blog-images/shopifystudio/1796343496321-9FFF51BC-D1DB-45FB-8326-D8E8162E878B.webp","w":1086,"h":1448},{"t":"Red Bite (wide)","c":"Neon Lips","u":"/shopify-studio/art-store/art/red-bite-wide-v1.webp","w":1448,"h":1086},{"t":"Neon Kiss","c":"Neon Lips","u":"https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/blog-images/shopifystudio/1796343496109-F020CD76-C145-458E-89A7-48D167751BB1.webp","w":1086,"h":1448},{"t":"Neon Kiss (wide)","c":"Neon Lips","u":"/shopify-studio/art-store/art/neon-kiss-wide-v1.webp","w":1448,"h":1086},{"t":"I Will Love You Forever","c":"Street Love","u":"/shopify-studio/art-store/art/i-will-love-you-forever-v2.webp","w":1068,"h":1473},{"t":"Neon Kiss - Full","c":"Neon Lips","u":"/shopify-studio/art-store/art/neon-kiss-full-v1.webp","w":1086,"h":1448},{"t":"Mearle's Drive In","c":"50s","u":"/shopify-studio/art-store/art/mearles-drive-in-tall-v1.webp","w":1086,"h":1448},{"t":"Mearle's Drive In (wide)","c":"50s","u":"/shopify-studio/art-store/art/mearles-drive-in-wide-v1.webp","w":1448,"h":1086}];
+
+/* ---------- room photos (corners of the plain oak panel, in a 1152×1536 frame) ---------- */
+const photos = [
+  {name:'Backed up', src:'/wall-print-studio/rooms/backed-up.jpg', corners:[[286,386],[852,383],[830,1293],[306,1293]], lights:[[511,285],[628,285]]},
+  {name:'Close', src:'/wall-print-studio/rooms/close.jpg', corners:[[181,232],[931,176],[835,1283],[287,1260]], lights:[[437,18],[605,11]]},
+  {name:'Side', src:'/wall-print-studio/rooms/side.jpg', corners:[[341,300],[935,113],[795,1285],[380,1068]], lights:[[444,144],[545,89]]}
+];
+const PW = 1152, PH = 1536;
+const presets = [{w:48,h:64,note:'48 × 64 is a custom 3:4 size. Treat it as a preview until the printer confirms they can make it.'},{w:32,h:48,note:'32 × 48 is listed by the supplier.'},{w:48,h:96,note:'48 × 96 is listed by the supplier.'}];
+const panelWidth = 62.5;
+
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+const stage=$('stage'), room=$('room'), nextRoom=$('nextRoom'), backdrop=$('backdrop'), guide=$('guide'), print=$('print'), art=$('art');
+const camera=$('camera'), width=$('width'), height=$('height'), placement=$('placement'), panelHeight=$('panelHeight');
+
+/* ---------- saved state ---------- */
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem('wps.'+k); return v ? JSON.parse(v) : d; }catch{ return d; } },
+  set(k,v){ try{ localStorage.setItem('wps.'+k, JSON.stringify(v)); }catch{} }
+};
+const saved = store.get('settings',{});
+if (saved.w) width.value = saved.w;
+if (saved.h) height.value = saved.h;
+if (saved.panel) panelHeight.value = saved.panel;
+let preferredCenter = saved.center ?? 57;
+let fitMode = saved.fit || 'contain';
+$('fit').value = fitMode;
+let compare = store.get('compare', []);      // list of art ids (url or 'up:…')
+let current = store.get('current', null);    // id, or null for blank wall
+let uploads = [];                            // {id,name,url,w,h}
+
+function saveSettings(){ store.set('settings',{w:width.value,h:height.value,panel:panelHeight.value,center:preferredCenter,fit:fitMode}); }
+
+/* ---------- uploads remembered on this device (IndexedDB) ---------- */
+const idb = (() => {
+  let dbp;
+  const open = () => dbp ||= new Promise((res,rej) => { const r = indexedDB.open('wall-print-studio',1); r.onupgradeneeded = () => r.result.createObjectStore('uploads',{keyPath:'id'}); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const tx = async (mode,fn) => { const db = await open(); return new Promise((res,rej) => { const t = db.transaction('uploads',mode); const out = fn(t.objectStore('uploads')); t.oncomplete = () => res(out?.result ?? out); t.onerror = () => rej(t.error); }); };
+  return { all: () => tx('readonly', s => s.getAll()), put: item => tx('readwrite', s => s.put(item)), del: id => tx('readwrite', s => s.delete(id)) };
+})();
+
+/* ---------- art lookup ---------- */
+const allArt = () => [...ART.map(a => ({id:a.u, name:a.t, collection:a.c, url:a.u, w:a.w, h:a.h})), ...uploads];
+const findArt = id => allArt().find(a => a.id === id);
+const RATIOS = [[3,4],[2,3],[4,5],[1,1],[4,3],[3,2],[5,4],[9,16],[16,9]];
+function ratioOf(w,h){
+  const r = w/h;
+  for (const [a,b] of RATIOS) if (Math.abs(r - a/b)/(a/b) < 0.012) return {label:a+':'+b, is34: a===3 && b===4};
+  const near = RATIOS.reduce((best,[a,b]) => Math.abs(r-a/b) < Math.abs(r-best[0]/best[1]) ? [a,b] : best);
+  return {label:'≈ '+(r<1 ? '1:'+(1/r).toFixed(2) : r.toFixed(2)+':1'), is34:false, near};
+}
+
+/* ---------- view buttons, size presets ---------- */
+let cameraAnimation = 0;
+const viewButtons = photos.map((p,i) => {
+  const b = document.createElement('button'); b.type='button'; b.textContent = p.name;
+  b.onclick = () => goToView(i); $('views').append(b); return b;
+});
+function goToView(index){
+  cancelAnimationFrame(cameraAnimation);
+  const from = Number(camera.value);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ camera.value = index; render(); return; }
+  const start = performance.now(), dur = 320 + 160*Math.abs(index-from);
+  const step = now => { const t = clamp((now-start)/dur,0,1); camera.value = from+(index-from)*t*t*(3-2*t); render(); if (t<1) cameraAnimation = requestAnimationFrame(step); };
+  cameraAnimation = requestAnimationFrame(step);
+}
+const sizeButtons = presets.map(p => {
+  const b = document.createElement('button'); b.type='button'; b.textContent = p.w+' × '+p.h + (p.w===48&&p.h===64 ? ' (custom)' : '');
+  b.onclick = () => { width.value = p.w; height.value = p.h; saveSettings(); render(); }; $('sizes').append(b); return b;
+});
+
+/* ---------- perspective math (unchanged from the working version) ---------- */
+function projection(c){
+  const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]] = c;
+  const dx1=x1-x2, dx2=x3-x2, dx3=x0-x1+x2-x3, dy1=y1-y2, dy2=y3-y2, dy3=y0-y1+y2-y3;
+  const det=dx1*dy2-dx2*dy1, g=(dx3*dy2-dx2*dy3)/det, h=(dx1*dy3-dx3*dy1)/det;
+  return {a:x1-x0+g*x1,b:x3-x0+h*x3,c:x0,d:y1-y0+g*y1,e:y3-y0+h*y3,f:y0,g,h};
+}
+const project = (m,u,v) => { const z=m.g*u+m.h*v+1; return [(m.a*u+m.b*v+m.c)/z,(m.d*u+m.e*v+m.f)/z]; };
+function unproject(m,x,y){
+  const a=m.a-x*m.g, b=m.b-x*m.h, d=m.d-y*m.g, e=m.e-y*m.h, rx=x-m.c, ry=y-m.f, det=a*e-b*d;
+  return [(rx*e-b*ry)/det,(a*ry-rx*d)/det];
+}
+const photoProj = photos.map(p => projection(p.corners));
+function panelAt(pos){
+  const left = Math.min(Math.floor(pos), photos.length-2), blend = pos-left;
+  const corners = photos[left].corners.map(([x,y],i) => { const [nx,ny] = photos[left+1].corners[i]; return [x+(nx-x)*blend, y+(ny-y)*blend]; });
+  return {left, blend, plane:projection(corners)};
+}
+// where a point of photo i lands on screen once that photo is warped onto the current wall plane
+const photoToScreen = (i,plane,[x,y]) => { const [u,v] = unproject(photoProj[i],x,y); return project(plane,u,v); };
+function warpPhoto(img,i,plane,scale,opacity){
+  if (img.getAttribute('src') !== photos[i].src) img.src = photos[i].src;
+  img.style.opacity = opacity;
+  if (!opacity || !scale) return;
+  const m = projection([[0,0],[PW,0],[PW,PH],[0,PH]].map(p => photoToScreen(i,plane,p)));
+  img.style.transform = 'matrix3d('+[m.a/PW,m.d/PW,0,m.g/(PW*scale), m.b/PH,m.e/PH,0,m.h/(PH*scale), 0,0,1,0, m.c*scale,m.f*scale,0,1].join(',')+')';
+}
+
+/* ---------- draw ---------- */
+function render(){
+  const wall = clamp(panelHeight.valueAsNumber || 104, 30, 120);
+  const w = clamp(width.valueAsNumber || 48, 1, panelWidth);
+  const h = clamp(height.valueAsNumber || 64, 1, 120);
+  const fits = h <= wall;
+  const minC = Math.min(h/2, wall/2), maxC = Math.max(wall-h/2, wall/2);
+  placement.min = minC; placement.max = maxC;
+  placement.value = clamp(preferredCenter, minC, maxC);
+  placement.disabled = !fits || minC === maxC;
+  const center = Number(placement.value);
+  $('heightReadout').value = (+center.toFixed(1))+'″';
+  const bottom = center - h/2, top = center + h/2;
+  $('gapNote').textContent = fits ? `Bottom edge ${+bottom.toFixed(1)}″ off the floor · top edge ${+(wall-top).toFixed(1)}″ below the trim · ${+((panelWidth-w)/2).toFixed(2)}″ of oak each side.` : '';
+  $('status').textContent = fits ? '' : 'This print is taller than the panel.';
+  const preset = presets.find(p => p.w===w && p.h===h);
+  sizeButtons.forEach((b,i) => b.setAttribute('aria-pressed', presets[i]===preset));
+  $('sizeNote').textContent = preset ? preset.note : `Custom ${w} × ${h}. Match this to the size you actually order.`;
+
+  const pos = Number(camera.value);
+  const scale = stage.clientWidth / PW;
+  const {left, blend, plane:m} = panelAt(pos);
+  const nearest = Math.round(pos);
+  if (backdrop.getAttribute('src') !== photos[nearest].src) backdrop.src = photos[nearest].src;
+  warpPhoto(room, left, m, scale, blend === 1 ? 0 : 1);
+  warpPhoto(nextRoom, left+1, m, scale, blend);
+  camera.setAttribute('aria-valuetext', photos[nearest].name);
+  viewButtons.forEach((b,i) => b.setAttribute('aria-pressed', i===nearest));
+
+  // light centerline
+  const [tx,ty] = project(m,.5,0), [bx,by] = project(m,.5,1);
+  guide.hidden = !$('showGuide').checked;
+  guide.style.height = Math.hypot(bx-tx,by-ty)*scale+'px';
+  guide.style.transform = 'translate('+tx*scale+'px,'+ty*scale+'px) rotate('+Math.atan2(tx-bx,by-ty)+'rad)';
+
+  const item = current ? findArt(current) : null;
+  print.hidden = !fits || !item;
+  const u = (1-w/panelWidth)/2, v = 1-(center+h/2)/wall;
+  drawLights(m, left, blend, u, v, w/panelWidth, h/wall, !print.hidden);
+  if (print.hidden || !scale) return;
+  const lw = w*scale*14, lh = h*scale*14;
+  const du = w/panelWidth/lw, dv = h/wall/lh, z = m.g*u+m.h*v+1;
+  const [px,py] = project(m,u,v);
+  print.style.width = lw+'px'; print.style.height = lh+'px';
+  print.style.transform = 'matrix3d('+[scale*m.a*du/z,scale*m.d*du/z,0,m.g*du/z, scale*m.b*dv/z,scale*m.e*dv/z,0,m.h*dv/z, 0,0,1,0, px*scale,py*scale,0,1].join(',')+')';
+}
+
+function drawLights(m,left,blend,u,v,du,dv,hasPrint){
+  const on = $('showLights').checked;
+  $('beams').style.display = on ? '' : 'none';
+  $('glow').hidden = !on;
+  if (!on) return;
+  [0,1].forEach(k => {
+    const a = photoToScreen(left, m, photos[left].lights[k]);
+    const b = photoToScreen(left+1, m, photos[left+1].lights[k]);
+    const L = [a[0]+(b[0]-a[0])*blend, a[1]+(b[1]-a[1])*blend];
+    // each light aims at its own half of the print (or the panel centre when the wall is blank)
+    const cu = hasPrint ? u + du*(k ? .72 : .28) : (k ? .58 : .42);
+    const cv = hasPrint ? v + dv*.45 : .45;
+    const spread = hasPrint ? du*.42 : .2;
+    const p1 = project(m, cu-spread, cv+ (hasPrint ? dv*.35 : .2));
+    const p2 = project(m, cu+spread, cv+ (hasPrint ? dv*.35 : .2));
+    const mid = project(m, cu, cv);
+    $('beam'+k).setAttribute('points', [[L[0]-10,L[1]],[L[0]+10,L[1]],p2,p1].map(p => p.join(',')).join(' '));
+    const g = $('beamGrad'+k);
+    g.setAttribute('x1',L[0]); g.setAttribute('y1',L[1]); g.setAttribute('x2',mid[0]); g.setAttribute('y2',mid[1]+ (p1[1]-mid[1]));
+    $('halo'+k).setAttribute('cx',L[0]); $('halo'+k).setAttribute('cy',L[1]);
+  });
+}
+
+/* ---------- comparison strip ---------- */
+function renderStrip(){
+  compare = compare.filter(id => findArt(id));
+  if (current && !compare.includes(current)) current = compare[0] || null;
+  const strip = $('strip'); strip.textContent = '';
+  const blank = document.createElement('button'); blank.type='button'; blank.className='thumb blank';
+  blank.innerHTML = '<span>Blank<br>wall</span>'; blank.setAttribute('aria-pressed', !current);
+  blank.onclick = () => select(null); strip.append(blank);
+  compare.forEach(id => {
+    const a = findArt(id);
+    const b = document.createElement('button'); b.type='button'; b.className='thumb'; b.title = a.name;
+    b.setAttribute('aria-label', a.name); b.setAttribute('aria-pressed', id===current);
+    const img = new Image(); img.src = a.url; img.alt=''; img.loading='lazy'; b.append(img);
+    b.onclick = () => select(id); strip.append(b);
+  });
+  $('emptyNote').hidden = compare.length > 0;
+  const a = current ? findArt(current) : null;
+  $('removeBtn').disabled = !a;
+  $('fit').disabled = !a;
+  if (a){
+    const r = ratioOf(a.w,a.h);
+    $('artInfo').innerHTML = '';
+    $('artInfo').append(document.createTextNode(a.name));
+    const t = document.createElement('span'); t.className = 'tag'+(r.is34?' ok':''); t.textContent = r.is34 ? '3:4 ✓' : r.label; $('artInfo').append(t);
+    if (!r.is34 && fitMode==='contain'){ const s = document.createElement('small'); s.textContent = ' Not 3:4, so it shows whole with margins.'; $('artInfo').append(s); }
+  } else $('artInfo').textContent = compare.length ? 'Blank wall' : '';
+  store.set('compare', compare); store.set('current', current);
+  showArt();
+}
+function select(id){ current = id; renderStrip(); }
+function showArt(){
+  const a = current ? findArt(current) : null;
+  if (a){ if (art.getAttribute('src') !== a.url) art.src = a.url; art.hidden = false; }
+  else { art.removeAttribute('src'); art.hidden = true; }
+  art.style.objectFit = fitMode;
+  render();
+}
+$('removeBtn').onclick = () => {
+  if (!current) return;
+  const i = compare.indexOf(current);
+  compare.splice(i,1);
+  current = compare[i] || compare[i-1] || null;   // the original stays in your studio
+  renderStrip();
+  $('status').textContent = 'Removed from this comparison. The original is still in your print studio.';
+};
+$('fit').onchange = e => { fitMode = e.target.value; saveSettings(); renderStrip(); };
+
+/* ---------- picker ---------- */
+const picker = $('picker');
+let filter = 'all';
+let picked = new Set();
+function renderFilters(){
+  const f = $('filters'); f.textContent = '';
+  const options = [['all','All art'],['34','3:4 portrait only'],...[...new Set(ART.map(a=>a.c))].map(c => ['c:'+c,c])];
+  if (uploads.length) options.push(['up','My uploads']);
+  options.forEach(([key,label]) => {
+    const b = document.createElement('button'); b.type='button'; b.textContent = label; b.setAttribute('aria-pressed', filter===key);
+    b.onclick = () => { filter = key; renderFilters(); renderGrid(); }; f.append(b);
+  });
+}
+function renderGrid(){
+  const grid = $('grid'); grid.textContent = '';
+  const list = allArt().filter(a => filter==='all' || (filter==='34' && ratioOf(a.w,a.h).is34) || (filter==='up' && a.id.startsWith('up:')) || (filter.startsWith('c:') && a.collection===filter.slice(2)));
+  list.forEach(a => {
+    const r = ratioOf(a.w,a.h);
+    const b = document.createElement('button'); b.type='button'; b.className='tile'; b.setAttribute('aria-pressed', picked.has(a.id));
+    b.innerHTML = '<div class="frame"><img loading="lazy" alt=""><span class="tick">✓</span></div><div class="name"></div><div class="ratio"></div>';
+    b.querySelector('img').src = a.url;
+    b.querySelector('.name').textContent = a.name;
+    const rt = b.querySelector('.ratio'); rt.textContent = r.is34 ? '3:4 portrait ✓' : r.label + (a.w>a.h ? ' landscape' : a.w<a.h ? ' portrait' : ''); if (r.is34) rt.classList.add('ok');
+    b.onclick = () => { picked.has(a.id) ? picked.delete(a.id) : picked.add(a.id); b.setAttribute('aria-pressed', picked.has(a.id)); updateDone(); };
+    grid.append(b);
+  });
+  if (!list.length) grid.innerHTML = '<p class="empty">Nothing here yet.</p>';
+  updateDone();
+}
+function updateDone(){
+  const added = [...picked].filter(id => !compare.includes(id)).length;
+  const removed = compare.filter(id => !picked.has(id)).length;
+  $('donePicker').textContent = added || removed ? `Use ${picked.size} piece${picked.size===1?'':'s'}` : 'Done';
+}
+$('openPicker').onclick = () => { picked = new Set(compare); renderFilters(); renderGrid(); picker.showModal(); };
+$('closePicker').onclick = () => picker.close();
+$('donePicker').onclick = () => {
+  const before = new Set(compare);
+  compare = [...compare.filter(id => picked.has(id)), ...[...picked].filter(id => !before.has(id))];
+  const firstNew = compare.find(id => !before.has(id));
+  if (firstNew) current = firstNew; else if (!compare.includes(current)) current = compare[0] || null;
+  picker.close(); renderStrip();
+  $('status').textContent = '';
+};
+$('uploadBtn').onclick = () => $('upload').click();
+$('upload').onchange = async () => {
+  const files = [...$('upload').files]; $('upload').value = '';
+  for (const file of files){
+    const url = URL.createObjectURL(file); const img = new Image(); img.src = url;
+    try { await img.decode(); } catch { URL.revokeObjectURL(url); continue; }
+    const item = {id:'up:'+Date.now()+Math.random().toString(36).slice(2,7), name:file.name.replace(/\.[^.]+$/,''), blob:file, w:img.naturalWidth, h:img.naturalHeight};
+    try { await idb.put(item); } catch {}
+    uploads.push({id:item.id, name:item.name, url, w:item.w, h:item.h, collection:'My uploads'});
+    picked.add(item.id);
+  }
+  filter = 'up'; renderFilters(); renderGrid();
+};
+
+/* ---------- inputs ---------- */
+for (const input of [width,height,panelHeight]){
+  input.addEventListener('input', () => { saveSettings(); render(); });
+  input.addEventListener('change', () => { input.value = clamp(input.valueAsNumber || Number(input.defaultValue), Number(input.min), Number(input.max)); saveSettings(); render(); });
+}
+placement.addEventListener('input', () => { preferredCenter = Number(placement.value); saveSettings(); render(); });
+$('showGuide').onchange = render;
+$('showLights').onchange = render;
+
+/* ---------- dragging: print up/down, room sideways ---------- */
+let drag = null, cameraDrag = null;
+function floorHeight(clientY){
+  const {plane:m} = panelAt(Number(camera.value));
+  const r = stage.getBoundingClientRect();
+  const y = (clientY - r.top) * PW / r.width;
+  const v = (m.d*.5+m.f - y*(m.g*.5+1)) / (y*m.h - m.e);
+  return (1-v) * clamp(panelHeight.valueAsNumber || 104, 30, 120);
+}
+const hideHint = () => { $('hint').style.opacity = 0; };
+print.addEventListener('pointerdown', e => {
+  if (placement.disabled || e.button !== 0) return;
+  e.stopPropagation(); hideHint();
+  drag = {id:e.pointerId, offset:Number(placement.value) - floorHeight(e.clientY)};
+  print.setPointerCapture(e.pointerId);
+});
+print.addEventListener('pointermove', e => {
+  if (drag?.id !== e.pointerId) return;
+  placement.value = clamp(floorHeight(e.clientY)+drag.offset, Number(placement.min), Number(placement.max));
+  preferredCenter = Number(placement.value); render();
+});
+print.addEventListener('lostpointercapture', () => { drag = null; saveSettings(); });
+camera.addEventListener('input', () => { cancelAnimationFrame(cameraAnimation); render(); });
+stage.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || print.contains(e.target)) return;
+  cancelAnimationFrame(cameraAnimation); hideHint();
+  cameraDrag = {id:e.pointerId, x:e.clientX, y:e.clientY, pos:Number(camera.value), active:e.pointerType !== 'touch'};
+  if (cameraDrag.active) stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  if (cameraDrag?.id !== e.pointerId) return;
+  camera.value = clamp(cameraDrag.pos + (cameraDrag.x - e.clientX)*2/stage.clientWidth, 0, 2);
+  render();
+});
+const endCam = () => { cameraDrag = null; };
+stage.addEventListener('pointerup', endCam); stage.addEventListener('pointercancel', endCam); stage.addEventListener('lostpointercapture', endCam);
+
+/* ---------- live store settings: pieces hidden in the admin gallery are left out ---------- */
+fetch('https://nowsajdmbpxvlvrhopjg.supabase.co/rest/v1/site_settings?select=value&site_key=eq.justindematteis&key=eq.global_gallery&limit=1',
+  {headers:{apikey:'sb_publishable_AZbVouJ6gN00dQGdZwPjog_GTQR0J-w',Authorization:'Bearer sb_publishable_AZbVouJ6gN00dQGdZwPjog_GTQR0J-w'}})
+  .then(r => r.ok ? r.json() : []).then(rows => {
+    const items = rows?.[0]?.value?.items;
+    if (!Array.isArray(items)) return;
+    const file = u => String(u||'').split('/').pop();
+    const hidden = new Set(items.filter(i => i?.hidden).map(i => file(i.image)));
+    if (!hidden.size) return;
+    for (let i = ART.length-1; i >= 0; i--) if (hidden.has(file(ART[i].u))) ART.splice(i,1);
+    renderStrip();
+  }).catch(() => {});
+
+/* ---------- start ---------- */
+camera.value = 0;   // always open on the first view (backed up)
+new ResizeObserver(render).observe(stage);
+idb.all().then(items => {
+  uploads = items.map(it => ({id:it.id, name:it.name, url:URL.createObjectURL(it.blob), w:it.w, h:it.h, collection:'My uploads'}));
+}).catch(() => {}).finally(renderStrip);
+render();
+</script>
+</body>
+</html>
