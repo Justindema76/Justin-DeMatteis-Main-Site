@@ -93,11 +93,14 @@ const TIP_SCREENS = new Set([
   'how-to-set-up-local-pickup-in-shopify', 'how-to-create-a-discount-code-in-shopify',
   'how-to-set-up-abandoned-checkout-emails-in-shopify', 'how-to-add-product-variants-in-shopify',
   'how-to-sell-gift-cards-on-shopify', 'how-to-add-a-return-policy-to-shopify', 'how-to-connect-a-domain-to-shopify',
+  // Week of Dec 17–23 (real screens filmed in the JustConsignIn store)
+  'how-to-add-a-product-in-shopify-with-ai',
 ]);
 // "After" pictures: what the finished result looks like on a real Shopify store.
 const RESULTS = {
   'how-to-add-a-free-shipping-announcement-bar-in-shopify': 'The finished free shipping bar on a real Canadian Shopify store.',
   'how-to-get-shopify-products-found-on-google': "Shopify's preview of how the product shows up on Google once the search listing is filled in.",
+  'how-to-add-a-product-in-shopify-with-ai': 'The finished product page: square photos, the AI description, price and stock.',
 };
 const TALL = new Set(['how-to-add-a-free-shipping-announcement-bar-in-shopify']);
 // Where each photo's subject sits, so the banner crop keeps it in view.
@@ -161,6 +164,11 @@ export const BLOG_STYLE = `<style>
 .tp-result-k{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
 .tp-screen.result .frame{padding:22px;max-height:none}.tp-screen.result img{border-radius:6px}
 .tp-screen figcaption{font-size:13px;color:var(--tp-muted);margin-top:8px}
+.tp-screen img{cursor:zoom-in}
+.tp-zoom-hint{font-weight:700;color:var(--tp-ink,#16181d)}
+.tp-lightbox{position:fixed;inset:0;z-index:2147483000;background:rgba(10,12,16,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.tp-lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tp-lightbox button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:44px;cursor:pointer}
 .tp-cta{background:var(--ink);color:#fff;border-radius:var(--tp-r);padding:26px 28px;margin:30px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .tp-cta h3{font-size:22px;margin:0;color:#fff}.tp-cta p{margin:4px 0 0;color:#cfd4c6;font-size:16px}
 .tp-cta .btn{background:var(--green2);color:var(--ink);border-color:var(--green2);box-shadow:none}
@@ -197,9 +205,32 @@ export function blogListHtml(posts) {
 }
 
 // Category filter buttons on the tips page (same behaviour as Sunwings Moving Tips).
+// Tip screenshots open full-screen when tapped, so the small admin text is readable.
+function wireTipZoom(root) {
+  if (!root) return () => {};
+  let box = null;
+  const close = () => { box?.remove(); box = null; document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const onClick = e => {
+    const img = e.target.closest('.tp-screen img'); if (!img) return;
+    close();
+    box = document.createElement('div');
+    box.className = 'tp-lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', img.alt || 'Enlarged screenshot');
+    box.innerHTML = `<button type="button" aria-label="Close">×</button><img src="${esc(img.currentSrc || img.src)}" alt="${esc(img.alt)}">`;
+    box.addEventListener('click', close);
+    root.closest('.studio-home')?.appendChild(box) || document.body.appendChild(box);
+    document.addEventListener('keydown', onKey);
+  };
+  root.addEventListener('click', onClick);
+  return () => { root.removeEventListener('click', onClick); close(); };
+}
+
 export function wireTipFilters(root) {
+  const offZoom = wireTipZoom(root);
   const bar = root?.querySelector('[data-tip-filters]');
-  if (!bar) return () => {};
+  if (!bar) return offZoom;
   const onClick = e => {
     const b = e.target.closest('.tp-chip'); if (!b) return;
     const cat = b.dataset.cat;
@@ -207,7 +238,7 @@ export function wireTipFilters(root) {
     root.querySelectorAll('.tp-grid .tp-card').forEach(c => { c.style.display = cat === 'All' || c.dataset.cat === cat ? '' : 'none'; });
   };
   bar.addEventListener('click', onClick);
-  return () => bar.removeEventListener('click', onClick);
+  return () => { bar.removeEventListener('click', onClick); offZoom(); };
 }
 
 export function blogPostHtml(post, services = [], others = []) {
@@ -228,8 +259,8 @@ export function blogPostHtml(post, services = [], others = []) {
     + `<section class="tp-sec"><div class="tp-wrap tp-side-wrap"><article class="tp-prose">`
     + (post.excerpt ? `<p class="lead">${esc(post.excerpt)}</p>` : '')
     + (extras.quickAnswer ? `<div class="tp-quick"><b>Quick answer</b><p>${esc(extras.quickAnswer)}</p></div>` : '')
-    + (screen ? `<figure class="tp-screen${TALL.has(post.slug) ? ' tall' : ''}"><div class="frame"><img src="${esc(screen)}" alt="${esc(`The Shopify admin screen for: ${post.title}`)}"></div><figcaption>The real Shopify admin screen for this tip.</figcaption></figure>` : '')
-    + (RESULTS[post.slug] ? `<figure class="tp-screen result"><b class="tp-result-k">The result</b><div class="frame"><img src="/shopify-studio/tips-img/${esc(post.slug)}-result.png" alt="${esc(RESULTS[post.slug])}"></div><figcaption>${esc(RESULTS[post.slug])}</figcaption></figure>` : '')
+    + (screen ? `<figure class="tp-screen${TALL.has(post.slug) ? ' tall' : ''}"><div class="frame"><img src="${esc(screen)}" alt="${esc(`The Shopify admin screen for: ${post.title}`)}"></div><figcaption>The real Shopify admin screen for this tip. <span class="tp-zoom-hint">Tap to enlarge.</span></figcaption></figure>` : '')
+    + (RESULTS[post.slug] ? `<figure class="tp-screen result"><b class="tp-result-k">The result</b><div class="frame"><img src="/shopify-studio/tips-img/${esc(post.slug)}-result.png" alt="${esc(RESULTS[post.slug])}"></div><figcaption>${esc(RESULTS[post.slug])} <span class="tp-zoom-hint">Tap to enlarge.</span></figcaption></figure>` : '')
     + first
     + `<div class="tp-cta"><div><h3>Rather have it done for you?</h3><p>We set this up for Canadian Shopify stores every week.</p></div><a class="btn" href="${esc(cta.url)}">${esc(cta.label)}</a></div>`
     + restHtml
