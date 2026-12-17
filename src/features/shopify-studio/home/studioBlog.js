@@ -94,13 +94,14 @@ const TIP_SCREENS = new Set([
   'how-to-set-up-abandoned-checkout-emails-in-shopify', 'how-to-add-product-variants-in-shopify',
   'how-to-sell-gift-cards-on-shopify', 'how-to-add-a-return-policy-to-shopify', 'how-to-connect-a-domain-to-shopify',
   // Week of Dec 17–23 (real screens filmed in the JustConsignIn store)
-  'how-to-add-a-product-in-shopify-with-ai',
+  'how-to-add-a-product-in-shopify-with-ai', 'how-to-set-up-an-automatic-discount-in-shopify',
 ]);
 // "After" pictures: what the finished result looks like on a real Shopify store.
 const RESULTS = {
   'how-to-add-a-free-shipping-announcement-bar-in-shopify': 'The finished free shipping bar on a real Canadian Shopify store.',
   'how-to-get-shopify-products-found-on-google': "Shopify's preview of how the product shows up on Google once the search listing is filled in.",
   'how-to-add-a-product-in-shopify-with-ai': 'The finished product page: square photos, the AI description, price and stock.',
+  'how-to-set-up-an-automatic-discount-in-shopify': 'The real cart: two bottles, $59.98 becomes $54.00, no code typed.',
 };
 const TALL = new Set(['how-to-add-a-free-shipping-announcement-bar-in-shopify']);
 // Where each photo's subject sits, so the banner crop keeps it in view.
