@@ -83,7 +83,12 @@ export function renderBody(body = '') {
 // Tip images, modelled on the Sunwings Moving Tips page:
 //  - photo: the card + banner photo (public/shopify-studio/tips-img/photos/<slug>.jpg)
 //  - screen: the real Shopify admin screen shown inside the article (public/shopify-studio/tips-img/<slug>.png)
-const ALL_TIPS = ['how-to-set-up-shipping-rates-in-canada-on-shopify', 'how-to-charge-gst-hst-pst-in-shopify', 'how-to-add-a-size-chart-to-shopify-products', 'how-to-speed-up-a-slow-shopify-store', 'how-to-get-shopify-products-found-on-google', 'how-to-add-a-free-shipping-announcement-bar-in-shopify'];
+const ALL_TIPS = ['how-to-set-up-shipping-rates-in-canada-on-shopify', 'how-to-charge-gst-hst-pst-in-shopify', 'how-to-add-a-size-chart-to-shopify-products', 'how-to-speed-up-a-slow-shopify-store', 'how-to-get-shopify-products-found-on-google', 'how-to-add-a-free-shipping-announcement-bar-in-shopify',
+  // ChatGPT brand photos added Dec 16
+  'how-to-set-up-local-pickup-in-shopify', 'how-to-create-a-discount-code-in-shopify',
+  'how-to-set-up-abandoned-checkout-emails-in-shopify', 'how-to-add-product-variants-in-shopify',
+  'how-to-sell-gift-cards-on-shopify', 'how-to-add-a-return-policy-to-shopify', 'how-to-connect-a-domain-to-shopify',
+  'how-to-add-a-product-in-shopify-with-ai', 'how-to-set-up-an-automatic-discount-in-shopify'];
 const TIP_PHOTOS = new Set(ALL_TIPS);
 const TIP_SCREENS = new Set([
   'how-to-set-up-shipping-rates-in-canada-on-shopify', 'how-to-charge-gst-hst-pst-in-shopify',
