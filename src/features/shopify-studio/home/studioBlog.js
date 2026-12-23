@@ -21,10 +21,12 @@ export function loadStudioSocial() {
   return socialCache;
 }
 
-// Local preview only (npm run dev): tips in public/previews/studio-tips.json show as if published,
+// Local preview only (npm run dev): tips in public/previews/studio-tips*.json show as if published
+// (studio-tips-dec22-guides.json replaces the live text of guides being updated),
 // so new tips can be checked before they go into the database. Never active on the live website.
 const previewTips = () => (import.meta.env.DEV
-  ? fetch('/previews/studio-tips.json').then(r => (r.ok ? r.json() : [])).catch(() => [])
+  ? Promise.all(['studio-tips', 'studio-tips-dec22-guides'].map(f => fetch(`/previews/${f}.json`).then(r => (r.ok ? r.json() : [])).catch(() => [])))
+    .then(([a, b]) => [...b.map(p => ({ ...p, _edit: true })), ...a])
   : Promise.resolve([]));
 
 let listCache = null;
@@ -35,12 +37,14 @@ export function loadStudioPosts() {
         .then(rows => (rows || []).filter(live))
         .catch(() => []),
       previewTips(),
-    ]).then(([rows, extra]) => [...extra.filter(p => !rows.some(r => r.slug === p.slug)).reverse(), ...rows]);
+    ]).then(([rows, extra]) => [...extra.filter(p => !rows.some(r => r.slug === p.slug)).reverse(), ...rows.map(r => extra.find(p => p._edit && p.slug === r.slug) || r)]);
   }
   return listCache;
 }
 
 export async function loadStudioPost(slug) {
+  const edit = (await previewTips()).find(p => p._edit && p.slug === slug);
+  if (edit) return edit;
   const rows = await readPublic('blog_posts', `select=*&site_key=eq.${STUDIO_BLOG_SITE}&status=eq.published&slug=eq.${encodeURIComponent(slug)}&limit=1`).catch(() => []);
   if (live(rows?.[0])) return rows[0];
   return (await previewTips()).find(p => p.slug === slug) || null;
@@ -105,6 +109,9 @@ const TIP_SCREENS = new Set([
 const RESULTS = {
   'how-to-add-a-free-shipping-announcement-bar-in-shopify': 'The finished free shipping bar on a real Canadian Shopify store.',
   'how-to-get-shopify-products-found-on-google': "Shopify's preview of how the product shows up on Google once the search listing is filled in.",
+  'how-to-set-up-shipping-rates-in-canada-on-shopify': 'The finished Canada rates: free over $100, Standard by weight, and Express.',
+  'how-to-add-a-size-chart-to-shopify-products': 'The finished size chart on the store, in pounds, kilograms, inches and centimetres.',
+  'how-to-set-up-abandoned-checkout-emails-in-shopify': 'The email shoppers get. One button takes them back to their cart.',
   'how-to-add-a-product-in-shopify-with-ai': 'The finished product page: square photos, the AI description, price and stock.',
   'how-to-set-up-an-automatic-discount-in-shopify': 'The real cart: two bottles, $59.98 becomes $54.00, no code typed.',
 };
@@ -165,7 +172,7 @@ export const BLOG_STYLE = `<style>
 .tp-quick p{margin:0;font-size:17px;line-height:1.6;color:var(--ink)}
 .tp-screen{margin:8px 0 28px}
 .tp-screen .frame{background:#ebe7dd;border:1px solid var(--tp-line);border-radius:var(--tp-r);padding:22px 22px 0;overflow:hidden;max-height:520px}
-.tp-screen.tall img{width:auto;max-width:420px;margin:0 auto}
+.tp-screen.tall img{width:auto;max-width:min(420px,100%);margin:0 auto}
 .tp-screen img{display:block;width:100%;border-radius:8px 8px 0 0;box-shadow:0 10px 28px rgba(22,24,29,.12);background:#fff}
 .tp-result-k{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
 .tp-screen.result .frame{padding:22px;max-height:none}.tp-screen.result img{border-radius:6px}
