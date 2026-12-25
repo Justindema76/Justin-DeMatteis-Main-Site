@@ -1,52 +1,24 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadBlogPosts, loadHubPosts } from '../lib/content';
+import { BLOG_STYLE, HUB_STYLE, hubListHtml, wireTipFilters } from '../features/shopify-studio/home/studioBlog';
 
-// /blog is the hub for every site's articles. Each card links to the article's one home:
-// own posts here, Shopify Tips under /shopify-studio/tips, consignment posts on justconsignin.com.
-// Nothing is copied, so each article keeps its own canonical.
-function Card({ post, label, href, external }) {
-  return <article className="blog-card">
-    <div className="shared-eyebrow">{label}</div>
-    <h2>{post.title}</h2>
-    {post.excerpt && <p>{post.excerpt}</p>}
-    {external
-      ? <a href={href} target="_blank" rel="noopener">Read on justconsignin.com ↗</a>
-      : <Link to={href}>Read article →</Link>}
-  </article>;
-}
-
+// /blog is the hub for every site's articles, in the same layout as the Shopify Tips page.
+// Each card links to the article's one home: Shopify Tips under /shopify-studio/tips,
+// consignment posts on justconsignin.com. Nothing is copied, so each keeps its own canonical.
 export default function Blog() {
-  const [own, setOwn] = useState([]);
-  const [hub, setHub] = useState({ tips: [], consign: [] });
+  const [data, setData] = useState(null);
+  const rootRef = useRef(null);
 
   useEffect(() => {
-    loadBlogPosts().then(setOwn).catch(() => setOwn([]));
-    loadHubPosts().then(setHub).catch(() => setHub({ tips: [], consign: [] }));
+    Promise.all([loadBlogPosts().catch(() => []), loadHubPosts().catch(() => ({ tips: [], consign: [] }))])
+      .then(([own, hub]) => setData({ own: own || [], ...hub }));
   }, []);
 
-  const empty = !own.length && !hub.tips.length && !hub.consign.length;
+  const html = useMemo(() => BLOG_STYLE + HUB_STYLE + (data
+    ? hubListHtml(data)
+    : '<div class="tp tp-hub"><section class="tp-sec"><div class="tp-wrap"><p>Loading…</p></div></section></div>'), [data]);
 
-  return <main className="blog-page shared-wrap">
-    <div className="shared-eyebrow">Blog</div>
-    <h1>Shopify how-tos, consignment guides and project notes.</h1>
-    {empty && <p className="shared-lead">No posts published yet.</p>}
-    {own.length > 0 && <section>
-      <div className="blog-grid">
-        {own.map(post => <Card key={post.slug} post={post} label={post.category || 'Development'} href={`/blog/${post.slug}`} />)}
-      </div>
-    </section>}
-    {hub.tips.length > 0 && <section>
-      <h2>Shopify Tips</h2>
-      <div className="blog-grid">
-        {hub.tips.map(post => <Card key={post.slug} post={post} label="Shopify Tips" href={`/shopify-studio/tips/${post.slug}`} />)}
-      </div>
-    </section>}
-    {hub.consign.length > 0 && <section>
-      <h2>Consignment guides from JustConsignIn</h2>
-      <div className="blog-grid">
-        {hub.consign.map(post => <Card key={post.slug} post={post} label="JustConsignIn" href={`https://www.justconsignin.com/blog/${post.slug}`} external />)}
-      </div>
-    </section>}
-  </main>;
+  useEffect(() => (data && rootRef.current ? wireTipFilters(rootRef.current) : undefined), [data, html]);
+
+  return <main className="tp-hub-page" ref={rootRef} dangerouslySetInnerHTML={{ __html: html }} />;
 }

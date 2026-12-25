@@ -45,6 +45,56 @@
   ],
   "redirects": [
     {
+      "source": "/projects",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/project/jill-and-the-beanstalk",
+      "destination": "/work/jill-and-the-beanstalk",
+      "permanent": true
+    },
+    {
+      "source": "/project/:slug*",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/contact-justin-dematteis-hamilton-web-developer",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/services-web-development",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/testimonial/:slug*",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/home-1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sunlunavacations",
+      "destination": "/work/wordpress-websites/sunluna-vacations",
+      "permanent": true
+    },
+    {
+      "source": "/sunlunavacations/:path*",
+      "destination": "/work/wordpress-websites/sunluna-vacations",
+      "permanent": true
+    },
+    {
       "source": "/work/justconsignin",
       "destination": "/ai-development/justconsignin",
       "permanent": true

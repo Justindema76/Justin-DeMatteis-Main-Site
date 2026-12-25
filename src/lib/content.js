@@ -155,7 +155,7 @@ export async function loadHubPosts() {
   const now = new Date().toISOString();
   const q = key => readPublic(
     'blog_posts',
-    `select=slug,title,excerpt,published_at&site_key=eq.${key}&status=eq.published&published_at=lte.${encodeURIComponent(now)}&order=published_at.desc`
+    `select=slug,title,excerpt,category,featured_image,published_at&site_key=eq.${key}&status=eq.published&published_at=lte.${encodeURIComponent(now)}&order=published_at.desc`
   ).catch(() => []);
   const [tips, consign] = await Promise.all([q('shopifystudio'), q('justconsignin')]);
   return { tips, consign };

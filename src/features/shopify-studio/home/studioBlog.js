@@ -217,6 +217,32 @@ export function blogListHtml(posts) {
     + `</div></section></div>`;
 }
 
+// justindematteis.com /blog: the same banner, chips and cards as the Shopify Tips page, for every
+// site's articles. Each card links to the article's one home (tips here, consignment posts on
+// justconsignin.com), so nothing is copied and canonicals stay put.
+const JCI_IMG = 'https://www.justconsignin.com/images/brand/JustConsignIn-Icon-3D.png';
+const jciCard = p => `<a class="tp-card" data-cat="JustConsignIn" href="https://www.justconsignin.com/blog/${esc(p.slug)}" target="_blank" rel="noopener">`
+  + `<div class="img${p.featured_image ? '' : ' jci'}" style="background-image:url('${esc(p.featured_image || JCI_IMG)}')"></div>`
+  + `<div class="bd"><span class="tp-tag">JustConsignIn</span><h3>${esc(p.title)}</h3>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ''}`
+  + `<div class="tp-meta">${[shortDate(p.published_at), 'on justconsignin.com ↗'].filter(Boolean).join(' · ')}</div></div></a>`;
+const ownCard = p => `<a class="tp-card" data-cat="${esc(p.category || 'Notes')}" href="/blog/${esc(p.slug)}">`
+  + `<div class="img"${p.featured_image ? ` style="background-image:url('${esc(p.featured_image)}')"` : ''}></div>`
+  + `<div class="bd"><span class="tp-tag">${esc(p.category || 'Notes')}</span><h3>${esc(p.title)}</h3>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ''}`
+  + `<div class="tp-meta">${shortDate(p.published_at)}</div></div></a>`;
+export function hubListHtml({ own = [], tips = [], consign = [] } = {}) {
+  const cards = [...own.map(ownCard), ...tips.map(card), ...consign.map(jciCard)];
+  const cats = ['All', ...new Set([...own.map(p => p.category || 'Notes'), ...tips.map(p => p.category || 'Shopify Tips'), ...(consign.length ? ['JustConsignIn'] : [])])];
+  return `<div class="tp tp-hub"><section class="tp-hero" style="--tp-img:url('${BANNER}');--tp-pos:center 28%"><div class="tp-wrap">`
+    + `<div class="tp-crumbs"><a href="/">Home</a> / <b>Blog</b></div>`
+    + `<h1>Shopify how-tos &amp; consignment guides</h1><p>Step-by-step Shopify guides with the real admin screens, plus consignment guides from JustConsignIn. Written in Hamilton, Ontario.</p></div></section>`
+    + `<section class="tp-sec"><div class="tp-wrap">`
+    + (cards.length ? `<div class="tp-chips" data-tip-filters>${cats.map((c, i) => `<button type="button" class="tp-chip${i ? '' : ' on'}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="tp-grid">${cards.join('')}</div>`
+      : `<div class="tp-empty">No posts published yet.</div>`)
+    + `</div></section></div>`;
+}
+// Outside Shopify Studio the page colours aren't set, so the hub brings its own.
+export const HUB_STYLE = `<style>.tp-hub{--ink:#16181d;--green:#5e8e3e}.tp-hub .tp-card{color:var(--ink);text-decoration:none}.site-shell .tp-hub .tp-card h3{color:var(--ink);font-size:20px!important;line-height:1.25;letter-spacing:normal}.site-shell .tp-hub .tp-hero h1{font-size:clamp(34px,4.6vw,54px)!important;line-height:1.08;letter-spacing:normal}.tp-hub .tp-card .img.jci{background-size:contain;background-color:#f6f4ee;background-origin:content-box;padding:18px}</style>`;
+
 // Category filter buttons on the tips page (same behaviour as Sunwings Moving Tips).
 // Tip screenshots open full-screen when tapped, so the small admin text is readable.
 function wireTipZoom(root) {
