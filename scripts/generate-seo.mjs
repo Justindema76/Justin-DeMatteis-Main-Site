@@ -24,12 +24,7 @@ const routeMeta = {
     description: 'Selected work by Justin DeMatteis across Shopify, ecommerce, custom web applications, internal tools and real business workflows.',
     type: 'CollectionPage',
   },
-  '/work/justconsignin': {
-    title: 'JustConsignIn Case Study | Shopify Consignment Software | Justin DeMatteis',
-    description: 'Case study: how Justin DeMatteis designed and built JustConsignIn, a Shopify consignment application connecting intake, products, POS sales, commissions and payouts.',
-    type: 'WebPage',
-    projectName: 'JustConsignIn',
-  },
+  // /work/justconsignin 301s to /ai-development/justconsignin (vercel.json): one case study page, not two.
   '/work/jill-and-the-beanstalk': {
     title: 'Jill & The Beanstalk Case Study | Shopify SEO & Ecommerce Growth',
     description: 'Shopify ecommerce, SEO, content, search visibility and growth work by Justin DeMatteis for Jill & The Beanstalk.',
@@ -64,8 +59,8 @@ const routeMeta = {
     type: 'WebPage',
   },
   '/blog': {
-    title: 'Development Blog | Justin DeMatteis',
-    description: 'Development notes, project case studies, ecommerce work and lessons from building practical software products.',
+    title: 'Blog: Shopify How-Tos & Consignment Guides | Justin DeMatteis',
+    description: 'Shopify how-to guides for Canadian stores, consignment guides from JustConsignIn, and notes from building practical software products.',
     type: 'Blog',
   },
   '/contact': {
@@ -251,6 +246,15 @@ const blogs = await supabase(
   `select=slug,title,excerpt,seo_title,seo_description,featured_image,published_at,updated_at&site_key=eq.${encodeURIComponent(SITE_KEY)}&status=eq.published&order=published_at.desc`
 );
 
+// /blog hub: cards that link to other sites' articles at their own home (see src/pages/Blog.jsx).
+const hubNow = new Date().toISOString();
+const hubTips = await supabase('blog_posts', `select=slug,title,excerpt&site_key=eq.shopifystudio&status=eq.published&published_at=lte.${encodeURIComponent(hubNow)}&order=published_at.desc`);
+const hubConsign = await supabase('blog_posts', `select=slug,title,excerpt&site_key=eq.justconsignin&status=eq.published&published_at=lte.${encodeURIComponent(hubNow)}&order=published_at.desc`);
+const hubEsc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const hubList = (title, posts, href) => posts.length ? `<section><h2>${title}</h2><ul>${posts.map(p => `<li><a href="${href(p)}">${hubEsc(p.title)}</a>${p.excerpt ? ` ${hubEsc(p.excerpt)}` : ''}</li>`).join('')}</ul></section>` : '';
+const hubBody = hubList('Shopify Tips', hubTips, p => `/shopify-studio/tips/${p.slug}`)
+  + hubList('Consignment guides from JustConsignIn', hubConsign, p => `https://www.justconsignin.com/blog/${p.slug}`);
+
 const aiPosts = await supabase(
   'ai_posts',
   `select=slug,title,excerpt,featured_image,seo_title,seo_description,published_at,updated_at,sections&site_key=eq.${encodeURIComponent(SITE_KEY)}&status=eq.published&order=published_at.desc`
@@ -264,10 +268,10 @@ for (let [route, meta] of Object.entries(routeMeta)) {
   const admin = adminPage(route);
   meta = { ...meta, title: admin.seoTitle || meta.title, description: admin.seoDescription || meta.description };
   const schema = baseGraph(route, meta);
-  const emptyBlog = route === '/blog' && !blogs.length;
+  const emptyBlog = route === '/blog' && !blogs.length && !hubTips.length && !hubConsign.length;
   const html = sourceHtml.replace(marker, seoBlock(route, meta, schema, emptyBlog ? 'noindex,follow' : undefined, admin.ogImage || DEFAULT_OG_IMAGE));
   const h1 = route === '/' ? HOME_H1 : firstHeading(admin.blocks) || meta.title.split('|')[0].trim();
-  await writeRoute(route, withBody(html, { h1, intro: meta.description, body: blocksHtml(admin.blocks, new Set([h1])) }));
+  await writeRoute(route, withBody(html, { h1, intro: meta.description, body: blocksHtml(admin.blocks, new Set([h1])) + (route === '/blog' ? hubBody : '') }));
   if (emptyBlog) continue;
   sitemapEntries.push({
     loc: `${BASE}${route === '/' ? '/' : route}`,
@@ -415,6 +419,13 @@ sitemapEntries.push({ loc: `${BASE}/shopify-studio/store`, lastmod: new Date().t
   for (const era of STUDIO_ERAS) await writeRoute(`/shopify-studio/jill-and-the-beanstalk/${era}`, block);
 }
 
+// Products with their own website: the case study here points to that site as the product's main home.
+const OFFICIAL_SITES = { justconsignin: { name: 'JustConsignIn', url: 'https://www.justconsignin.com/' } };
+function officialSiteHtml(slug) {
+  const site = OFFICIAL_SITES[slug];
+  return site ? `<p>This page is the build story. For features, pricing and the free plan, go to the official ${site.name} website: <a href="${site.url}">${site.url.replace(/^https:\/\/|\/$/g, '')}</a>.</p>` : '';
+}
+
 // Software project pages (/ai-development/:slug, shown under My Work). Without a page file Vercel answers 404.
 for (const post of aiPosts) {
   const route = `/ai-development/${post.slug}`;
@@ -423,7 +434,7 @@ for (const post of aiPosts) {
     description: post.seo_description || post.excerpt || 'Software project by Justin DeMatteis.',
     ogType: 'article',
   };
-  await writeRoute(route, withBody(sourceHtml.replace(marker, seoBlock(route, meta, baseGraph(route, meta), undefined, post.featured_image || DEFAULT_OG_IMAGE)), { h1: post.title, intro: post.excerpt || '', body: sectionsHtml(post.sections) }));
+  await writeRoute(route, withBody(sourceHtml.replace(marker, seoBlock(route, meta, baseGraph(route, meta), undefined, post.featured_image || DEFAULT_OG_IMAGE)), { h1: post.title, intro: post.excerpt || '', body: officialSiteHtml(post.slug) + sectionsHtml(post.sections) }));
   sitemapEntries.push({ loc: `${BASE}${route}`, lastmod: post.updated_at || post.published_at || new Date().toISOString(), priority: '0.6' });
 }
 

@@ -45,6 +45,11 @@
   ],
   "redirects": [
     {
+      "source": "/work/justconsignin",
+      "destination": "/ai-development/justconsignin",
+      "permanent": true
+    },
+    {
       "source": "/experience",
       "destination": "/work",
       "permanent": true

@@ -6,6 +6,9 @@ import ProductVisualGallery from '../components/ProductVisualGallery';
 
 const BASE = 'https://www.justindematteis.com';
 
+// Products with their own website: that site is the product's main home, this page is the build story.
+const OFFICIAL_SITES = { justconsignin: { name: 'JustConsignIn', url: 'https://www.justconsignin.com/' } };
+
 function upsertMeta(name, content, property = false) {
   if (!content) return;
   const key = property ? 'property' : 'name';
@@ -286,6 +289,7 @@ export default function AiPost() {
       dateModified: post.updated_at || post.published_at || undefined,
       inLanguage: 'en-CA',
       sameAs: sections.githubUrl || undefined,
+      ...(OFFICIAL_SITES[post.slug] ? { about: { '@type': 'SoftwareApplication', name: OFFICIAL_SITES[post.slug].name, url: OFFICIAL_SITES[post.slug].url } } : {}),
     });
     document.head.appendChild(script);
     return () => script.remove();
@@ -310,6 +314,12 @@ export default function AiPost() {
             <div className="work-post-eyebrow">Project Snapshot</div>
             <h2>What this project involved.</h2>
           </div>
+          {OFFICIAL_SITES[post.slug] && <a
+            className="work-post-github-link"
+            href={OFFICIAL_SITES[post.slug].url}
+            target="_blank"
+            rel="noopener"
+          >Official {OFFICIAL_SITES[post.slug].name} website ↗</a>}
           {sections.githubUrl && <a
             className="work-post-github-link"
             href={sections.githubUrl}

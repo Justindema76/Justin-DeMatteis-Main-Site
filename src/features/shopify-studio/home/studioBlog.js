@@ -254,6 +254,36 @@ export function wireTipFilters(root) {
   return () => { bar.removeEventListener('click', onClick); offZoom(); };
 }
 
+// "More Shopify tips": tips on the same topic, not just the newest three.
+// Hand-picked for the current tips; a new tip falls back to shared tags, then same category.
+const T = s => `how-to-${s}`;
+const RELATED = {
+  [T('set-up-an-automatic-discount-in-shopify')]: ['create-a-discount-code-in-shopify', 'add-a-free-shipping-announcement-bar-in-shopify', 'set-up-abandoned-checkout-emails-in-shopify'],
+  [T('create-a-discount-code-in-shopify')]: ['set-up-an-automatic-discount-in-shopify', 'sell-gift-cards-on-shopify', 'set-up-abandoned-checkout-emails-in-shopify'],
+  [T('set-up-abandoned-checkout-emails-in-shopify')]: ['create-a-discount-code-in-shopify', 'set-up-an-automatic-discount-in-shopify', 'add-a-free-shipping-announcement-bar-in-shopify'],
+  [T('sell-gift-cards-on-shopify')]: ['create-a-discount-code-in-shopify', 'set-up-an-automatic-discount-in-shopify', 'charge-gst-hst-pst-in-shopify'],
+  [T('add-a-free-shipping-announcement-bar-in-shopify')]: ['set-up-shipping-rates-in-canada-on-shopify', 'set-up-an-automatic-discount-in-shopify', 'set-up-local-pickup-in-shopify'],
+  [T('set-up-shipping-rates-in-canada-on-shopify')]: ['set-up-local-pickup-in-shopify', 'add-a-free-shipping-announcement-bar-in-shopify', 'charge-gst-hst-pst-in-shopify'],
+  [T('set-up-local-pickup-in-shopify')]: ['set-up-shipping-rates-in-canada-on-shopify', 'add-a-free-shipping-announcement-bar-in-shopify', 'add-a-return-policy-to-shopify'],
+  [T('charge-gst-hst-pst-in-shopify')]: ['set-up-shipping-rates-in-canada-on-shopify', 'add-a-return-policy-to-shopify', 'sell-gift-cards-on-shopify'],
+  [T('add-a-return-policy-to-shopify')]: ['set-up-shipping-rates-in-canada-on-shopify', 'charge-gst-hst-pst-in-shopify', 'add-a-size-chart-to-shopify-products'],
+  [T('add-a-product-in-shopify-with-ai')]: ['add-product-variants-in-shopify', 'get-shopify-products-found-on-google', 'add-a-size-chart-to-shopify-products'],
+  [T('add-product-variants-in-shopify')]: ['add-a-product-in-shopify-with-ai', 'add-a-size-chart-to-shopify-products', 'get-shopify-products-found-on-google'],
+  [T('add-a-size-chart-to-shopify-products')]: ['add-product-variants-in-shopify', 'add-a-product-in-shopify-with-ai', 'add-a-return-policy-to-shopify'],
+  [T('get-shopify-products-found-on-google')]: ['add-a-product-in-shopify-with-ai', 'speed-up-a-slow-shopify-store', 'connect-a-domain-to-shopify'],
+  [T('speed-up-a-slow-shopify-store')]: ['get-shopify-products-found-on-google', 'connect-a-domain-to-shopify', 'add-a-free-shipping-announcement-bar-in-shopify'],
+  [T('connect-a-domain-to-shopify')]: ['speed-up-a-slow-shopify-store', 'get-shopify-products-found-on-google', 'add-a-product-in-shopify-with-ai'],
+};
+function relatedTips(post, others = [], n = 3) {
+  const pool = others.filter(p => p.slug !== post.slug);
+  const picked = (RELATED[post.slug] || []).map(s => pool.find(p => p.slug === T(s))).filter(Boolean);
+  if (picked.length >= n) return picked.slice(0, n);
+  const tags = new Set((post.tags || []).map(t => String(t).toLowerCase()));
+  const score = p => (p.tags || []).filter(t => tags.has(String(t).toLowerCase())).length * 2 + (p.category && p.category === post.category ? 1 : 0);
+  const rest = pool.filter(p => !picked.includes(p)).map((p, i) => [p, score(p), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
+  return [...picked, ...rest].slice(0, n);
+}
+
 export function blogPostHtml(post, services = [], others = []) {
   if (!post) return `<div class="tp"><section class="tp-sec"><div class="tp-wrap"><a href="/shopify-studio/tips">← All Shopify Tips</a><h1>Tip not found</h1><p>It may have moved or not be published yet.</p></div></section></div>`;
   const extras = (post.content_blocks && !Array.isArray(post.content_blocks)) ? post.content_blocks : {};
@@ -265,7 +295,7 @@ export function blogPostHtml(post, services = [], others = []) {
   if (faq.length) toc.push(['questions', 'Questions people ask']);
   const parts = html.split(/(?=<h2\b)/i), first = parts.slice(0, 2).join(''), restHtml = parts.slice(2).join('');
   const screen = tipScreen(post);
-  const more = others.filter(p => p.slug !== post.slug).slice(0, 3);
+  const more = relatedTips(post, others);
   return `<div class="tp"><section class="tp-hero" style="--tp-img:url('${esc(bannerPhoto(post) || BANNER)}');--tp-pos:${WIDE.has(post.slug) || !bannerPhoto(post) ? 'center 28%' : (FOCUS[post.slug] || 'center')}"><div class="tp-wrap">`
     + `<div class="tp-crumbs"><a href="/shopify-studio">Shopify Studio</a> / <a href="/shopify-studio/tips">Shopify Tips</a>${post.category && post.category !== 'Shopify Tips' ? ` / <b>${esc(post.category)}</b>` : ''}</div>`
     + `<h1>${esc(post.title)}</h1><p>${[esc(post.author_name || 'Justin DeMatteis'), esc(date(post.published_at)), `${readTime(post.body)} read`].filter(Boolean).join(' · ')}</p></div></section>`

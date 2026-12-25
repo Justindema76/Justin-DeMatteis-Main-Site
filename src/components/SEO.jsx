@@ -28,10 +28,6 @@ const META = {
     title: 'Web, Shopify & Ecommerce Work | Justin DeMatteis',
     description: 'Selected work by Justin DeMatteis across Shopify, ecommerce, custom web applications, internal tools and real business workflows.',
   },
-  '/work/justconsignin': {
-    title: 'JustConsignIn Case Study | Shopify Consignment Software | Justin DeMatteis',
-    description: 'Case study: how Justin DeMatteis designed and built JustConsignIn, a Shopify consignment application connecting intake, products, POS sales, commissions and payouts.',
-  },
   '/work/jill-and-the-beanstalk': {
     title: 'Jill & The Beanstalk Case Study | Shopify SEO & Ecommerce Growth',
     description: 'Shopify ecommerce, SEO, content, search visibility and growth work by Justin DeMatteis for Jill & The Beanstalk.',
@@ -57,8 +53,8 @@ const META = {
     description: 'Web, mobile, Shopify, Adobe Commerce, React, JavaScript, TypeScript, Node, PHP, MySQL, Supabase and ecommerce development experience.',
   },
   '/blog': {
-    title: 'Development Blog | Justin DeMatteis',
-    description: 'Development notes, project case studies, ecommerce work and lessons from building practical software products.',
+    title: 'Blog: Shopify How-Tos & Consignment Guides | Justin DeMatteis',
+    description: 'Shopify how-to guides for Canadian stores, consignment guides from JustConsignIn, and notes from building practical software products.',
   },
   '/contact': {
     title: 'Contact Justin DeMatteis | Web & Ecommerce Developer',
