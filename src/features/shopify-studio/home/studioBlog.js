@@ -92,7 +92,9 @@ const ALL_TIPS = ['how-to-set-up-shipping-rates-in-canada-on-shopify', 'how-to-c
   'how-to-set-up-local-pickup-in-shopify', 'how-to-create-a-discount-code-in-shopify',
   'how-to-set-up-abandoned-checkout-emails-in-shopify', 'how-to-add-product-variants-in-shopify',
   'how-to-sell-gift-cards-on-shopify', 'how-to-add-a-return-policy-to-shopify', 'how-to-connect-a-domain-to-shopify',
-  'how-to-add-a-product-in-shopify-with-ai', 'how-to-set-up-an-automatic-discount-in-shopify'];
+  'how-to-add-a-product-in-shopify-with-ai', 'how-to-set-up-an-automatic-discount-in-shopify',
+  // Jan 1–5, 2027
+  'how-to-put-a-product-on-sale-in-shopify', 'how-to-create-a-sale-collection-in-shopify', 'how-to-edit-your-shopify-menu', 'how-to-change-a-product-photo-background-in-shopify', 'how-to-create-an-faq-page-in-shopify-with-ai'];
 const TIP_PHOTOS = new Set(ALL_TIPS);
 const TIP_SCREENS = new Set([
   'how-to-set-up-shipping-rates-in-canada-on-shopify', 'how-to-charge-gst-hst-pst-in-shopify',
@@ -104,6 +106,8 @@ const TIP_SCREENS = new Set([
   'how-to-sell-gift-cards-on-shopify', 'how-to-add-a-return-policy-to-shopify', 'how-to-connect-a-domain-to-shopify',
   // Week of Dec 17–23 (real screens filmed in the JustConsignIn store)
   'how-to-add-a-product-in-shopify-with-ai', 'how-to-set-up-an-automatic-discount-in-shopify',
+  // Jan 1–5, 2027
+  'how-to-put-a-product-on-sale-in-shopify', 'how-to-create-a-sale-collection-in-shopify', 'how-to-edit-your-shopify-menu', 'how-to-change-a-product-photo-background-in-shopify', 'how-to-create-an-faq-page-in-shopify-with-ai',
 ]);
 // "After" pictures: what the finished result looks like on a real Shopify store.
 const RESULTS = {
@@ -114,6 +118,11 @@ const RESULTS = {
   'how-to-set-up-abandoned-checkout-emails-in-shopify': 'The email shoppers get. One button takes them back to their cart.',
   'how-to-add-a-product-in-shopify-with-ai': 'The finished product page: square photos, the AI description, price and stock.',
   'how-to-set-up-an-automatic-discount-in-shopify': 'The real cart: two bottles, $59.98 becomes $54.00, no code typed.',
+  'how-to-put-a-product-on-sale-in-shopify': "The product page on our demo store: $22.49, with $29.99 crossed out.",
+  'how-to-create-a-sale-collection-in-shopify': "The finished sale page on our demo store. Both products joined by themselves.",
+  'how-to-edit-your-shopify-menu': "The sale page tucked under Catalog. Now it's a drop-down.",
+  'how-to-change-a-product-photo-background-in-shopify': "The same bottle: the original photo on the left, the AI background on the right.",
+  'how-to-create-an-faq-page-in-shopify-with-ai': "The finished FAQ page on our demo store.",
 };
 const TALL = new Set(['how-to-add-a-free-shipping-announcement-bar-in-shopify']);
 // Where each photo's subject sits, so the banner crop keeps it in view.
